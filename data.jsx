@@ -965,29 +965,15 @@ const PLAYER_LOOKUP = {
   "邓楠的网球朋友":{name:"邓楠的网球朋友",num:"",pos:"—",birth:"—",nation:"—",apps:0,goals:0,assists:0,rating:0,careerRating:null,seasons:[],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:0,goals:0,assists:0,rating:0},rawSeasons:[],sourceCorrections:[],photo:null,archivedStats:false},
 };
 
-const MONTHLY_PERIOD = "2026年11月";
+const MONTHLY_PERIOD = "2026年12月";
 const MONTHLY_GOALS = [
-  {name:"金辉",num:"81",goals:32},
-  {name:"姜珂",num:"10",goals:20},
-  {name:"朱晓程",num:"57",goals:12},
-  {name:"Yeti",num:"",goals:7},
-  {name:"杨坤",num:"8",goals:7},
 ];
 
 const MONTHLY_ASSISTS = [
-  {name:"姜珂",num:"10",assists:30},
-  {name:"朱晓程",num:"57",assists:11},
-  {name:"Yeti",num:"",assists:8},
-  {name:"杨坤",num:"8",assists:7},
-  {name:"丁丁",num:"28",assists:5},
 ];
 
 const MONTHLY_APPS = [
-  {name:"姜珂",num:"10",apps:8},
-  {name:"罗玛尼",num:"42",apps:8},
-  {name:"金辉",num:"81",apps:8},
-  {name:"Yeti",num:"",apps:6},
-  {name:"丁丁",num:"28",apps:6},
+
 ];
 
 const GOALS_ALL = [
@@ -4205,6 +4191,7 @@ const PLAYER_HONORS = {
 };
 
 const MONTHLY_HISTORY = [
+  {period:"2026年12月",sourceMatchCount:0,sourceAttendanceDays:0,goals:[],recordGoals:[],assists:[],recordAssists:[],apps:[]},
   {period:"2026年11月",sourceMatchCount:38,sourceAttendanceDays:8,goals:[{name:"金辉",num:"81",goals:32},{name:"姜珂",num:"10",goals:20},{name:"朱晓程",num:"57",goals:12},{name:"Yeti",num:"",goals:7},{name:"杨坤",num:"8",goals:7}],recordGoals:[{name:"金辉",num:"81",goals:32},{name:"姜珂",num:"10",goals:20},{name:"朱晓程",num:"57",goals:12},{name:"Yeti",num:"",goals:7},{name:"杨坤",num:"8",goals:7},{name:"罗玛尼",num:"42",goals:7},{name:"丁丁",num:"28",goals:6},{name:"FM的Leo",num:"",goals:5},{name:"姚魏",num:"98",goals:5},{name:"鹏鹏朋友：10号胖嘟嘟的中锋",num:"",goals:4},{name:"Carlo",num:"",goals:3},{name:"十三圣徒",num:"",goals:3},{name:"孔垂圣",num:"27",goals:2},{name:"追梦花花",num:"",goals:2},{name:"闵栋的蓝色短裤壮小伙",num:"",goals:2},{name:"鲍梁剑",num:"22",goals:2},{name:"黄纲",num:"18",goals:2},{name:"FM后腰瘦小伙",num:"",goals:1},{name:"FM小虎",num:"",goals:1},{name:"JOE",num:"37",goals:1}],assists:[{name:"姜珂",num:"10",assists:30},{name:"朱晓程",num:"57",assists:11},{name:"Yeti",num:"",assists:8},{name:"杨坤",num:"8",assists:7},{name:"丁丁",num:"28",assists:5}],recordAssists:[{name:"姜珂",num:"10",assists:30},{name:"朱晓程",num:"57",assists:11},{name:"Yeti",num:"",assists:8},{name:"杨坤",num:"8",assists:7},{name:"丁丁",num:"28",assists:5},{name:"邓楠",num:"",assists:4},{name:"FM小虎",num:"",assists:3},{name:"FM的Leo",num:"",assists:3},{name:"张伟",num:"77",assists:3},{name:"FM后腰瘦小伙",num:"",assists:2},{name:"FM的蓝色3号",num:"",assists:2},{name:"十三圣徒",num:"",assists:2},{name:"姚魏",num:"98",assists:2},{name:"孔垂圣",num:"27",assists:2},{name:"朱寿卿",num:"56",assists:2},{name:"罗玛尼",num:"42",assists:2},{name:"闵栋的梳辫子胖朋友",num:"",assists:2},{name:"闵栋的蓝色短裤壮小伙",num:"",assists:2},{name:"鹏鹏朋友：紫色边后卫",num:"",assists:2},{name:"Carlo",num:"",assists:1}],apps:[{name:"姜珂",num:"10",apps:8},{name:"罗玛尼",num:"42",apps:8},{name:"金辉",num:"81",apps:8},{name:"Yeti",num:"",apps:6},{name:"丁丁",num:"28",apps:6}]},
   {period:"2026年10月",sourceMatchCount:44,sourceAttendanceDays:9,goals:[{name:"姜珂",num:"10",goals:26},{name:"朱晓程",num:"57",goals:13},{name:"金辉",num:"81",goals:13},{name:"罗玛尼",num:"42",goals:9},{name:"季贝赢",num:"33",goals:6}],recordGoals:[{name:"姜珂",num:"10",goals:26},{name:"朱晓程",num:"57",goals:13},{name:"金辉",num:"81",goals:13},{name:"罗玛尼",num:"42",goals:9},{name:"季贝赢",num:"33",goals:6},{name:"张伟",num:"77",goals:6},{name:"潘磊",num:"94",goals:6},{name:"丁丁",num:"28",goals:5},{name:"姚魏",num:"98",goals:5},{name:"Yeti",num:"",goals:4},{name:"刘洋",num:"29",goals:4},{name:"艾海提",num:"83",goals:4},{name:"郭子瑞",num:"",goals:4},{name:"FM的Leo",num:"",goals:3},{name:"石晔",num:"",goals:3},{name:"邱天乐",num:"55",goals:3},{name:"陈子涵",num:"",goals:3},{name:"黄天翔",num:"95",goals:3},{name:"养乐多",num:"",goals:2},{name:"吴从宝",num:"61",goals:2}],assists:[{name:"姜珂",num:"10",assists:30},{name:"金辉",num:"81",assists:9},{name:"杨坤",num:"8",assists:8},{name:"艾海提",num:"83",assists:6},{name:"丁丁",num:"28",assists:5}],recordAssists:[{name:"姜珂",num:"10",assists:30},{name:"金辉",num:"81",assists:9},{name:"杨坤",num:"8",assists:8},{name:"艾海提",num:"83",assists:6},{name:"丁丁",num:"28",assists:5},{name:"梁琦",num:"",assists:5},{name:"张伟",num:"77",assists:4},{name:"朱晓程",num:"57",assists:4},{name:"王鑫",num:"",assists:4},{name:"郭子瑞",num:"",assists:4},{name:"吴能",num:"41",assists:3},{name:"周潍",num:"",assists:3},{name:"潘磊",num:"94",assists:3},{name:"童超",num:"17",assists:3},{name:"Paul",num:"",assists:2},{name:"Yeti",num:"",assists:2},{name:"刘洋",num:"29",assists:2},{name:"姚魏",num:"98",assists:2},{name:"季贝赢",num:"33",assists:2},{name:"小汤",num:"",assists:2}],apps:[{name:"姜珂",num:"10",apps:9},{name:"金辉",num:"81",apps:9},{name:"罗玛尼",num:"42",apps:8},{name:"朱寿卿",num:"56",apps:6},{name:"朱晓程",num:"57",apps:5}]},
   {period:"2026年9月",sourceMatchCount:37,sourceAttendanceDays:9,goals:[{name:"姜珂",num:"10",goals:23},{name:"潘磊",num:"94",goals:16},{name:"朱晓程",num:"57",goals:13},{name:"王鑫",num:"",goals:10},{name:"艾海提",num:"83",goals:10}],recordGoals:[{name:"姜珂",num:"10",goals:23},{name:"潘磊",num:"94",goals:16},{name:"朱晓程",num:"57",goals:13},{name:"王鑫",num:"",goals:10},{name:"艾海提",num:"83",goals:10},{name:"FM小虎",num:"",goals:5},{name:"张伟",num:"77",goals:5},{name:"焦盐",num:"",goals:5},{name:"丁丁",num:"28",goals:4},{name:"季贝赢",num:"33",goals:4},{name:"杨坤",num:"8",goals:4},{name:"老吴队的高中锋",num:"",goals:4},{name:"邓楠",num:"",goals:4},{name:"吴从宝",num:"61",goals:3},{name:"曹胜飞",num:"72",goals:3},{name:"罗玛尼",num:"42",goals:3},{name:"鲁尼",num:"25",goals:3},{name:"FM带球小能手",num:"",goals:2},{name:"FM的Leo",num:"",goals:2},{name:"周潍",num:"",goals:2}],assists:[{name:"姜珂",num:"10",assists:24},{name:"王鑫",num:"",assists:10},{name:"Yeti",num:"",assists:8},{name:"丁丁",num:"28",assists:4},{name:"潘磊",num:"94",assists:4}],recordAssists:[{name:"姜珂",num:"10",assists:24},{name:"王鑫",num:"",assists:10},{name:"Yeti",num:"",assists:8},{name:"丁丁",num:"28",assists:4},{name:"潘磊",num:"94",assists:4},{name:"吴从宝",num:"61",assists:3},{name:"张伟",num:"77",assists:3},{name:"曹胜飞",num:"72",assists:3},{name:"杨华青",num:"",assists:3},{name:"杨坤",num:"8",assists:3},{name:"罗玛尼",num:"42",assists:3},{name:"艾海提",num:"83",assists:3},{name:"黄纲",num:"18",assists:3},{name:"FM的Leo",num:"",assists:2},{name:"周潍",num:"",assists:2},{name:"戴胜华",num:"",assists:2},{name:"朱晓程",num:"57",assists:2},{name:"焦盐",num:"",assists:2},{name:"老徐",num:"3",assists:2},{name:"胡磊",num:"91",assists:2}],apps:[{name:"姜珂",num:"10",apps:7},{name:"罗玛尼",num:"42",apps:7},{name:"朱寿卿",num:"56",apps:6},{name:"鲍梁剑",num:"22",apps:6},{name:"老徐",num:"3",apps:5}]},
@@ -8703,7 +8690,7 @@ const JOIN_ATTENDANCE = {
 };
 
 const STATS_META = {
-  "asOf":"20261130",
+  "asOf":"20261201",
   "lastMatchDay":"20261128",
   "seasonMatchDays":{"2021":68,"2022":79,"2023":97,"2024":104,"2025":94,"2026":90},
   "ratingThreshold":0.25,
