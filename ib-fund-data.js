@@ -2,13 +2,13 @@
 window.IB_FUND_DATA = {
   "generatedAt": "2026-12-01",
   "fundOverview": {
-    "totalAssets": 1070460.0,
+    "totalAssets": 1081202.0,
     "principal": 1299999.40200079,
-    "nav": 0.8234311480085971,
-    "bonds": 1125678.0,
+    "nav": 0.8316942287326861,
+    "bonds": 1121416.0,
     "etf": 1036450.0,
-    "riskExposure": 3219000.0,
-    "availableFunds": 308473.0,
+    "riskExposure": 3144000.0,
+    "availableFunds": 291365.0,
     "mtdReturn": 0.0
   },
   "lpStats": [
@@ -17,144 +17,144 @@ window.IB_FUND_DATA = {
       "code": "A2501",
       "shares": 781945.982561178,
       "shareRatio": 0.46326845734229505,
-      "marketValue": 495910.35284663405,
+      "marketValue": 500886.78261540405,
       "totalPurchased": 1041323.35876347,
       "totalRedeemed": 351362.313104,
       "totalDividend": 80759.5850908886,
       "netInvestment": 609201.460568577,
-      "pnl": -113291.107721943,
-      "pnlRate": -0.18596657272654402,
+      "pnl": -108314.67795317301,
+      "pnlRate": -0.17779779754973202,
       "bondDividend": 19783.8794708027,
       "etfDividend": 47531.3437233195,
-      "futureOptionsIncome": -457688.35943117004,
-      "totalFutureIncome": -390373.136237048,
-      "expectedYield": -0.640794813381942
+      "futureOptionsIncome": -480784.39234057005,
+      "totalFutureIncome": -413469.169146448,
+      "expectedYield": -0.678706792266307
     },
     {
       "name": "姜汉鹏",
       "code": "A2601",
       "shares": 331485.21569937404,
       "shareRatio": 0.19639034912083903,
-      "marketValue": 210228.013119893,
+      "marketValue": 212337.638250149,
       "totalPurchased": 281870.203104,
       "totalRedeemed": 0.0,
       "totalDividend": 14849.942958413401,
       "netInvestment": 267020.26014558703,
-      "pnl": -56792.24702569401,
-      "pnlRate": -0.212688906058024,
+      "pnl": -54682.621895438,
+      "pnlRate": -0.20478828784611103,
       "bondDividend": 8386.84985920543,
       "etfDividend": 20149.6498197981,
-      "futureOptionsIncome": -194024.814926732,
-      "totalFutureIncome": -165488.31524772802,
-      "expectedYield": -0.6197593963750131
+      "futureOptionsIncome": -203815.764201382,
+      "totalFutureIncome": -175279.264522378,
+      "expectedYield": -0.6564268360266401
     },
     {
       "name": "隋敏",
       "code": "A2507",
       "shares": 226750.130308016,
       "shareRatio": 0.134339437010587,
-      "marketValue": 143804.99374235302,
+      "marketValue": 145248.06797472102,
       "totalPurchased": 200000.0,
       "totalRedeemed": 0.0,
       "totalDividend": 19021.1228155813,
       "netInvestment": 180978.87718441902,
-      "pnl": -37173.883442066,
-      "pnlRate": -0.20540454234438402,
+      "pnl": -35730.809209698,
+      "pnlRate": -0.19743082599240602,
       "bondDividend": 5736.96565753712,
       "etfDividend": 13783.2262372862,
-      "futureOptionsIncome": -132721.309983021,
-      "totalFutureIncome": -113201.11808819801,
-      "expectedYield": -0.6254935374189831
+      "futureOptionsIncome": -139418.739970002,
+      "totalFutureIncome": -119898.548075179,
+      "expectedYield": -0.662500231742522
     },
     {
       "name": "陈言昕",
       "code": "A2505",
       "shares": 177280.57413286302,
       "shareRatio": 0.10503090996936301,
-      "marketValue": 112431.38788580401,
+      "marketValue": 113559.629920695,
       "totalPurchased": 140440.03,
       "totalRedeemed": 0.0,
       "totalDividend": 19869.7911920718,
       "netInvestment": 120570.238807928,
-      "pnl": -8138.850922124,
-      "pnlRate": -0.0675029841741413,
+      "pnl": -7010.608887233,
+      "pnlRate": -0.0581454342012303,
       "bondDividend": 4485.34501024165,
       "etfDividend": 10776.171362856601,
-      "futureOptionsIncome": -103765.80600634801,
-      "totalFutureIncome": -88504.2896332498,
-      "expectedYield": -0.734047560229517
+      "futureOptionsIncome": -109002.073044845,
+      "totalFutureIncome": -93740.5566717468,
+      "expectedYield": -0.7774767438345901
     },
     {
       "name": "夏浩",
       "code": "A2506",
       "shares": 74689.4904458598,
       "shareRatio": 0.0442502241717553,
-      "marketValue": 47368.0949668972,
+      "marketValue": 47843.4308749501,
       "totalPurchased": 68012.25,
       "totalRedeemed": 0.0,
       "totalDividend": 7730.356847133749,
       "netInvestment": 60281.8931528663,
-      "pnl": -12913.7981859691,
-      "pnlRate": -0.21422350079851601,
+      "pnl": -12438.4622779162,
+      "pnlRate": -0.20633828215006503,
       "bondDividend": 1889.70582325481,
       "etfDividend": 4540.07300002209,
-      "futureOptionsIncome": -43717.2274188915,
-      "totalFutureIncome": -37287.4485956146,
-      "expectedYield": -0.6185513865840101
+      "futureOptionsIncome": -45923.301710204905,
+      "totalFutureIncome": -39493.522886928,
+      "expectedYield": -0.6551473555546451
     },
     {
       "name": "张文",
       "code": "A2504",
       "shares": 43791.4528055676,
       "shareRatio": 0.0259445015876477,
-      "marketValue": 27772.5511695134,
+      "marketValue": 28051.2470055679,
       "totalPurchased": 40270.62,
       "totalRedeemed": 0.0,
       "totalDividend": 4729.472290126129,
       "netInvestment": 35541.1477098739,
-      "pnl": -7768.5965403605005,
-      "pnlRate": -0.21858035097167802,
+      "pnl": -7489.900704306,
+      "pnlRate": -0.21073885304568202,
       "bondDividend": 1107.9599403005,
       "etfDividend": 2661.90586289265,
-      "futureOptionsIncome": -25631.998422755,
-      "totalFutureIncome": -21862.1326195619,
-      "expectedYield": -0.6151217399625011
+      "futureOptionsIncome": -26925.4494509643,
+      "totalFutureIncome": -23155.5836477712,
+      "expectedYield": -0.651514797349614
     },
     {
       "name": "姜玥",
       "code": "A2502",
       "shares": 41115.976412506905,
       "shareRatio": 0.024359399996347,
-      "marketValue": 26075.7633200896,
+      "marketValue": 26337.4319948503,
       "totalPurchased": 40680.1470625343,
       "totalRedeemed": 0.0,
       "totalDividend": 4810.56166483818,
       "netInvestment": 35869.5853976961,
-      "pnl": -9793.8220776065,
-      "pnlRate": -0.273039734611361,
+      "pnl": -9532.1534028458,
+      "pnlRate": -0.26574473323737,
       "bondDividend": 1040.268176844,
       "etfDividend": 2499.2744396251996,
-      "futureOptionsIncome": -24065.9894805185,
-      "totalFutureIncome": -20526.4468640493,
-      "expectedYield": -0.5722521360775951
+      "futureOptionsIncome": -25280.4160080582,
+      "totalFutureIncome": -21740.873391589,
+      "expectedYield": -0.6061088565853741
     },
     {
       "name": "姜子豪",
       "code": "A2503",
       "shares": 10830.7159103217,
       "shareRatio": 0.006416720801164581,
-      "marketValue": 6868.842948814639,
+      "marketValue": 6937.77136366075,
       "totalPurchased": 10000.0,
       "totalRedeemed": 0.0,
       "totalDividend": 1218.46087512185,
       "netInvestment": 8781.539124878149,
-      "pnl": -1912.69617606351,
-      "pnlRate": -0.217808763232043,
+      "pnl": -1843.7677612174,
+      "pnlRate": -0.20995952247072402,
       "bondDividend": 274.026061813733,
       "etfDividend": 658.3555541994859,
-      "futureOptionsIncome": -6339.43099269312,
-      "totalFutureIncome": -5407.0493766799,
-      "expectedYield": -0.6157291221719551
+      "futureOptionsIncome": -6659.33361598921,
+      "totalFutureIncome": -5726.95199997599,
+      "expectedYield": -0.652158114714937
     },
     {
       "name": "管理人",
@@ -2488,8 +2488,8 @@ window.IB_FUND_DATA = {
     {
       "seq": 4,
       "date": "2026-12-01",
-      "expectedIncome": 78750.66,
-      "riskExposure": -80000.0
+      "expectedIncome": 82354.01,
+      "riskExposure": -155000.0
     },
     {
       "seq": 5,
@@ -2670,8 +2670,8 @@ window.IB_FUND_DATA = {
     {
       "seq": 22,
       "date": "2026-12",
-      "nav": 0.823431136607738,
-      "change": 0.0211199610711037
+      "nav": 0.8316942172174201,
+      "change": 0.0313668368271577
     }
   ],
   "dividendPlan": {
@@ -2738,18 +2738,18 @@ window.IB_FUND_DATA = {
     {
       "strategy": "C",
       "label": "备兑看涨 (Covered Call)",
-      "premium": -20971.911,
-      "premiumRatio": 1.1956871270553,
-      "exposure": 675000.0,
-      "exposureRatio": 0.20724593183911602
+      "premium": -17368.561,
+      "premiumRatio": 1.24628378259595,
+      "exposure": 600000.0,
+      "exposureRatio": 0.188560653676933
     },
     {
       "strategy": "P",
       "label": "卖出看跌 (Cash-Secured Put)",
       "premium": 3432.28,
-      "premiumRatio": -0.195687127055296,
+      "premiumRatio": -0.24628378259594502,
       "exposure": 2582000.0,
-      "exposureRatio": 0.792754068160884
+      "exposureRatio": 0.811439346323067
     }
   ]
 };
