@@ -6,7 +6,7 @@ window.IB_FUND_DATA = {
     "principal": 1299999.40200079,
     "nav": 0.831798844165424,
     "bonds": 1110964.0,
-    "etf": 1036450.0,
+    "etf": 1039490.0,
     "riskExposure": 3039000.0,
     "availableFunds": 291934.0,
     "mtdReturn": 0.0
