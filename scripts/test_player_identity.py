@@ -1,5 +1,6 @@
 """CSV edits must replace cached identities and every derived statistic."""
 import copy
+from collections import Counter, defaultdict
 import csv
 import json
 import tempfile
@@ -7,7 +8,8 @@ import unittest
 from pathlib import Path
 
 from reconcile_stats import load_data, rebuild_player_profiles, reconcile, validate
-from stats_model import parse_matches, read_roster
+from relationship_stats import compute_relationships
+from stats_model import parse_matches, read_roster, person, today_code
 
 
 class PlayerIdentityTests(unittest.TestCase):
@@ -58,6 +60,10 @@ class PlayerIdentityTests(unittest.TestCase):
             self.assertEqual(match['homeScorers'], ['Carlo'] * 3)
             self.assertEqual(match['homeAssists'], ['Yeti', 'Yeti', ''])
             self.assertEqual(match['awayScorers'], ['未知访客'])
+            chemistry = compute_relationships({'Carlo': {}, 'Yeti': {}}, [match], {})['PLAYER_CHEMISTRY']
+            self.assertEqual(chemistry['Carlo']['a2me']['count'], 2)
+            self.assertEqual(chemistry['Carlo']['a2me']['name'], 'Yeti')
+            self.assertNotIn('carlo', chemistry)
 
     def test_empty_or_ambiguous_roster_stops_sync(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -86,13 +92,34 @@ class PlayerIdentityTests(unittest.TestCase):
         self.assertEqual(actual['STATS_META']['archivedPlayers'], 0)
 
     def test_monthly_and_chemistry_use_roster_spelling(self):
-        data, _ = reconcile(copy.deepcopy(load_data()), '20261122')
-        november = next(row for row in data['MONTHLY_HISTORY'] if row['period'] == '2026年11月')
-        self.assertEqual([p['goals'] for p in november['recordGoals'] if p['name'] == 'Carlo'], [3])
-        self.assertFalse(any(p['name'] == 'carlo' for p in november['recordGoals']))
-        self.assertEqual(data['PLAYER_CHEMISTRY']['Carlo']['a2me']['count'], 3)
-        self.assertNotIn('carlo', data['PLAYER_CHEMISTRY'])
-        self.assertNotIn('yeti的意大利回来的朋友', json.dumps(data, ensure_ascii=False))
+        # Live CSV totals advance with each sync. Use the same current cutoff for
+        # roster, details and reconciliation; fixed dates belong only to fixtures.
+        asOf = today_code()
+        roster = read_roster(as_of=asOf)[0]
+        matches = parse_matches(as_of=asOf, roster=roster)
+        data, _ = reconcile(copy.deepcopy(load_data()), asOf)
+        monthlyGoals = defaultdict(Counter)
+        assistPairs = defaultdict(Counter)
+        for match in matches:
+            for side in ('home', 'away'):
+                for scorer in match[side+'Scorers']:
+                    if person(scorer) and (match[side+'Rf'] or scorer in roster):
+                        monthlyGoals[match['dateCode'][:6]][scorer] += 1
+                for scorer, assister in zip(match[side+'Scorers'], match[side+'Assists']):
+                    if (person(scorer) and person(assister) and scorer != assister
+                            and (match[side+'Rf'] or scorer in roster or assister in roster)):
+                        assistPairs[scorer][assister] += 1
+        for month in data['MONTHLY_HISTORY']:
+            year, monthNumber = month['period'].rstrip('月').split('年')
+            expected = monthlyGoals[f'{year}{int(monthNumber):02d}']
+            expectedLeaders = sorted(expected.items(), key=lambda item: (-item[1], item[0]))[:20]
+            self.assertEqual([(p['name'], p['goals']) for p in month['recordGoals']], expectedLeaders)
+        for scorer, partners in assistPairs.items():
+            actual = data['PLAYER_CHEMISTRY'][scorer]
+            self.assertEqual({p['name']: p['count'] for p in actual['a2mePartners']}, dict(partners))
+        canonical = {name.casefold(): name for name in roster}
+        for name in data['PLAYER_CHEMISTRY']:
+            self.assertEqual(name, canonical.get(name.casefold(), name))
 
 
 if __name__ == '__main__':
