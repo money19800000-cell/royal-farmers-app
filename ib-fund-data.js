@@ -7,7 +7,7 @@ window.IB_FUND_DATA = {
     "nav": 0.846198850789419,
     "bonds": 1113567.0,
     "etf": 1036260.0,
-    "riskExposure": 3156500.0,
+    "riskExposure": 3136500.0,
     "availableFunds": 308892.0,
     "mtdReturn": 0.0
   },
@@ -26,9 +26,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.163458715001417,
       "bondDividend": 19783.8794708027,
       "etfDividend": 47531.3437233195,
-      "futureOptionsIncome": -348831.15536038,
-      "totalFutureIncome": -281515.932166258,
-      "expectedYield": -0.462106462948258
+      "futureOptionsIncome": -254176.063497377,
+      "totalFutureIncome": -186860.840303255,
+      "expectedYield": -0.30673078184818403
     },
     {
       "name": "姜汉鹏",
@@ -44,9 +44,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.190919915382524,
       "bondDividend": 8386.84985920543,
       "etfDividend": 20149.6498197981,
-      "futureOptionsIncome": -147877.69661346302,
-      "totalFutureIncome": -119341.196934459,
-      "expectedYield": -0.44693686115574505
+      "futureOptionsIncome": -107751.186287927,
+      "totalFutureIncome": -79214.6866089235,
+      "expectedYield": -0.296661708612423
     },
     {
       "name": "隋敏",
@@ -62,9 +62,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.183434140502476,
       "bondDividend": 5736.96565753712,
       "etfDividend": 13783.2262372862,
-      "futureOptionsIncome": -101154.69827517601,
-      "totalFutureIncome": -81634.5063803527,
-      "expectedYield": -0.45107201265906005
+      "futureOptionsIncome": -73706.44111557861,
+      "totalFutureIncome": -54186.2492207553,
+      "expectedYield": -0.299406483583933
     },
     {
       "name": "陈言昕",
@@ -80,9 +80,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.0417196324614084,
       "bondDividend": 4485.34501024165,
       "etfDividend": 10776.171362856601,
-      "futureOptionsIncome": -79086.0096181645,
-      "totalFutureIncome": -63824.493245066304,
-      "expectedYield": -0.529355285981814
+      "futureOptionsIncome": -57626.0758064841,
+      "totalFutureIncome": -42364.559433385904,
+      "expectedYield": -0.351368296623132
     },
     {
       "name": "夏浩",
@@ -98,9 +98,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.192496941353637,
       "bondDividend": 1889.70582325481,
       "etfDividend": 4540.07300002209,
-      "futureOptionsIncome": -33319.4642936464,
-      "totalFutureIncome": -26889.685470369503,
-      "expectedYield": -0.44606571001645706
+      "futureOptionsIncome": -24278.2507865475,
+      "totalFutureIncome": -17848.4719632706,
+      "expectedYield": -0.296083467684225
     },
     {
       "name": "张文",
@@ -116,9 +116,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.196974257542741,
       "bondDividend": 1107.9599403005,
       "etfDividend": 2661.90586289265,
-      "futureOptionsIncome": -19535.6500548049,
-      "totalFutureIncome": -15765.7842516118,
-      "expectedYield": -0.443592434895731
+      "futureOptionsIncome": -14234.664973266801,
+      "totalFutureIncome": -10464.7991700737,
+      "expectedYield": -0.294441790554963
     },
     {
       "name": "姜玥",
@@ -134,9 +134,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.252939431998493,
       "bondDividend": 1040.268176844,
       "etfDividend": 2499.2744396251996,
-      "futureOptionsIncome": -18342.1027482839,
-      "totalFutureIncome": -14802.5601318147,
-      "expectedYield": -0.41267720180466505
+      "futureOptionsIncome": -13364.985899859601,
+      "totalFutureIncome": -9825.4432833904,
+      "expectedYield": -0.27392129500391404
     },
     {
       "name": "姜子豪",
@@ -152,9 +152,9 @@ window.IB_FUND_DATA = {
       "pnlRate": -0.19618133555996,
       "bondDividend": 274.026061813733,
       "etfDividend": 658.3555541994859,
-      "futureOptionsIncome": -4831.6523502082,
-      "totalFutureIncome": -3899.27073419498,
-      "expectedYield": -0.44403044600101205
+      "futureOptionsIncome": -3520.5868389107,
+      "totalFutureIncome": -2588.20522289748,
+      "expectedYield": -0.294732527645989
     },
     {
       "name": "管理人",
@@ -2488,8 +2488,8 @@ window.IB_FUND_DATA = {
     {
       "seq": 4,
       "date": "2026-12-01",
-      "expectedIncome": 79723.47,
-      "riskExposure": -115000.0
+      "expectedIncome": 80649.36,
+      "riskExposure": -135000.0
     },
     {
       "seq": 5,
@@ -2739,17 +2739,17 @@ window.IB_FUND_DATA = {
       "strategy": "C",
       "label": "备兑看涨 (Covered Call)",
       "premium": -19610.271,
-      "premiumRatio": 0.9952557256737561,
+      "premiumRatio": 0.96586804454713,
       "exposure": 630000.0,
-      "exposureRatio": 0.197213961496322
+      "exposureRatio": 0.19845644983462002
     },
     {
       "strategy": "P",
       "label": "卖出看跌 (Cash-Secured Put)",
-      "premium": -93.48,
-      "premiumRatio": 0.00474427432624377,
-      "exposure": 2564500.0,
-      "exposureRatio": 0.802786038503678
+      "premium": -692.99,
+      "premiumRatio": 0.0341319554528704,
+      "exposure": 2544500.0,
+      "exposureRatio": 0.80154355016538
     }
   ]
 };
