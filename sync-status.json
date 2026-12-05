@@ -533,11 +533,11 @@
     },
     {
       "id": "姜珂:season_assists:2026:300",
-      "date": "2026-12-04"
+      "date": "2026-12-03"
     },
     {
       "id": "张伟:career_assists:all:100",
-      "date": "2026-12-04"
+      "date": "2026-12-03"
     },
     {
       "id": "童超:career_apps:all:100",
@@ -550,14 +550,14 @@
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
     "components.jsx": "6e4e3f0ac279f619df25cfd0fd36d63c6c94316fb2961e16eec26d2c3b0f0cfe",
     "components.min.js": "5054dd5beed1c22e5612233b12860614d65e79f34467f57e7044153dd167af9c",
-    "data.jsx": "971ef8529b4921ea1d0e07a6ffcb4bb55bf54463700e76d40e2e8574a64bf1af",
-    "data.min.js": "013623e7636cbe958e41c675a27a2d6c3a9b44959bdb9893868b18f7401ddc51",
+    "data.jsx": "02b5bb862ed76df8ef70ea08fd4ec72f4986825f19ea009dd1fbf2c1911d5075",
+    "data.min.js": "78c5f54e536ac91d67d866e0634842307f28e8dd7db057ec35f43da8dc86d987",
     "docs/milestone-consistency.md": "7fd2e50dd5d1ee55492f02d0e156a8f4077c4c8470006ec537d9c9238dfe6797",
     "docs/milestone-source-rules.md": "79ec472eefb7bdf3e3629a4246e7f116a7fcfb48a7a6c86ab734432af7400df1",
     "docs/statistics-consistency.md": "d32711e53633f2958cf96e4e8a1818ce3020687f1dfe5b7d6abc31c02ae7db7d",
     "docs/sync-workflow.md": "0e0c06372ed64bf1df3093da198881d8e05755c321e1b653cfe6f8edb68a102c",
     "ib-fund-data.js": "1e506859ba77035c9e2504253d8305875d505ce194c5df9138783a7bd7ec143b",
-    "index.html": "0a6594d6b42047fc27dc1337bf5064902606200d6aefcf597417cd7132d3b885",
+    "index.html": "f0b0bdefdd1076203f3925eac833a7380c9346b1421232ecf252a81693ea66d4",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "9b1ecd579a99521e94e0cc66582c9860934c093ce776ffb14d685732c396fa8b",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
