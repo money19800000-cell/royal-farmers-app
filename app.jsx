@@ -8,7 +8,11 @@ function routeFromLocation(){
   const raw=location.hash.slice(1).replace(/^\//,'');
   const [path,query='']=raw.split('?');
   const q=new URLSearchParams(query);
-  return {page:PAGE_TITLES[path]?path:'home',season:D.SEASONS.includes(q.get('season'))?q.get('season'):CURRENT_YEAR,player:q.get('player')||'',record:q.get('record')||''};
+  const season=D.SEASONS.includes(q.get('season'))?q.get('season'):CURRENT_YEAR;
+  const rawMonth=q.get('month');
+  const month=path==='rankings' && /^(0?[1-9]|1[0-2])$/.test(rawMonth) &&
+    D.MONTHLY_HISTORY.some(m=>m.period===`${season}年${Number(rawMonth)}月`) ? Number(rawMonth) : null;
+  return {page:PAGE_TITLES[path]?path:'home',season,month,player:q.get('player')||'',record:q.get('record')||''};
 }
 function routeUrl(page,params={}){
   const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v!==null&&v!==undefined&&v!==''));
@@ -31,8 +35,8 @@ function App(){
     if(location.hash!==next)location.hash=next;
     setSearch(false);setMatch(null);
   }
-  function showPlayer(p){if(p)navigate(active,{season,record:route.record,player:p.name});}
-  function closePlayer(){navigate(active,{season,record:route.record});}
+  function showPlayer(p){if(p)navigate(active,{season,month:route.month,record:route.record,player:p.name});}
+  function closePlayer(){navigate(active,{season,month:route.month,record:route.record});}
   function openRecord(record){navigate('record-ranking',{record:record.label});}
   useEffect(()=>{
     const change=()=>{setRoute(routeFromLocation());setCopied(false);};
@@ -40,7 +44,19 @@ function App(){
     window.addEventListener('hashchange',change);window.addEventListener('keydown',shortcut);
     return()=>{window.removeEventListener('hashchange',change);window.removeEventListener('keydown',shortcut);};
   },[]);
-  useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});headingRef.current?.focus({preventScroll:true});},[active,season,route.record]);
+  useEffect(()=>{
+    if(route.month){
+      // 分享的月榜链接直接定位到月份按钮，站内切换时保留当前阅读位置。
+      const tabs=document.querySelector('.mr-month-tabs');
+      const bounds=tabs?.getBoundingClientRect();
+      if(bounds && (bounds.top<80 || bounds.bottom>window.innerHeight)){
+        tabs.scrollIntoView({block:'start',behavior:'instant'});
+      }
+      return;
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    headingRef.current?.focus({preventScroll:true});
+  },[active,season,route.month,route.record]);
   useEffect(()=>{document.title=(route.player||route.record||PAGE_TITLES[active])+' · Royal Farmers FC';},[route]);
   async function share(){try{await navigator.clipboard.writeText(location.href);setCopied(true);}catch{setCopied(false);window.prompt('复制页面链接',location.href);}}
   const navGroup=['home','match','rankings','squad-roster','data'];
@@ -61,7 +77,11 @@ function App(){
     <Section title="每一份热爱，都留下纪录" kicker="CLUB ARCHIVE" action={<a className="section__cta" href={routeUrl('records')}>全部队史纪录 ↗</a>}><div className="ui-records">{D.RECORDS.season.slice(0,3).map(r=><button key={r.label} onClick={()=>openRecord(r)}><PlayerAvatar name={r.holder} photo={r.photo} className="ui-card-avatar"/><span>{r.label} ↗</span><strong>{r.value}<small>{r.unit}</small></strong><p>{r.holder} · {r.ctx}</p></button>)}</div><a className="ui-data-banner" href={routeUrl('data')}><div><span className="section__eyebrow">THE NUMBERS BEHIND THE CLUB</span><h3>球队的故事，不止于比分。</h3><p>探索月度榜单、出勤、球员对比与更多历史数据。</p></div><span>进入数据中心 ↗</span></a></Section>
   </>;
   else if(active==='data')content=<Section title="从这里，读懂球队" kicker="EXPLORE THE CLUB"><div className="ui-hub">{links.map(([id,no,title,description])=><a key={id} href={routeUrl(id)}><span className="ui-hub__no">{no} ↗</span><h2>{title}</h2><p>{description}</p></a>)}</div></Section>;
-  else if(active==='rankings')content=<><Section title={season==='总榜'?'历史总榜':season+' 赛季榜单'} kicker="RANKINGS" action={seasonControl}>{rankingSection}<div className="ui-actions"><a className="section__cta" href={routeUrl('all-rankings')}>完整历史排名 ↗</a><a className="section__cta" href={routeUrl('season-summary',{season:season==='总榜'?CURRENT_YEAR:season})}>赛季总结 ↗</a></div></Section><RankingRace onPlayerClick={showPlayer}/><MonthlyRankings onPlayerClick={showPlayer}/></>;
+  else if(active==='rankings')content=<><Section title={season==='总榜'?'历史总榜':season+' 赛季榜单'} kicker="RANKINGS" action={seasonControl}>{rankingSection}<div className="ui-actions"><a className="section__cta" href={routeUrl('all-rankings')}>完整历史排名 ↗</a><a className="section__cta" href={routeUrl('season-summary',{season:season==='总榜'?CURRENT_YEAR:season})}>赛季总结 ↗</a></div></Section>
+    <RankingRace onPlayerClick={showPlayer}/>
+    <MonthlyRankings season={season} month={route.month} onPlayerClick={showPlayer}
+      onMonthChange={(year,month)=>navigate('rankings',{season:year,month})}/>
+  </>;
   else if(active==='match')content=<><Section title="最近一场" kicker="MATCH DAY" action={<a href={routeUrl('external-stats')} className="section__cta">对外战绩 ↗</a>}><FeaturedMatch/></Section><Section title="最近战报" kicker="RECENT FIXTURES" action={<a className="section__cta" href={routeUrl('all-fixtures')}>全部战报 ↗</a>}><Fixtures onMatchClick={setMatch}/></Section></>;
   else if(active==='all-fixtures')content=<Section title="全部战报" kicker="MATCH ARCHIVE"><AllFixtures/></Section>;
   else if(active==='records')content=<ClubRecords key={route.record} initialTab={route.record||'season'} onRecordClick={openRecord}/>;

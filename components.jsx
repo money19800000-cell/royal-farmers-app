@@ -530,7 +530,7 @@ function MonthlyLeadersTrend({ months, year }) {
 }
 
 // ---------- MONTHLY RANKINGS ----------
-function MonthlyRankings({ onPlayerClick }) {
+function MonthlyRankings({ season, month, onMonthChange, onPlayerClick }) {
   // ── 数据准备 ──
   const history = (MONTHLY_HISTORY && MONTHLY_HISTORY.length > 0)
     ? MONTHLY_HISTORY
@@ -548,24 +548,15 @@ function MonthlyRankings({ onPlayerClick }) {
   Object.values(byYear).forEach(arr => arr.sort((a, b) => b._mo - a._mo));
   const years = Object.keys(byYear).sort((a, b) => b - a); // 降序，最新年在前
 
-  // 优先打开浏览器日历所在月；数据同步稍晚或月初无赛果时仍展示该月空榜。
-  const calendarNow = new Date();
-  const calendarYear = String(calendarNow.getFullYear());
-  const calendarMonth = calendarNow.getMonth() + 1;
-  const initialYear = byYear[calendarYear] ? calendarYear : (years[0] || '2026');
-  const initialMonthIndex = Math.max(
-    0,
-    (byYear[initialYear] || []).findIndex(m => m._mo === calendarMonth)
-  );
-  const [selYear, setSelYear]   = useState(initialYear);
-  const [selMoIdx, setSelMoIdx] = useState(initialMonthIndex);
-
+  // 按链接的赛季和月份展示。未指定月份时默认选中该赛季已同步的最新月。
+  const selYear = byYear[season] ? season : years[0];
   const monthsInYear = byYear[selYear] || [];
-  const current = monthsInYear[selMoIdx] || monthsInYear[0];
+  const selMoIdx = Math.max(0, monthsInYear.findIndex(m => m._mo === month));
+  const current = monthsInYear[selMoIdx];
 
-  function handleYearClick(yr) {
-    setSelYear(yr);
-    setSelMoIdx(0);
+  function selectMonth(index) {
+    const target = monthsInYear[index];
+    if (target) onMonthChange(selYear, target._mo);
   }
 
   // ── 滑动支持 ──
@@ -587,8 +578,7 @@ function MonthlyRankings({ onPlayerClick }) {
     if (!dragging.current) return;
     const diff = touchStartX.current - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) {
-      if (diff > 0 && selMoIdx < monthsInYear.length - 1) setSelMoIdx(selMoIdx + 1);
-      if (diff < 0 && selMoIdx > 0)                       setSelMoIdx(selMoIdx - 1);
+      selectMonth(selMoIdx + (diff > 0 ? 1 : -1));
     }
     dragging.current = false;
   }
@@ -624,7 +614,7 @@ function MonthlyRankings({ onPlayerClick }) {
     const noSourceRecords = m.sourceMatchCount === 0 && m.sourceAttendanceDays === 0;
     return (
       <>
-      {noSourceRecords && <p className="stats-note" role="note">原始数据中暂无 {m.period} 的比赛或出勤记录，进球、助攻榜暂为空；后续补录后将自动更新。</p>}
+      {noSourceRecords && <p className="stats-note" role="note">{m.period}暂无比赛或出勤记录。补录后，月榜会在下次同步时更新。</p>}
       <div className="mr-grid">
         <div className="mr-panel">
           <div className="mr-panel-title">⚽ 射手榜</div>
@@ -668,7 +658,8 @@ function MonthlyRankings({ onPlayerClick }) {
             <button
               key={yr}
               className={`mr-year-tab ${yr === selYear ? 'mr-year-tab--active' : ''}`}
-              onClick={() => handleYearClick(yr)}
+              aria-pressed={yr === selYear}
+              onClick={() => onMonthChange(yr, byYear[yr][0]._mo)}
             >{yr}</button>
           ))}
         </div>
@@ -681,7 +672,8 @@ function MonthlyRankings({ onPlayerClick }) {
             <button
               key={i}
               className={`mr-month-tab ${i === selMoIdx ? 'mr-month-tab--active' : ''}`}
-              onClick={() => setSelMoIdx(i)}
+              aria-pressed={i === selMoIdx}
+              onClick={() => selectMonth(i)}
             >{m._mo}月</button>
           ))}
         </div>
@@ -690,7 +682,7 @@ function MonthlyRankings({ onPlayerClick }) {
         <div className="mr-carousel-wrap" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
           <div className="mr-carousel-track" style={{ transform: `translateX(-${selMoIdx * 100}%)` }}>
             {monthsInYear.map((m, i) => (
-              <div className="mr-carousel-slide" key={i}>
+              <div className="mr-carousel-slide" aria-hidden={i !== selMoIdx} key={m.period}>
                 <MonthPanel m={m} />
               </div>
             ))}

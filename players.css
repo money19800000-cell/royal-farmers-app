@@ -648,11 +648,11 @@
 }
 
 .mr-panel-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--rf-fg-3);
+  color: var(--rf-fg);
   padding: 14px 16px 10px;
   border-bottom: 1px solid var(--rf-line);
 }
@@ -739,6 +739,8 @@
   width: 100%;
   flex-shrink: 0;
 }
+/* 只让当前月份决定轮播高度，避免空榜下方留出整个月榜的空间。 */
+.mr-carousel-slide[aria-hidden="true"] { height: 0; }
 
 /* 左右箭头导航 */
 .mr-nav {
@@ -780,14 +782,14 @@
   border-radius: 24px;
   border: 1px solid var(--rf-line-strong);
   background: var(--rf-graphite-2);
-  color: var(--rf-fg-3);
+  color: var(--rf-fg-2);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 150ms ease;
 }
-.mr-year-tab:hover { border-color: var(--rf-gold); color: var(--rf-fg); }
+.mr-year-tab:not(.mr-year-tab--active):hover { border-color: var(--rf-gold); color: var(--rf-fg); }
 .mr-year-tab--active {
   background: var(--rf-gold);
   border-color: var(--rf-gold);
@@ -797,6 +799,7 @@
 /* 月份切换栏（第二级） */
 .mr-month-tabs {
   display: flex;
+  scroll-margin-top: 100px;
   gap: 6px;
   margin-bottom: 20px;
   flex-wrap: wrap;
@@ -806,7 +809,7 @@
   border-radius: 16px;
   border: 1px solid var(--rf-line);
   background: transparent;
-  color: var(--rf-fg-4);
+  color: var(--rf-fg-2);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -826,8 +829,8 @@
 .mr-empty {
   padding: 24px 16px;
   text-align: center;
-  color: var(--rf-fg-4);
-  font-size: 12px;
+  color: var(--rf-fg-2);
+  font-size: 14px;
   letter-spacing: 0.06em;
 }
 
