@@ -5120,18 +5120,11 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
     return g;
   }, [allPlayers]);
 
-  // 分位置分组（用于「全部」视图按位置排列）
-  const grouped = React.useMemo(() => {
-    if (posTab !== 'all') return { [posTab]: filtered };
-    const g = {};
-    POS_ORDER.forEach(pos => {
-      const list = filtered.filter(p => p.pos === pos);
-      if (list.length) g[pos] = list;
-    });
-    const other = filtered.filter(p => !POS_ORDER.includes(p.pos));
-    if (other.length) g['其他'] = other;
-    return g;
-  }, [filtered, posTab]);
+  // 先按现役状态分区，再按累计出勤数从高到低排列。
+  const grouped = React.useMemo(() => ({
+    active: filtered.filter(p => (p.r50 ?? 0) >= 1).sort((a, b) => (b.apps ?? 0) - (a.apps ?? 0)),
+    left: filtered.filter(p => (p.r50 ?? 0) < 1).sort((a, b) => (b.apps ?? 0) - (a.apps ?? 0)),
+  }), [filtered]);
 
   const [trialOpen, setTrialOpen] = useState({});
   const toggleTrial = pos => setTrialOpen(prev => ({ ...prev, [pos]: !prev[pos] }));
@@ -5222,21 +5215,21 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
 
         {/* 统计概览 */}
         <div style={{ display: 'flex', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
-          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid var(--rf-line)' }}>
-            <span style={{ fontSize: 22, fontWeight: 800 }}>{allPlayers.length - trialCount}</span>
-            <span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>历史球员</span>
+          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid var(--rf-line)', flex: '1 1 220px' }}>
+            <div><span style={{ fontSize: 22, fontWeight: 800 }}>{allPlayers.length - trialCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>历史球员</span></div>
+            <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>历史花名册中有过出场记录的球员，不含试训</div>
           </div>
-          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(34,197,94,0.4)' }}>
-            <span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(34,197,94)' }}>{activeCount}</span>
-            <span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>现役（近50场有出场）</span>
+          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(34,197,94,0.4)', flex: '1 1 220px' }}>
+            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(34,197,94)' }}>{activeCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>现役（近50场有出场）</span></div>
+            <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>最近 50 场比赛中至少有 1 次出场记录</div>
           </div>
-          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid var(--rf-line)' }}>
-            <span style={{ fontSize: 22, fontWeight: 800, color: 'var(--rf-fg-3)' }}>{leftCount}</span>
-            <span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>离队</span>
+          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid var(--rf-line)', flex: '1 1 220px' }}>
+            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'var(--rf-fg-3)' }}>{leftCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>离队</span></div>
+            <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>最近 50 场比赛没有出场记录</div>
           </div>
-          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(251,191,36,0.4)' }}>
-            <span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(251,191,36)' }}>{trialCount}</span>
-            <span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>试训</span>
+          <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(251,191,36,0.4)', flex: '1 1 220px' }}>
+            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(251,191,36)' }}>{trialCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>试训</span></div>
+            <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>总出场次数为 1，不计入主列表</div>
           </div>
         </div>
 
@@ -5255,19 +5248,18 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
           ))}
         </div>
 
-        {/* 球员卡片（按位置分组） */}
+        {/* 球员卡片：现役优先，各区内按累计出勤数降序 */}
         {Object.entries(grouped).map(([pos, players]) => {
-          const trials = posTab === 'all' ? (trialByPos[pos] || []) : (statusTab === 'left' ? [] : (trialByPos[pos] || []));
-          const posLabel = pos === '门将' ? '⛔ 门将' : pos === '后卫' ? '🛡️ 后卫' : pos === '前卫' ? '⚙️ 前卫' : pos === '前锋' ? '⚡ 前锋' : pos;
+          if (!players.length) return null;
+          const trials = [];
+          const posLabel = pos === 'active' ? '🟢 现役球员' : '⬜ 其他球员';
           return (
             <div key={pos} style={{ marginBottom: 36 }}>
-              {posTab === 'all' && (
-                <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ fontWeight: 700, fontSize: 15 }}>{posLabel}</span>
-                  <span style={{ fontSize: 12, color: 'var(--rf-fg-3)' }}>{players.length} 人</span>
+                  <span style={{ fontSize: 12, color: 'var(--rf-fg-3)' }}>{players.length} 人 · 按出勤数排序</span>
                   <div style={{ flex: 1, height: 1, background: 'var(--rf-line)' }} />
-                </div>
-              )}
+              </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12 }}>
                 {players.map(p => <PlayerCard key={p.name} p={p} />)}
               </div>
@@ -5291,6 +5283,18 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
             </div>
           );
         })}
+
+        {posTab === 'all' && Object.entries(trialByPos).map(([pos, trials]) => (
+          <div key={`trial-${pos}`} style={{ marginBottom: 12 }}>
+            <button onClick={() => toggleTrial(pos)} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: '1px dashed var(--rf-line)', borderRadius: 8, padding: '7px 14px', cursor: 'pointer', color: 'var(--rf-fg-3)', fontSize: 13 }}>
+              <span style={{ fontSize: 11 }}>{trialOpen[pos] ? '▾' : '▸'}</span>
+              试训球员 · {pos} · {trials.length} 人
+            </button>
+            {!!trialOpen[pos] && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12, marginTop: 12 }}>
+              {trials.map(p => <PlayerCard key={p.name} p={p} />)}
+            </div>}
+          </div>
+        ))}
 
         {/* 单位置视图下的试训折叠（posTab !== 'all' 时 grouped 只有一个 key） */}
         {posTab !== 'all' && statusTab !== 'left' && !!trialByPos[posTab] && !grouped[posTab] && (
