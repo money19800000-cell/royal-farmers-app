@@ -1,6 +1,6 @@
 {
   "ruleVersion": "2026-11-13.verified-away-columns-v2",
-  "asOf": "20261217",
+  "asOf": "20261218",
   "milestoneCount": 134,
   "milestones": [
     {
@@ -546,14 +546,14 @@
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
     "components.jsx": "f9b7e758e46aba58aa92d787631fc19e748ad6f3952ef867cf6cdf7dd203e271",
     "components.min.js": "8d1e33f05ab4964dbd5201372ee7a8b129db2b758b27a465a3e8ed4ab40e0b02",
-    "data.jsx": "2883fe373acddb80f51528f46e412e8fc915f076fc10b896ca4272520341d4d9",
-    "data.min.js": "4c55d36645476d212017bf53a6661f8fc6aecd61e3b4bcb86ff71886318509db",
+    "data.jsx": "2b59da38f31c35b30723177bc9a06e2b474a483f5b227f138e2f050f756dc23e",
+    "data.min.js": "52359cbe4db79591c2c95ba16d765afad4a13a04f6d6a2dd49c7719a808d90cf",
     "docs/milestone-consistency.md": "7fd2e50dd5d1ee55492f02d0e156a8f4077c4c8470006ec537d9c9238dfe6797",
     "docs/milestone-source-rules.md": "79ec472eefb7bdf3e3629a4246e7f116a7fcfb48a7a6c86ab734432af7400df1",
     "docs/statistics-consistency.md": "41e2892e39b87d3d36565a7b67ec8f3f504cbd89ac5c86cd66f3dbc39c4f07cb",
     "docs/sync-workflow.md": "0e0c06372ed64bf1df3093da198881d8e05755c321e1b653cfe6f8edb68a102c",
-    "ib-fund-data.js": "afa96e2c23eb02332d97c150b0c90a425d25b26018ec3aa63057ce1f7f4a8986",
-    "index.html": "21b15ff3bc5f44594e7cfcb8772a949fa3d4199adcb47e8273d95e095063f1eb",
+    "ib-fund-data.js": "20232501a327523dcd7650a6b9d45211874e707a27393848dae611dcf0bbdd5e",
+    "index.html": "28fb775de65591c14334e6c569b3924cf45623a2b7f26cf4481ddd5253ec5c81",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "6c67a63ab9fbfe2e1c8962f2ceb853362e7b8d4b558047db1a1ffd6c122e3e99",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
