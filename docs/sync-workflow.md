@@ -24,8 +24,8 @@ bash scripts/daily_update.sh --website-only
 bash "/Users/macstudio/Documents/Codex/codex-claude-code-projects/royal-farmers-fc/scripts/daily_update.sh" --website-only
 ```
 
-全局同步 Step 10 同样传入 `--website-only`；小程序由 Step 11 单独负责。
-失败会保留业务完成检查，并在全局日志输出本次足球更新的末尾错误。
+网站独立更新。每周四 09:00 的周更任务通过 `royalfarmers_weekly.py` 调用此入口，使用 `--website-only`。家办全局同步仅在步骤 11 读取网站数据并更新小程序。
+网站同步日志保存在 `~/Library/Logs/royal-farmers-daily.log`，周更任务另有 `~/Library/Logs/royal-farmers-weekly.log`。
 
 不带参数保留现有自动任务行为（含独立配置的日报与小程序）。构建使用统一 Python 3.11；必要 CSV 表全部导出成功后才替换本地数据；旧辅助评分表可缺失。并发更新由 .sync-lock 阻止，锁目录 pid 可供排查。
 
@@ -36,6 +36,8 @@ bash "/Users/macstudio/Documents/Codex/codex-claude-code-projects/royal-farmers-
 球员姓名和档案以本次花名册 CSV 为唯一依据。`update_players.py` 和构建末尾的 `reconcile_stats.py` 使用同一套全量重建规则：改名、删除、新增及数据更正都会替换旧快照，不再把失效名字保存为历史档案或重复计入榜单。历史球员只要仍在 CSV 中就会保留。
 
 战报中 `carlo` / `Carlo` 这类大小写差异按当前花名册名称统一后再计算月榜、搭档、连续纪录和里程碑。仍出现在最新战报中的陌生名字会保留原始记录；不依据球衣号或相似文字猜测改名关系。空花名册或大小写重复姓名会停止同步。
+
+导出阶段先在临时目录检查花名册与战报。发现重名时保留上一份完整 CSV 和网站数据，并打印冲突编号、当前行号及出勤日期。重新排序不改变编号，核对并修正数据源后可重新同步。
 
 网站为静态部署：完整同步先从 Numbers 导出最新 CSV，再重建并发布网页数据，更新资源版本号。浏览器读取本次发布的数据；修改本地 CSV 后需运行同步/构建发布，浏览器无法直接读取电脑上的 CSV。
 

@@ -75,6 +75,20 @@ class PlayerIdentityTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         read_roster(path, '20261122')
 
+    def test_duplicate_reference_survives_sorting_but_changes_with_data(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'roster.csv'
+            def reference(rows):
+                with path.open('w', newline='') as output:
+                    csv.writer(output).writerows([['名字', '20260920', '20261227'], *rows])
+                with self.assertRaisesRegex(ValueError, 'RF-.*甲') as error:
+                    read_roster(path, '20261228')
+                return str(error.exception).split()[0]
+            early, late = ['甲', 3, ''], ['甲', '', 3]
+            initial = reference([early, late])
+            self.assertEqual(initial, reference([late, ['乙', 1, ''], early]))
+            self.assertNotEqual(initial, reference([early, ['甲', '', 1]]))
+
     def test_stale_cache_cannot_affect_profiles_rankings_records_or_totals(self):
         baseline, _ = reconcile(copy.deepcopy(load_data()))
         polluted = copy.deepcopy(baseline)

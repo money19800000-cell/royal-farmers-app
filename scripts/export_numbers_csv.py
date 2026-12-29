@@ -12,6 +12,7 @@ import sys
 import datetime
 import tempfile
 from pathlib import Path
+from stats_model import read_roster
 
 try:
     import numbers_parser
@@ -95,6 +96,9 @@ def export_tables(doc, output_dir):
                 missing.append(filename)
         if missing:
             raise RuntimeError('必要数据表导出失败，保留上次完整 CSV 并停止同步：' + ', '.join(missing))
+        # 在临时快照中核对球员身份，避免后续脚本先写入一半的榜单和赛程。
+        read_roster(Path(folder) / '花名册-球队花名册.csv',
+                    match_path=Path(folder) / '每场战报+总数据-具体战况.csv')
         for filename in exported:
             (Path(folder)/filename).replace(destination/filename)
         print(f'✅ 完整数据快照已更新：{len(exported)} 张表；缺失的旧辅助表不参与统计')

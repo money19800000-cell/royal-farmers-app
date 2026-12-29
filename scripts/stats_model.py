@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime
@@ -58,6 +60,22 @@ def person(raw):
     return '' if raw in BAD_NAMES or '没拍全' in raw or '?' in raw or '？' in raw else raw
 
 
+def duplicate_player_error(headers, rows, lines):
+    # 表格经常按出场排序。用列名和非空值识别同一对记录，行号仅供定位。
+    records = []
+    locations = []
+    for line in lines:
+        row = rows[line - 1]
+        fields = sorted((key, value.strip()) for key, value in zip(headers, row) if value.strip())
+        records.append(fields)
+        days = [key for key, _ in fields if re.fullmatch(r'20\d{6}', key)]
+        locations.append(f'第 {line} 行（出勤 {len(days)} 天，最近日期 {days[-1] if days else "无"}）')
+    payload = json.dumps(sorted(records), ensure_ascii=False).encode()
+    issue = 'RF-' + hashlib.sha256(payload).hexdigest()[:12]
+    return ValueError(f'{issue} 花名册姓名重复：{rows[lines[0]-1][0].strip()}，'
+                      + '、'.join(locations) + '。请核对球员身份和出勤日期，未自动合并')
+
+
 def read_roster(path=None, as_of=None, match_path=None):
     as_of = as_of or today_code()
     with (path or DATA_DIR / '花名册-球队花名册.csv').open(encoding='utf-8-sig') as f:
@@ -70,17 +88,18 @@ def read_roster(path=None, as_of=None, match_path=None):
         raise ValueError('Duplicate roster match-day columns')
     years = sorted({h[:4] for h in headers if re.fullmatch(r'20\d{2}出场', h)})
     players = {}
-    canonicalNames = set()
-    for row in rows[start + 1:]:
+    firstRows = {}
+    for line, row in enumerate(rows[start + 1:], start + 2):
         if not row or row[0].strip() in SKIP_NAMES:
             continue
         def cell(k):
             i = columns.get(k)
             return row[i].strip() if i is not None and i < len(row) else ''
         name = row[0].strip()
-        if name.casefold() in canonicalNames:
-            raise ValueError(f'Duplicate player: {name}')
-        canonicalNames.add(name.casefold())
+        key = name.casefold()
+        if key in firstRows:
+            raise duplicate_player_error(headers, rows, (firstRows[key], line))
+        firstRows[key] = line
         seasons = []
         for year in years:
             s = {'year': year, 'apps': number(cell(year+'出场')), 'goals': number(cell(year+'进球')), 'assists': number(cell(year+'助攻')), 'rating': number(cell(year+'团队分'), None)}

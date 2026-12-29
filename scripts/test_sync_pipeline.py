@@ -26,11 +26,24 @@ class SyncPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             def export(doc,sheet,table,path):
                 if Path(path).name in OPTIONAL_TABLES:return False
-                Path(path).write_text('fresh')
+                Path(path).write_text('名字,号码\n甲,8\n' if sheet == '花名册' else 'fresh')
                 return True
             with patch('export_numbers_csv.export_table',side_effect=export):
                 export_tables(None,folder)
             self.assertTrue((Path(folder)/'每场战报+总数据-具体战况.csv').exists())
+
+    def test_ambiguous_player_keeps_previous_snapshot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / '花名册-球队花名册.csv'
+            target.write_text('previous snapshot')
+            def export(doc, sheet, table, path):
+                Path(path).write_text('名字,号码\n甲,8\n甲,9\n' if sheet == '花名册' else 'fresh')
+                return True
+            with patch('export_numbers_csv.export_table', side_effect=export):
+                with self.assertRaisesRegex(ValueError, 'RF-.*甲.*第 2 行.*第 3 行'):
+                    export_tables(None, folder)
+            self.assertEqual(target.read_text(), 'previous snapshot')
+            self.assertFalse((Path(folder) / '每场战报+总数据-具体战况.csv').exists())
 
     def test_release_rejects_rule_change_after_build(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as dest:
