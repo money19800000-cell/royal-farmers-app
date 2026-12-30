@@ -1,3 +1,4 @@
+import { SeasonOddsPanel } from './SeasonOddsPanel'
 // Unified application shell. Hash routes work on static hosting without rewrites.
 const {useState,useEffect,useRef} = React;
 const D = window.RF_DATA;
@@ -81,6 +82,7 @@ function App(){
     <RankingRace onPlayerClick={showPlayer}/>
     <MonthlyRankings season={season} month={route.month} onPlayerClick={showPlayer}
       onMonthChange={(year,month)=>navigate('rankings',{season:year,month})}/>
+    <SeasonOddsPanel players={ALL_PLAYERS} meta={D.STATS_META} onPlayerClick={showPlayer}/>
   </>;
   else if(active==='match')content=<><Section title="最近一场" kicker="MATCH DAY" action={<a href={routeUrl('external-stats')} className="section__cta">对外战绩 ↗</a>}><FeaturedMatch/></Section><Section title="最近战报" kicker="RECENT FIXTURES" action={<a className="section__cta" href={routeUrl('all-fixtures')}>全部战报 ↗</a>}><Fixtures onMatchClick={setMatch}/></Section></>;
   else if(active==='all-fixtures')content=<Section title="全部战报" kicker="MATCH ARCHIVE"><AllFixtures/></Section>;

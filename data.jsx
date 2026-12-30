@@ -2,17 +2,16 @@
 // Source: 花名册-球队花名册.csv + 2026赛季-*.csv + 每场战报+总数据-具体战况.csv
 
 const PLAYERS = [
-  {name:"姜珂",num:"10",pos:"前卫",birth:"1980",nation:"中国",apps:441,goals:1041,assists:1364,rating:928,careerRating:2.1043083900226756,seasons:[{year:"2021",apps:58,goals:101,assists:136,rating:2.086206896551724},{year:"2022",apps:68,goals:116,assists:145,rating:2.073529411764706},{year:"2023",apps:78,goals:128,assists:196,rating:1.7820512820512822},{year:"2024",apps:85,goals:191,assists:231,rating:2.0352941176470587},{year:"2025",apps:73,goals:260,assists:342,rating:2.3972602739726026},{year:"2026",apps:79,goals:245,assists:314,rating:2.2658227848101267}],r50:45,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:441,goals:1041,assists:1364,rating:749},rawSeasons:[{year:"2021",apps:58,goals:101,assists:136,rating:2.086206896551724},{year:"2022",apps:68,goals:116,assists:145,rating:2.073529411764706},{year:"2023",apps:78,goals:128,assists:196,rating:1.7820512820512822},{year:"2024",apps:85,goals:191,assists:231,rating:2.0352941176470587},{year:"2025",apps:73,goals:260,assists:342,rating:2.3972602739726026},{year:"2026",apps:79,goals:245,assists:314,rating:2.2658227848101267}],sourceCorrections:[],photo:"assets/players/10号姜珂.jpeg",archivedStats:false},
-  {name:"吴能",num:"41",pos:"前卫",birth:"—",nation:"中国",apps:31,goals:7,assists:18,rating:43,careerRating:1.3870967741935485,seasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2025",apps:6,goals:3,assists:4,rating:2.3333333333333335},{year:"2026",apps:24,goals:4,assists:14,rating:1.25}],r50:12,sourceDifference:{apps:1,goals:0,assists:0},rawSummary:{apps:31,goals:7,assists:18,rating:13},rawSeasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2025",apps:6,goals:3,assists:4,rating:2.3333333333333335},{year:"2026",apps:24,goals:4,assists:14,rating:1.25}],sourceCorrections:[],photo:"assets/players/41号吴能.jpeg",archivedStats:false},
-  {name:"金辉",num:"81",pos:"前锋",birth:"1981",nation:"中国",apps:373,goals:690,assists:270,rating:541,careerRating:1.450402144772118,seasons:[{year:"2022",apps:40,goals:40,assists:18,rating:1.3},{year:"2023",apps:80,goals:122,assists:44,rating:1.1},{year:"2024",apps:79,goals:93,assists:34,rating:1.1518987341772151},{year:"2025",apps:90,goals:204,assists:95,rating:1.9333333333333333},{year:"2026",apps:84,goals:231,assists:79,rating:1.619047619047619}],r50:39,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:373,goals:690,assists:270,rating:405},rawSeasons:[{year:"2022",apps:40,goals:40,assists:18,rating:1.3},{year:"2023",apps:80,goals:122,assists:44,rating:1.1},{year:"2024",apps:79,goals:93,assists:34,rating:1.1518987341772151},{year:"2025",apps:90,goals:204,assists:95,rating:1.9333333333333333},{year:"2026",apps:84,goals:231,assists:79,rating:1.619047619047619}],sourceCorrections:[],photo:"assets/players/81号金辉.jpeg",archivedStats:false},
+  {name:"姜珂",num:"10",pos:"前卫",birth:"1980",nation:"中国",apps:441,goals:1041,assists:1364,rating:928,careerRating:2.1043083900226756,seasons:[{year:"2021",apps:58,goals:101,assists:136,rating:2.086206896551724},{year:"2022",apps:68,goals:116,assists:145,rating:2.073529411764706},{year:"2023",apps:78,goals:128,assists:196,rating:1.7820512820512822},{year:"2024",apps:85,goals:191,assists:231,rating:2.0352941176470587},{year:"2025",apps:73,goals:260,assists:342,rating:2.3972602739726026},{year:"2026",apps:79,goals:245,assists:314,rating:2.2658227848101267}],r50:45,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:442,goals:1041,assists:1364,rating:749},rawSeasons:[{year:"2021",apps:58,goals:101,assists:136,rating:2.086206896551724},{year:"2022",apps:68,goals:116,assists:145,rating:2.073529411764706},{year:"2023",apps:78,goals:128,assists:196,rating:1.7820512820512822},{year:"2024",apps:85,goals:191,assists:231,rating:2.0352941176470587},{year:"2025",apps:73,goals:260,assists:342,rating:2.3972602739726026},{year:"2026",apps:79,goals:245,assists:314,rating:2.2658227848101267}],sourceCorrections:[],photo:"assets/players/10号姜珂.jpeg",archivedStats:false},
+  {name:"金辉",num:"81",pos:"前锋",birth:"1981",nation:"中国",apps:373,goals:690,assists:270,rating:541,careerRating:1.450402144772118,seasons:[{year:"2022",apps:40,goals:40,assists:18,rating:1.3},{year:"2023",apps:80,goals:122,assists:44,rating:1.1},{year:"2024",apps:79,goals:93,assists:34,rating:1.1518987341772151},{year:"2025",apps:90,goals:204,assists:95,rating:1.9333333333333333},{year:"2026",apps:84,goals:231,assists:79,rating:1.619047619047619}],r50:39,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:374,goals:690,assists:270,rating:405},rawSeasons:[{year:"2022",apps:40,goals:40,assists:18,rating:1.3},{year:"2023",apps:80,goals:122,assists:44,rating:1.1},{year:"2024",apps:79,goals:93,assists:34,rating:1.1518987341772151},{year:"2025",apps:90,goals:204,assists:95,rating:1.9333333333333333},{year:"2026",apps:84,goals:231,assists:79,rating:1.619047619047619}],sourceCorrections:[],photo:"assets/players/81号金辉.jpeg",archivedStats:false},
+  {name:"张伟",num:"77",pos:"前卫",birth:"—",nation:"中国",apps:252,goals:171,assists:100,rating:291,careerRating:1.1547619047619047,seasons:[{year:"2021",apps:40,goals:15,assists:11,rating:1.0},{year:"2022",apps:41,goals:30,assists:9,rating:0.6341463414634146},{year:"2023",apps:37,goals:18,assists:6,rating:0.5675675675675675},{year:"2024",apps:44,goals:29,assists:19,rating:1.3636363636363635},{year:"2025",apps:41,goals:37,assists:25,rating:1.2926829268292683},{year:"2026",apps:49,goals:42,assists:30,rating:1.8571428571428572}],r50:23,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:253,goals:171,assists:100,rating:200},rawSeasons:[{year:"2021",apps:40,goals:15,assists:11,rating:1.0},{year:"2022",apps:41,goals:30,assists:9,rating:0.6341463414634146},{year:"2023",apps:37,goals:18,assists:6,rating:0.5675675675675675},{year:"2024",apps:44,goals:29,assists:19,rating:1.3636363636363635},{year:"2025",apps:41,goals:37,assists:25,rating:1.2926829268292683},{year:"2026",apps:49,goals:42,assists:30,rating:1.8571428571428572}],sourceCorrections:[],photo:"assets/players/17号张伟.jpeg",archivedStats:false},
+  {name:"严俊",num:"39",pos:"前卫",birth:"—",nation:"中国",apps:243,goals:46,assists:39,rating:252,careerRating:1.037037037037037,seasons:[{year:"2021",apps:39,goals:14,assists:9,rating:1.0},{year:"2022",apps:39,goals:10,assists:6,rating:0.7692307692307693},{year:"2023",apps:43,goals:6,assists:9,rating:0.7209302325581395},{year:"2024",apps:36,goals:6,assists:4,rating:1.6666666666666667},{year:"2025",apps:43,goals:5,assists:7,rating:1.2325581395348837},{year:"2026",apps:43,goals:5,assists:4,rating:0.9069767441860465}],r50:20,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:244,goals:46,assists:39,rating:213},rawSeasons:[{year:"2021",apps:39,goals:14,assists:9,rating:1.0},{year:"2022",apps:39,goals:10,assists:6,rating:0.7692307692307693},{year:"2023",apps:43,goals:6,assists:9,rating:0.7209302325581395},{year:"2024",apps:36,goals:6,assists:4,rating:1.6666666666666667},{year:"2025",apps:43,goals:5,assists:7,rating:1.2325581395348837},{year:"2026",apps:43,goals:5,assists:4,rating:0.9069767441860465}],sourceCorrections:[],photo:"assets/players/39号严俊.jpeg",archivedStats:false},
+  {name:"杨坤",num:"8",pos:"前卫",birth:"—",nation:"中国",apps:217,goals:187,assists:186,rating:400,careerRating:1.8433179723502304,seasons:[{year:"2021",apps:38,goals:25,assists:33,rating:1.8421052631578947},{year:"2022",apps:39,goals:30,assists:25,rating:1.641025641025641},{year:"2023",apps:49,goals:41,assists:28,rating:1.6938775510204083},{year:"2024",apps:33,goals:27,assists:34,rating:1.303030303030303},{year:"2025",apps:26,goals:34,assists:31,rating:2.5384615384615383},{year:"2026",apps:32,goals:30,assists:35,rating:2.3125}],r50:17,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:218,goals:187,assists:186,rating:326},rawSeasons:[{year:"2021",apps:38,goals:25,assists:33,rating:1.8421052631578947},{year:"2022",apps:39,goals:30,assists:25,rating:1.641025641025641},{year:"2023",apps:49,goals:41,assists:28,rating:1.6938775510204083},{year:"2024",apps:33,goals:27,assists:34,rating:1.303030303030303},{year:"2025",apps:26,goals:34,assists:31,rating:2.5384615384615383},{year:"2026",apps:32,goals:30,assists:35,rating:2.3125}],sourceCorrections:[],photo:"assets/players/8号杨坤.jpeg",archivedStats:false},
   {name:"麦超",num:"1",pos:"门将",birth:"—",nation:"中国",apps:305,goals:4,assists:6,rating:385,careerRating:1.2622950819672132,seasons:[{year:"2021",apps:24,goals:0,assists:0,rating:1.0},{year:"2022",apps:68,goals:1,assists:2,rating:1.411764705882353},{year:"2023",apps:78,goals:0,assists:2,rating:1.2307692307692308},{year:"2024",apps:51,goals:2,assists:0,rating:0.803921568627451},{year:"2025",apps:38,goals:1,assists:2,rating:1.105263157894737},{year:"2026",apps:46,goals:0,assists:0,rating:1.8695652173913044}],r50:22,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:305,goals:4,assists:6,rating:299},rawSeasons:[{year:"2021",apps:24,goals:0,assists:0,rating:1.0},{year:"2022",apps:68,goals:1,assists:2,rating:1.411764705882353},{year:"2023",apps:78,goals:0,assists:2,rating:1.2307692307692308},{year:"2024",apps:51,goals:2,assists:0,rating:0.803921568627451},{year:"2025",apps:38,goals:1,assists:2,rating:1.105263157894737},{year:"2026",apps:46,goals:0,assists:0,rating:1.8695652173913044}],sourceCorrections:[],photo:"assets/players/1号麦超.jpeg",archivedStats:false},
-  {name:"张伟",num:"77",pos:"前卫",birth:"—",nation:"中国",apps:252,goals:171,assists:100,rating:291,careerRating:1.1547619047619047,seasons:[{year:"2021",apps:40,goals:15,assists:11,rating:1.0},{year:"2022",apps:41,goals:30,assists:9,rating:0.6341463414634146},{year:"2023",apps:37,goals:18,assists:6,rating:0.5675675675675675},{year:"2024",apps:44,goals:29,assists:19,rating:1.3636363636363635},{year:"2025",apps:41,goals:37,assists:25,rating:1.2926829268292683},{year:"2026",apps:49,goals:42,assists:30,rating:1.8571428571428572}],r50:23,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:252,goals:171,assists:100,rating:200},rawSeasons:[{year:"2021",apps:40,goals:15,assists:11,rating:1.0},{year:"2022",apps:41,goals:30,assists:9,rating:0.6341463414634146},{year:"2023",apps:37,goals:18,assists:6,rating:0.5675675675675675},{year:"2024",apps:44,goals:29,assists:19,rating:1.3636363636363635},{year:"2025",apps:41,goals:37,assists:25,rating:1.2926829268292683},{year:"2026",apps:49,goals:42,assists:30,rating:1.8571428571428572}],sourceCorrections:[],photo:"assets/players/17号张伟.jpeg",archivedStats:false},
-  {name:"严俊",num:"39",pos:"前卫",birth:"—",nation:"中国",apps:243,goals:46,assists:39,rating:252,careerRating:1.037037037037037,seasons:[{year:"2021",apps:39,goals:14,assists:9,rating:1.0},{year:"2022",apps:39,goals:10,assists:6,rating:0.7692307692307693},{year:"2023",apps:43,goals:6,assists:9,rating:0.7209302325581395},{year:"2024",apps:36,goals:6,assists:4,rating:1.6666666666666667},{year:"2025",apps:43,goals:5,assists:7,rating:1.2325581395348837},{year:"2026",apps:43,goals:5,assists:4,rating:0.9069767441860465}],r50:20,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:243,goals:46,assists:39,rating:213},rawSeasons:[{year:"2021",apps:39,goals:14,assists:9,rating:1.0},{year:"2022",apps:39,goals:10,assists:6,rating:0.7692307692307693},{year:"2023",apps:43,goals:6,assists:9,rating:0.7209302325581395},{year:"2024",apps:36,goals:6,assists:4,rating:1.6666666666666667},{year:"2025",apps:43,goals:5,assists:7,rating:1.2325581395348837},{year:"2026",apps:43,goals:5,assists:4,rating:0.9069767441860465}],sourceCorrections:[],photo:"assets/players/39号严俊.jpeg",archivedStats:false},
   {name:"彭利平",num:"30",pos:"门将",birth:"—",nation:"中国",apps:241,goals:9,assists:21,rating:256,careerRating:1.062240663900415,seasons:[{year:"2021",apps:24,goals:0,assists:1,rating:0.8333333333333334},{year:"2022",apps:42,goals:1,assists:3,rating:0.7619047619047619},{year:"2023",apps:39,goals:2,assists:0,rating:0.8205128205128205},{year:"2024",apps:53,goals:3,assists:6,rating:1.1886792452830188},{year:"2025",apps:38,goals:1,assists:5,rating:1.3157894736842106},{year:"2026",apps:45,goals:2,assists:6,rating:1.3111111111111111}],r50:23,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:241,goals:9,assists:21,rating:197},rawSeasons:[{year:"2021",apps:24,goals:0,assists:1,rating:0.8333333333333334},{year:"2022",apps:42,goals:1,assists:3,rating:0.7619047619047619},{year:"2023",apps:39,goals:2,assists:0,rating:0.8205128205128205},{year:"2024",apps:53,goals:3,assists:6,rating:1.1886792452830188},{year:"2025",apps:38,goals:1,assists:5,rating:1.3157894736842106},{year:"2026",apps:45,goals:2,assists:6,rating:1.3111111111111111}],sourceCorrections:[],photo:"assets/players/33号彭利平.jpeg",archivedStats:false},
   {name:"黄纲",num:"18",pos:"前卫",birth:"1978",nation:"中国",apps:262,goals:57,assists:104,rating:269,careerRating:1.0267175572519085,seasons:[{year:"2021",apps:57,goals:17,assists:27,rating:1.368421052631579},{year:"2022",apps:53,goals:11,assists:17,rating:0.7358490566037735},{year:"2023",apps:37,goals:5,assists:14,rating:0.7297297297297297},{year:"2024",apps:35,goals:6,assists:9,rating:0.9428571428571428},{year:"2025",apps:41,goals:8,assists:25,rating:1.1951219512195121},{year:"2026",apps:39,goals:10,assists:12,rating:1.1025641025641026}],r50:19,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:262,goals:57,assists:104,rating:226},rawSeasons:[{year:"2021",apps:57,goals:17,assists:27,rating:1.368421052631579},{year:"2022",apps:53,goals:11,assists:17,rating:0.7358490566037735},{year:"2023",apps:37,goals:5,assists:14,rating:0.7297297297297297},{year:"2024",apps:35,goals:6,assists:9,rating:0.9428571428571428},{year:"2025",apps:41,goals:8,assists:25,rating:1.1951219512195121},{year:"2026",apps:39,goals:10,assists:12,rating:1.1025641025641026}],sourceCorrections:[],photo:"assets/players/18号黄纲.jpeg",archivedStats:false},
-  {name:"鲍梁剑",num:"22",pos:"前锋",birth:"—",nation:"中国",apps:224,goals:86,assists:73,rating:257,careerRating:1.1473214285714286,seasons:[{year:"2021",apps:6,goals:2,assists:1,rating:-0.6666666666666666},{year:"2022",apps:19,goals:8,assists:6,rating:0.3684210526315789},{year:"2023",apps:62,goals:29,assists:23,rating:0.9516129032258065},{year:"2024",apps:46,goals:14,assists:9,rating:0.8695652173913043},{year:"2025",apps:55,goals:21,assists:20,rating:1.8363636363636364},{year:"2026",apps:36,goals:12,assists:14,rating:1.5}],r50:18,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:224,goals:86,assists:73,rating:203},rawSeasons:[{year:"2021",apps:6,goals:2,assists:1,rating:-0.6666666666666666},{year:"2022",apps:19,goals:8,assists:6,rating:0.3684210526315789},{year:"2023",apps:62,goals:29,assists:23,rating:0.9516129032258065},{year:"2024",apps:46,goals:14,assists:9,rating:0.8695652173913043},{year:"2025",apps:55,goals:21,assists:20,rating:1.8363636363636364},{year:"2026",apps:36,goals:12,assists:14,rating:1.5}],sourceCorrections:[],photo:"assets/players/22号鲍梁剑.jpeg",archivedStats:false},
-  {name:"老徐",num:"3",pos:"后卫",birth:"—",nation:"中国",apps:279,goals:119,assists:141,rating:336,careerRating:1.2043010752688172,seasons:[{year:"2021",apps:7,goals:0,assists:0,rating:-0.14285714285714285},{year:"2022",apps:45,goals:19,assists:19,rating:1.0888888888888888},{year:"2023",apps:88,goals:41,assists:56,rating:1.4886363636363635},{year:"2024",apps:84,goals:35,assists:36,rating:1.0476190476190477},{year:"2025",apps:27,goals:17,assists:22,rating:1.3703703703703705},{year:"2026",apps:28,goals:7,assists:8,rating:1.1428571428571428}],r50:15,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:279,goals:119,assists:141,rating:304},rawSeasons:[{year:"2021",apps:7,goals:0,assists:0,rating:-0.14285714285714285},{year:"2022",apps:45,goals:19,assists:19,rating:1.0888888888888888},{year:"2023",apps:88,goals:41,assists:56,rating:1.4886363636363635},{year:"2024",apps:84,goals:35,assists:36,rating:1.0476190476190477},{year:"2025",apps:27,goals:17,assists:22,rating:1.3703703703703705},{year:"2026",apps:28,goals:7,assists:8,rating:1.1428571428571428}],sourceCorrections:[],photo:null,archivedStats:false},
-  {name:"杨坤",num:"8",pos:"前卫",birth:"—",nation:"中国",apps:217,goals:187,assists:186,rating:400,careerRating:1.8433179723502304,seasons:[{year:"2021",apps:38,goals:25,assists:33,rating:1.8421052631578947},{year:"2022",apps:39,goals:30,assists:25,rating:1.641025641025641},{year:"2023",apps:49,goals:41,assists:28,rating:1.6938775510204083},{year:"2024",apps:33,goals:27,assists:34,rating:1.303030303030303},{year:"2025",apps:26,goals:34,assists:31,rating:2.5384615384615383},{year:"2026",apps:32,goals:30,assists:35,rating:2.3125}],r50:17,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:217,goals:187,assists:186,rating:326},rawSeasons:[{year:"2021",apps:38,goals:25,assists:33,rating:1.8421052631578947},{year:"2022",apps:39,goals:30,assists:25,rating:1.641025641025641},{year:"2023",apps:49,goals:41,assists:28,rating:1.6938775510204083},{year:"2024",apps:33,goals:27,assists:34,rating:1.303030303030303},{year:"2025",apps:26,goals:34,assists:31,rating:2.5384615384615383},{year:"2026",apps:32,goals:30,assists:35,rating:2.3125}],sourceCorrections:[],photo:"assets/players/8号杨坤.jpeg",archivedStats:false},
+  {name:"鲍梁剑",num:"22",pos:"前锋",birth:"—",nation:"中国",apps:224,goals:86,assists:73,rating:257,careerRating:1.1473214285714286,seasons:[{year:"2021",apps:6,goals:2,assists:1,rating:-0.6666666666666666},{year:"2022",apps:19,goals:8,assists:6,rating:0.3684210526315789},{year:"2023",apps:62,goals:29,assists:23,rating:0.9516129032258065},{year:"2024",apps:46,goals:14,assists:9,rating:0.8695652173913043},{year:"2025",apps:55,goals:21,assists:20,rating:1.8363636363636364},{year:"2026",apps:36,goals:12,assists:14,rating:1.5}],r50:18,sourceDifference:{apps:-11,goals:0,assists:0},rawSummary:{apps:224,goals:86,assists:73,rating:203},rawSeasons:[{year:"2021",apps:6,goals:2,assists:1,rating:-0.6666666666666666},{year:"2022",apps:19,goals:8,assists:6,rating:0.3684210526315789},{year:"2023",apps:62,goals:29,assists:23,rating:0.9516129032258065},{year:"2024",apps:46,goals:14,assists:9,rating:0.8695652173913043},{year:"2025",apps:55,goals:21,assists:20,rating:1.8363636363636364},{year:"2026",apps:36,goals:12,assists:14,rating:1.5}],sourceCorrections:[],photo:"assets/players/22号鲍梁剑.jpeg",archivedStats:false},
+  {name:"老徐",num:"3",pos:"后卫",birth:"—",nation:"中国",apps:279,goals:119,assists:141,rating:336,careerRating:1.2043010752688172,seasons:[{year:"2021",apps:7,goals:0,assists:0,rating:-0.14285714285714285},{year:"2022",apps:45,goals:19,assists:19,rating:1.0888888888888888},{year:"2023",apps:88,goals:41,assists:56,rating:1.4886363636363635},{year:"2024",apps:84,goals:35,assists:36,rating:1.0476190476190477},{year:"2025",apps:27,goals:17,assists:22,rating:1.3703703703703705},{year:"2026",apps:28,goals:7,assists:8,rating:1.1428571428571428}],r50:15,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:280,goals:119,assists:141,rating:304},rawSeasons:[{year:"2021",apps:7,goals:0,assists:0,rating:-0.14285714285714285},{year:"2022",apps:45,goals:19,assists:19,rating:1.0888888888888888},{year:"2023",apps:88,goals:41,assists:56,rating:1.4886363636363635},{year:"2024",apps:84,goals:35,assists:36,rating:1.0476190476190477},{year:"2025",apps:27,goals:17,assists:22,rating:1.3703703703703705},{year:"2026",apps:28,goals:7,assists:8,rating:1.1428571428571428}],sourceCorrections:[],photo:null,archivedStats:false},
   {name:"陶骏",num:"6",pos:"前卫",birth:"1988",nation:"中国",apps:284,goals:289,assists:259,rating:370,careerRating:1.3028169014084507,seasons:[{year:"2021",apps:47,goals:40,assists:44,rating:1.1702127659574468},{year:"2022",apps:53,goals:42,assists:43,rating:1.3584905660377358},{year:"2023",apps:73,goals:81,assists:49,rating:1.2328767123287672},{year:"2024",apps:50,goals:42,assists:41,rating:1.08},{year:"2025",apps:57,goals:83,assists:80,rating:1.6666666666666667},{year:"2026",apps:4,goals:1,assists:2,rating:1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:284,goals:289,assists:259,rating:366},rawSeasons:[{year:"2021",apps:47,goals:40,assists:44,rating:1.1702127659574468},{year:"2022",apps:53,goals:42,assists:43,rating:1.3584905660377358},{year:"2023",apps:73,goals:81,assists:49,rating:1.2328767123287672},{year:"2024",apps:50,goals:42,assists:41,rating:1.08},{year:"2025",apps:57,goals:83,assists:80,rating:1.6666666666666667},{year:"2026",apps:4,goals:1,assists:2,rating:1.0}],sourceCorrections:[],photo:"assets/players/6号陶骏.jpeg",archivedStats:false},
   {name:"鲍澜云",num:"38",pos:"前卫",birth:"—",nation:"中国",apps:201,goals:59,assists:28,rating:164,careerRating:0.8159203980099502,seasons:[{year:"2021",apps:25,goals:6,assists:5,rating:0.64},{year:"2022",apps:53,goals:18,assists:7,rating:0.49056603773584906},{year:"2023",apps:56,goals:13,assists:6,rating:0.6607142857142857},{year:"2024",apps:10,goals:3,assists:2,rating:0.4},{year:"2025",apps:39,goals:16,assists:7,rating:1.6666666666666667},{year:"2026",apps:18,goals:3,assists:1,rating:0.8888888888888888}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:201,goals:59,assists:28,rating:148},rawSeasons:[{year:"2021",apps:25,goals:6,assists:5,rating:0.64},{year:"2022",apps:53,goals:18,assists:7,rating:0.49056603773584906},{year:"2023",apps:56,goals:13,assists:6,rating:0.6607142857142857},{year:"2024",apps:10,goals:3,assists:2,rating:0.4},{year:"2025",apps:39,goals:16,assists:7,rating:1.6666666666666667},{year:"2026",apps:18,goals:3,assists:1,rating:0.8888888888888888}],sourceCorrections:[],photo:"assets/players/38号鲍澜云.jpeg",archivedStats:false},
   {name:"朱寿卿",num:"56",pos:"后卫",birth:"—",nation:"中国",apps:109,goals:10,assists:38,rating:151,careerRating:1.385321100917431,seasons:[{year:"2021",apps:44,goals:6,assists:19,rating:1.4090909090909092},{year:"2023",apps:6,goals:0,assists:2,rating:0.3333333333333333},{year:"2024",apps:6,goals:1,assists:2,rating:0.6666666666666666},{year:"2025",apps:7,goals:0,assists:2,rating:1.5714285714285714},{year:"2026",apps:46,goals:3,assists:13,rating:1.565217391304348}],r50:31,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:109,goals:10,assists:38,rating:79},rawSeasons:[{year:"2021",apps:44,goals:6,assists:19,rating:1.4090909090909092},{year:"2023",apps:6,goals:0,assists:2,rating:0.3333333333333333},{year:"2024",apps:6,goals:1,assists:2,rating:0.6666666666666666},{year:"2025",apps:7,goals:0,assists:2,rating:1.5714285714285714},{year:"2026",apps:46,goals:3,assists:13,rating:1.565217391304348}],sourceCorrections:[],photo:"assets/players/56号朱寿卿.jpeg",archivedStats:false},
@@ -26,6 +25,7 @@ const PLAYERS = [
   {name:"童超",num:"17",pos:"前卫",birth:"—",nation:"中国",apps:99,goals:79,assists:85,rating:110,careerRating:1.1111111111111112,seasons:[{year:"2021",apps:39,goals:37,assists:39,rating:1.3846153846153846},{year:"2022",apps:23,goals:18,assists:10,rating:1.434782608695652},{year:"2023",apps:5,goals:1,assists:2,rating:1.0},{year:"2024",apps:10,goals:9,assists:15,rating:0.8},{year:"2025",apps:7,goals:6,assists:8,rating:0.7142857142857143},{year:"2026",apps:15,goals:8,assists:11,rating:0.3333333333333333}],r50:10,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:99,goals:79,assists:85,rating:105},rawSeasons:[{year:"2021",apps:39,goals:37,assists:39,rating:1.3846153846153846},{year:"2022",apps:23,goals:18,assists:10,rating:1.434782608695652},{year:"2023",apps:5,goals:1,assists:2,rating:1.0},{year:"2024",apps:10,goals:9,assists:15,rating:0.8},{year:"2025",apps:7,goals:6,assists:8,rating:0.7142857142857143},{year:"2026",apps:15,goals:8,assists:11,rating:0.3333333333333333}],sourceCorrections:[],photo:null,archivedStats:false},
   {name:"朱晓程",num:"57",pos:"前锋",birth:"—",nation:"中国",apps:33,goals:79,assists:36,rating:45,careerRating:1.3636363636363635,seasons:[{year:"2021",apps:4,goals:5,assists:2,rating:0.5},{year:"2026",apps:29,goals:74,assists:34,rating:1.4827586206896552}],r50:24,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:33,goals:79,assists:36,rating:2},rawSeasons:[{year:"2021",apps:4,goals:5,assists:2,rating:0.5},{year:"2026",apps:29,goals:74,assists:34,rating:1.4827586206896552}],sourceCorrections:[],photo:null,archivedStats:false},
   {name:"刘洋",num:"29",pos:"前卫",birth:"—",nation:"中国",apps:88,goals:220,assists:75,rating:157,careerRating:1.7840909090909092,seasons:[{year:"2021",apps:15,goals:36,assists:10,rating:1.2666666666666666},{year:"2022",apps:17,goals:45,assists:11,rating:2.411764705882353},{year:"2023",apps:14,goals:28,assists:9,rating:1.9285714285714286},{year:"2024",apps:19,goals:40,assists:13,rating:1.8421052631578947},{year:"2025",apps:12,goals:49,assists:16,rating:2.0},{year:"2026",apps:11,goals:22,assists:16,rating:1.0}],r50:4,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:88,goals:220,assists:75,rating:146},rawSeasons:[{year:"2021",apps:15,goals:36,assists:10,rating:1.2666666666666666},{year:"2022",apps:17,goals:45,assists:11,rating:2.411764705882353},{year:"2023",apps:14,goals:28,assists:9,rating:1.9285714285714286},{year:"2024",apps:19,goals:40,assists:13,rating:1.8421052631578947},{year:"2025",apps:12,goals:49,assists:16,rating:2.0},{year:"2026",apps:11,goals:22,assists:16,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  {name:"吴能",num:"41",pos:"前卫",birth:"—",nation:"中国",apps:31,goals:7,assists:18,rating:43,careerRating:1.3870967741935485,seasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2025",apps:6,goals:3,assists:4,rating:2.3333333333333335},{year:"2026",apps:24,goals:4,assists:14,rating:1.25}],r50:12,sourceDifference:{apps:1,goals:0,assists:0},rawSummary:{apps:31,goals:7,assists:18,rating:13},rawSeasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2025",apps:6,goals:3,assists:4,rating:2.3333333333333335},{year:"2026",apps:24,goals:4,assists:14,rating:1.25}],sourceCorrections:[],photo:"assets/players/41号吴能.jpeg",archivedStats:false},
   {name:"赵威",num:"21",pos:"后卫",birth:"—",nation:"中国",apps:89,goals:23,assists:20,rating:53,careerRating:0.5955056179775281,seasons:[{year:"2021",apps:29,goals:6,assists:7,rating:0.7241379310344828},{year:"2022",apps:15,goals:7,assists:5,rating:0.6},{year:"2023",apps:12,goals:2,assists:3,rating:0.16666666666666666},{year:"2024",apps:16,goals:5,assists:3,rating:0.625},{year:"2025",apps:7,goals:3,assists:1,rating:1.5714285714285714},{year:"2026",apps:10,goals:0,assists:1,rating:0.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:89,goals:23,assists:20,rating:53},rawSeasons:[{year:"2021",apps:29,goals:6,assists:7,rating:0.7241379310344828},{year:"2022",apps:15,goals:7,assists:5,rating:0.6},{year:"2023",apps:12,goals:2,assists:3,rating:0.16666666666666666},{year:"2024",apps:16,goals:5,assists:3,rating:0.625},{year:"2025",apps:7,goals:3,assists:1,rating:1.5714285714285714},{year:"2026",apps:10,goals:0,assists:1,rating:0.0}],sourceCorrections:[],photo:"assets/players/21号赵威.jpeg",archivedStats:false},
   {name:"王季",num:"5",pos:"后卫",birth:"—",nation:"中国",apps:118,goals:93,assists:39,rating:90,careerRating:0.7627118644067796,seasons:[{year:"2021",apps:19,goals:12,assists:9,rating:0.5263157894736842},{year:"2022",apps:28,goals:23,assists:9,rating:0.42857142857142855},{year:"2023",apps:31,goals:35,assists:7,rating:0.8387096774193549},{year:"2024",apps:32,goals:18,assists:13,rating:1.125},{year:"2025",apps:8,goals:5,assists:1,rating:0.75}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:118,goals:93,assists:39,rating:90},rawSeasons:[{year:"2021",apps:19,goals:12,assists:9,rating:0.5263157894736842},{year:"2022",apps:28,goals:23,assists:9,rating:0.42857142857142855},{year:"2023",apps:31,goals:35,assists:7,rating:0.8387096774193549},{year:"2024",apps:32,goals:18,assists:13,rating:1.125},{year:"2025",apps:8,goals:5,assists:1,rating:0.75}],sourceCorrections:[],photo:null,archivedStats:false},
   {name:"彭钢",num:"66",pos:"后卫",birth:"—",nation:"中国",apps:118,goals:4,assists:15,rating:101,careerRating:0.8559322033898306,seasons:[{year:"2021",apps:23,goals:0,assists:0,rating:0.782608695652174},{year:"2022",apps:30,goals:1,assists:7,rating:0.6},{year:"2023",apps:36,goals:1,assists:5,rating:1.0555555555555556},{year:"2024",apps:29,goals:2,assists:3,rating:0.9310344827586207}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:118,goals:4,assists:15,rating:101},rawSeasons:[{year:"2021",apps:23,goals:0,assists:0,rating:0.782608695652174},{year:"2022",apps:30,goals:1,assists:7,rating:0.6},{year:"2023",apps:36,goals:1,assists:5,rating:1.0555555555555556},{year:"2024",apps:29,goals:2,assists:3,rating:0.9310344827586207}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -56,16 +56,16 @@ const PLAYERS = [
 
 // 2026赛季射手榜
 const GOALS26 = [
-  {name:"姜珂",num:"10",goals:245,apps:79},
-  {name:"金辉",num:"81",goals:231,apps:84},
-  {name:"潘磊",num:"94",goals:151,apps:58},
-  {name:"朱晓程",num:"57",goals:74,apps:29},
-  {name:"艾海提",num:"83",goals:55,apps:18},
-  {name:"张伟",num:"77",goals:42,apps:49},
-  {name:"罗玛尼",num:"42",goals:35,apps:47},
-  {name:"倪海",num:"44",goals:31,apps:28},
-  {name:"杨坤",num:"8",goals:30,apps:32},
-  {name:"强尼二世",num:"87",goals:27,apps:13},
+  {name:"姜珂",num:"10",apps:79,goals:245},
+  {name:"金辉",num:"81",apps:84,goals:231},
+  {name:"潘磊",num:"94",apps:58,goals:151},
+  {name:"朱晓程",num:"57",apps:29,goals:74},
+  {name:"艾海提",num:"83",apps:18,goals:55},
+  {name:"张伟",num:"77",apps:49,goals:42},
+  {name:"罗玛尼",num:"42",apps:47,goals:35},
+  {name:"倪海",num:"44",apps:28,goals:31},
+  {name:"杨坤",num:"8",apps:32,goals:30},
+  {name:"强尼二世",num:"87",apps:13,goals:27},
 ];
 
 // 2026赛季助攻榜
@@ -460,19 +460,14 @@ const FEATURE_IMG = "https://images.unsplash.com/photo-1574629810360-7efbbe19501
 
 // Lookup for players without jersey numbers (appear in rankings but not in PLAYERS)
 const PLAYER_LOOKUP = {
+  "罗玛尼":{name:"罗玛尼",num:"42",pos:"门将",birth:"—",nation:"中国",apps:47,goals:35,assists:10,rating:33,careerRating:0.7021276595744681,seasons:[{year:"2026",apps:47,goals:35,assists:10,rating:0.7021276595744681}],r50:39,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:48,goals:35,assists:10,rating:0},rawSeasons:[{year:"2026",apps:47,goals:35,assists:10,rating:0.7021276595744681}],sourceCorrections:[],photo:null,archivedStats:false},
+  "强尼二世":{name:"强尼二世",num:"87",pos:"前锋",birth:"—",nation:"中国",apps:62,goals:93,assists:22,rating:74,careerRating:1.1935483870967742,seasons:[{year:"2022",apps:10,goals:11,assists:0,rating:1.4},{year:"2023",apps:15,goals:14,assists:7,rating:1.0},{year:"2024",apps:14,goals:20,assists:7,rating:1.4285714285714286},{year:"2025",apps:10,goals:21,assists:4,rating:1.0},{year:"2026",apps:13,goals:27,assists:4,rating:1.1538461538461537}],r50:4,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:63,goals:93,assists:22,rating:59},rawSeasons:[{year:"2022",apps:10,goals:11,assists:0,rating:1.4},{year:"2023",apps:15,goals:14,assists:7,rating:1.0},{year:"2024",apps:14,goals:20,assists:7,rating:1.4285714285714286},{year:"2025",apps:10,goals:21,assists:4,rating:1.0},{year:"2026",apps:13,goals:27,assists:4,rating:1.1538461538461537}],sourceCorrections:[],photo:null,archivedStats:false},
+  "杨坚":{name:"杨坚",num:"43",pos:"后卫",birth:"—",nation:"中国",apps:19,goals:3,assists:5,rating:5,careerRating:0.2631578947368421,seasons:[{year:"2026",apps:19,goals:3,assists:5,rating:0.2631578947368421}],r50:16,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:20,goals:3,assists:5,rating:0},rawSeasons:[{year:"2026",apps:19,goals:3,assists:5,rating:0.2631578947368421}],sourceCorrections:[],photo:null,archivedStats:false},
+  "刘立宇":{name:"刘立宇",num:"89",pos:"后卫",birth:"—",nation:"中国",apps:18,goals:1,assists:1,rating:18,careerRating:1.0,seasons:[{year:"2026",apps:18,goals:1,assists:1,rating:1.0}],r50:13,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:19,goals:1,assists:1,rating:0},rawSeasons:[{year:"2026",apps:18,goals:1,assists:1,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "潘磊":{name:"潘磊",num:"94",pos:"前锋",birth:"—",nation:"中国",apps:203,goals:410,assists:265,rating:307,careerRating:1.5123152709359606,seasons:[{year:"2023",apps:23,goals:16,assists:17,rating:1.0869565217391304},{year:"2024",apps:78,goals:128,assists:78,rating:1.3076923076923077},{year:"2025",apps:44,goals:115,assists:86,rating:1.8636363636363635},{year:"2026",apps:58,goals:151,assists:84,rating:1.6896551724137931}],r50:20,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:203,goals:410,assists:265,rating:209},rawSeasons:[{year:"2023",apps:23,goals:16,assists:17,rating:1.0869565217391304},{year:"2024",apps:78,goals:128,assists:78,rating:1.3076923076923077},{year:"2025",apps:44,goals:115,assists:86,rating:1.8636363636363635},{year:"2026",apps:58,goals:151,assists:84,rating:1.6896551724137931}],sourceCorrections:[],photo:"assets/players/94号潘磊.jpeg",archivedStats:false},
-  "孙云柯":{name:"孙云柯",num:"92",pos:"门将",birth:"—",nation:"中国",apps:27,goals:0,assists:1,rating:47,careerRating:1.7407407407407407,seasons:[{year:"2025",apps:9,goals:0,assists:0,rating:1.6666666666666667},{year:"2026",apps:18,goals:0,assists:1,rating:1.7777777777777777}],r50:8,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:27,goals:0,assists:1,rating:15},rawSeasons:[{year:"2025",apps:9,goals:0,assists:0,rating:1.6666666666666667},{year:"2026",apps:18,goals:0,assists:1,rating:1.7777777777777777}],sourceCorrections:[],photo:"assets/players/92号孙云柯.jpeg",archivedStats:false},
-  "张立尧":{name:"张立尧",num:"32",pos:"前卫",birth:"—",nation:"中国",apps:17,goals:13,assists:8,rating:15,careerRating:0.8823529411764706,seasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2026",apps:16,goals:13,assists:8,rating:1.0}],r50:15,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:17,goals:13,assists:8,rating:-1},rawSeasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2026",apps:16,goals:13,assists:8,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "王鑫":{name:"王鑫",num:"",pos:"前锋",birth:"—",nation:"中国",apps:10,goals:12,assists:16,rating:12,careerRating:1.2,seasons:[{year:"2026",apps:10,goals:12,assists:16,rating:1.2}],r50:10,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:10,goals:12,assists:16,rating:0},rawSeasons:[{year:"2026",apps:10,goals:12,assists:16,rating:1.2}],sourceCorrections:[],photo:null,archivedStats:false},
-  "杨华青":{name:"杨华青",num:"",pos:"—",birth:"—",nation:"—",apps:2,goals:4,assists:1,rating:6,careerRating:3.0,seasons:[{year:"2026",apps:2,goals:4,assists:1,rating:3.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:2,goals:4,assists:1,rating:0},rawSeasons:[{year:"2026",apps:2,goals:4,assists:1,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "董佳豪":{name:"董佳豪",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:3,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:3,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:3,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:3,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "老吴队的个子高的边后卫":{name:"老吴队的个子高的边后卫",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "老吴队的长发边后卫":{name:"老吴队的长发边后卫",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "焦盐":{name:"焦盐",num:"",pos:"前卫",birth:"—",nation:"中国",apps:5,goals:7,assists:3,rating:3,careerRating:0.6,seasons:[{year:"2025",apps:1,goals:1,assists:1,rating:3.0},{year:"2026",apps:4,goals:6,assists:2,rating:0.0}],r50:4,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:5,goals:7,assists:3,rating:3},rawSeasons:[{year:"2025",apps:1,goals:1,assists:1,rating:3.0},{year:"2026",apps:4,goals:6,assists:2,rating:0.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "胡磊":{name:"胡磊",num:"91",pos:"后卫",birth:"—",nation:"中国",apps:119,goals:12,assists:26,rating:88,careerRating:0.7394957983193278,seasons:[{year:"2021",apps:9,goals:0,assists:1,rating:0.8888888888888888},{year:"2022",apps:29,goals:1,assists:4,rating:0.6551724137931034},{year:"2023",apps:16,goals:3,assists:5,rating:0.375},{year:"2024",apps:13,goals:2,assists:2,rating:0.6923076923076923},{year:"2025",apps:16,goals:3,assists:6,rating:1.25},{year:"2026",apps:36,goals:3,assists:8,rating:0.7222222222222222}],r50:18,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:119,goals:12,assists:26,rating:62},rawSeasons:[{year:"2021",apps:9,goals:0,assists:1,rating:0.8888888888888888},{year:"2022",apps:29,goals:1,assists:4,rating:0.6551724137931034},{year:"2023",apps:16,goals:3,assists:5,rating:0.375},{year:"2024",apps:13,goals:2,assists:2,rating:0.6923076923076923},{year:"2025",apps:16,goals:3,assists:6,rating:1.25},{year:"2026",apps:36,goals:3,assists:8,rating:0.7222222222222222}],sourceCorrections:[],photo:null,archivedStats:false},
   "姚魏":{name:"姚魏",num:"98",pos:"前锋",birth:"—",nation:"中国",apps:106,goals:71,assists:51,rating:154,careerRating:1.4528301886792452,seasons:[{year:"2023",apps:12,goals:6,assists:2,rating:0.8333333333333334},{year:"2024",apps:29,goals:12,assists:9,rating:0.8620689655172413},{year:"2025",apps:35,goals:28,assists:24,rating:1.7428571428571429},{year:"2026",apps:30,goals:25,assists:16,rating:1.9333333333333333}],r50:16,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:106,goals:71,assists:51,rating:96},rawSeasons:[{year:"2023",apps:12,goals:6,assists:2,rating:0.8333333333333334},{year:"2024",apps:29,goals:12,assists:9,rating:0.8620689655172413},{year:"2025",apps:35,goals:28,assists:24,rating:1.7428571428571429},{year:"2026",apps:30,goals:25,assists:16,rating:1.9333333333333333}],sourceCorrections:[],photo:"assets/players/98号姚魏.jpeg",archivedStats:false},
   "邓涛":{name:"邓涛",num:"93",pos:"前卫",birth:"—",nation:"中国",apps:119,goals:63,assists:48,rating:106,careerRating:0.8907563025210085,seasons:[{year:"2021",apps:8,goals:3,assists:0,rating:1.25},{year:"2022",apps:23,goals:12,assists:10,rating:1.0},{year:"2023",apps:23,goals:10,assists:5,rating:0.6956521739130435},{year:"2024",apps:24,goals:16,assists:10,rating:1.0},{year:"2025",apps:13,goals:9,assists:4,rating:0.5384615384615384},{year:"2026",apps:28,goals:13,assists:19,rating:0.9285714285714286}],r50:10,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:119,goals:63,assists:48,rating:80},rawSeasons:[{year:"2021",apps:8,goals:3,assists:0,rating:1.25},{year:"2022",apps:23,goals:12,assists:10,rating:1.0},{year:"2023",apps:23,goals:10,assists:5,rating:0.6956521739130435},{year:"2024",apps:24,goals:16,assists:10,rating:1.0},{year:"2025",apps:13,goals:9,assists:4,rating:0.5384615384615384},{year:"2026",apps:28,goals:13,assists:19,rating:0.9285714285714286}],sourceCorrections:[],photo:null,archivedStats:false},
-  "罗玛尼":{name:"罗玛尼",num:"42",pos:"门将",birth:"—",nation:"中国",apps:47,goals:35,assists:10,rating:33,careerRating:0.7021276595744681,seasons:[{year:"2026",apps:47,goals:35,assists:10,rating:0.7021276595744681}],r50:39,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:47,goals:35,assists:10,rating:0},rawSeasons:[{year:"2026",apps:47,goals:35,assists:10,rating:0.7021276595744681}],sourceCorrections:[],photo:null,archivedStats:false},
   "阿荣":{name:"阿荣",num:"69",pos:"前卫",birth:"—",nation:"中国",apps:57,goals:5,assists:4,rating:57,careerRating:1.0,seasons:[{year:"2023",apps:3,goals:0,assists:0,rating:1.0},{year:"2024",apps:18,goals:0,assists:1,rating:1.0},{year:"2025",apps:7,goals:1,assists:0,rating:0.42857142857142855},{year:"2026",apps:29,goals:4,assists:3,rating:1.1379310344827587}],r50:14,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:57,goals:5,assists:4,rating:24},rawSeasons:[{year:"2023",apps:3,goals:0,assists:0,rating:1.0},{year:"2024",apps:18,goals:0,assists:1,rating:1.0},{year:"2025",apps:7,goals:1,assists:0,rating:0.42857142857142855},{year:"2026",apps:29,goals:4,assists:3,rating:1.1379310344827587}],sourceCorrections:[],photo:null,archivedStats:false},
   "艾海提":{name:"艾海提",num:"83",pos:"前锋",birth:"—",nation:"中国",apps:62,goals:167,assists:97,rating:112,careerRating:1.8064516129032258,seasons:[{year:"2023",apps:4,goals:3,assists:6,rating:2.5},{year:"2024",apps:19,goals:38,assists:27,rating:1.8421052631578947},{year:"2025",apps:21,goals:71,assists:37,rating:2.142857142857143},{year:"2026",apps:18,goals:55,assists:27,rating:1.2222222222222223}],r50:8,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:62,goals:167,assists:97,rating:90},rawSeasons:[{year:"2023",apps:4,goals:3,assists:6,rating:2.5},{year:"2024",apps:19,goals:38,assists:27,rating:1.8421052631578947},{year:"2025",apps:21,goals:71,assists:37,rating:2.142857142857143},{year:"2026",apps:18,goals:55,assists:27,rating:1.2222222222222223}],sourceCorrections:[],photo:"assets/players/83号艾海提.jpeg",archivedStats:false},
   "吴从宝":{name:"吴从宝",num:"61",pos:"前卫",birth:"—",nation:"中国",apps:48,goals:26,assists:27,rating:36,careerRating:0.75,seasons:[{year:"2024",apps:20,goals:6,assists:11,rating:0.8},{year:"2025",apps:2,goals:1,assists:0,rating:0.0},{year:"2026",apps:26,goals:19,assists:16,rating:0.7692307692307693}],r50:19,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:48,goals:26,assists:27,rating:16},rawSeasons:[{year:"2024",apps:20,goals:6,assists:11,rating:0.8},{year:"2025",apps:2,goals:1,assists:0,rating:0.0},{year:"2026",apps:26,goals:19,assists:16,rating:0.7692307692307693}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -480,16 +475,15 @@ const PLAYER_LOOKUP = {
   "李浩":{name:"李浩",num:"",pos:"后卫",birth:"—",nation:"中国",apps:84,goals:17,assists:21,rating:64,careerRating:0.7619047619047619,seasons:[{year:"2023",apps:29,goals:5,assists:5,rating:1.0},{year:"2024",apps:32,goals:6,assists:8,rating:0.5},{year:"2025",apps:13,goals:2,assists:4,rating:1.9230769230769231},{year:"2026",apps:10,goals:4,assists:4,rating:-0.6}],r50:5,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:84,goals:17,assists:21,rating:70},rawSeasons:[{year:"2023",apps:29,goals:5,assists:5,rating:1.0},{year:"2024",apps:32,goals:6,assists:8,rating:0.5},{year:"2025",apps:13,goals:2,assists:4,rating:1.9230769230769231},{year:"2026",apps:10,goals:4,assists:4,rating:-0.6}],sourceCorrections:[],photo:null,archivedStats:false},
   "Steven Li":{name:"Steven Li",num:"58",pos:"后卫",birth:"—",nation:"中国",apps:31,goals:2,assists:9,rating:47,careerRating:1.5161290322580645,seasons:[{year:"2023",apps:2,goals:0,assists:1,rating:1.0},{year:"2025",apps:6,goals:1,assists:2,rating:1.6666666666666667},{year:"2026",apps:23,goals:1,assists:6,rating:1.5217391304347827}],r50:5,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:31,goals:2,assists:9,rating:12},rawSeasons:[{year:"2023",apps:2,goals:0,assists:1,rating:1.0},{year:"2025",apps:6,goals:1,assists:2,rating:1.6666666666666667},{year:"2026",apps:23,goals:1,assists:6,rating:1.5217391304347827}],sourceCorrections:[],photo:null,archivedStats:false},
   "曹胜飞":{name:"曹胜飞",num:"72",pos:"前锋",birth:"—",nation:"中国",apps:51,goals:52,assists:44,rating:59,careerRating:1.1568627450980393,seasons:[{year:"2024",apps:18,goals:24,assists:19,rating:1.0},{year:"2025",apps:22,goals:22,assists:19,rating:1.0},{year:"2026",apps:11,goals:6,assists:6,rating:1.7272727272727273}],r50:9,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:51,goals:52,assists:44,rating:40},rawSeasons:[{year:"2024",apps:18,goals:24,assists:19,rating:1.0},{year:"2025",apps:22,goals:22,assists:19,rating:1.0},{year:"2026",apps:11,goals:6,assists:6,rating:1.7272727272727273}],sourceCorrections:[],photo:null,archivedStats:false},
-  "强尼二世":{name:"强尼二世",num:"87",pos:"前锋",birth:"—",nation:"中国",apps:62,goals:93,assists:22,rating:74,careerRating:1.1935483870967742,seasons:[{year:"2022",apps:10,goals:11,assists:0,rating:1.4},{year:"2023",apps:15,goals:14,assists:7,rating:1.0},{year:"2024",apps:14,goals:20,assists:7,rating:1.4285714285714286},{year:"2025",apps:10,goals:21,assists:4,rating:1.0},{year:"2026",apps:13,goals:27,assists:4,rating:1.1538461538461537}],r50:4,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:62,goals:93,assists:22,rating:59},rawSeasons:[{year:"2022",apps:10,goals:11,assists:0,rating:1.4},{year:"2023",apps:15,goals:14,assists:7,rating:1.0},{year:"2024",apps:14,goals:20,assists:7,rating:1.4285714285714286},{year:"2025",apps:10,goals:21,assists:4,rating:1.0},{year:"2026",apps:13,goals:27,assists:4,rating:1.1538461538461537}],sourceCorrections:[],photo:null,archivedStats:false},
   "金建明":{name:"金建明",num:"96",pos:"前卫",birth:"—",nation:"中国",apps:77,goals:1,assists:5,rating:89,careerRating:1.155844155844156,seasons:[{year:"2021",apps:3,goals:0,assists:0,rating:0.3333333333333333},{year:"2022",apps:9,goals:0,assists:1,rating:-0.1111111111111111},{year:"2023",apps:10,goals:0,assists:0,rating:0.8},{year:"2024",apps:29,goals:1,assists:3,rating:1.0689655172413792},{year:"2025",apps:21,goals:0,assists:1,rating:2.0476190476190474},{year:"2026",apps:5,goals:0,assists:0,rating:1.4}],r50:3,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:77,goals:1,assists:5,rating:82},rawSeasons:[{year:"2021",apps:3,goals:0,assists:0,rating:0.3333333333333333},{year:"2022",apps:9,goals:0,assists:1,rating:-0.1111111111111111},{year:"2023",apps:10,goals:0,assists:0,rating:0.8},{year:"2024",apps:29,goals:1,assists:3,rating:1.0689655172413792},{year:"2025",apps:21,goals:0,assists:1,rating:2.0476190476190474},{year:"2026",apps:5,goals:0,assists:0,rating:1.4}],sourceCorrections:[],photo:null,archivedStats:false},
   "邱天乐":{name:"邱天乐",num:"55",pos:"前卫",birth:"—",nation:"中国",apps:35,goals:26,assists:26,rating:41,careerRating:1.1714285714285715,seasons:[{year:"2024",apps:11,goals:17,assists:10,rating:1.5454545454545454},{year:"2025",apps:5,goals:2,assists:1,rating:0.2},{year:"2026",apps:19,goals:7,assists:15,rating:1.2105263157894737}],r50:11,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:35,goals:26,assists:26,rating:18},rawSeasons:[{year:"2024",apps:11,goals:17,assists:10,rating:1.5454545454545454},{year:"2025",apps:5,goals:2,assists:1,rating:0.2},{year:"2026",apps:19,goals:7,assists:15,rating:1.2105263157894737}],sourceCorrections:[],photo:null,archivedStats:false},
   "薛峰":{name:"薛峰",num:"76",pos:"前卫",birth:"—",nation:"中国",apps:91,goals:12,assists:17,rating:69,careerRating:0.7582417582417582,seasons:[{year:"2022",apps:28,goals:2,assists:5,rating:0.7142857142857143},{year:"2023",apps:20,goals:1,assists:5,rating:0.5},{year:"2024",apps:20,goals:3,assists:5,rating:0.4},{year:"2025",apps:23,goals:6,assists:2,rating:1.3478260869565217}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:91,goals:12,assists:17,rating:69},rawSeasons:[{year:"2022",apps:28,goals:2,assists:5,rating:0.7142857142857143},{year:"2023",apps:20,goals:1,assists:5,rating:0.5},{year:"2024",apps:20,goals:3,assists:5,rating:0.4},{year:"2025",apps:23,goals:6,assists:2,rating:1.3478260869565217}],sourceCorrections:[],photo:"assets/players/76号薛峰.jpeg",archivedStats:false},
+  "孙云柯":{name:"孙云柯",num:"92",pos:"门将",birth:"—",nation:"中国",apps:27,goals:0,assists:1,rating:47,careerRating:1.7407407407407407,seasons:[{year:"2025",apps:9,goals:0,assists:0,rating:1.6666666666666667},{year:"2026",apps:18,goals:0,assists:1,rating:1.7777777777777777}],r50:8,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:27,goals:0,assists:1,rating:15},rawSeasons:[{year:"2025",apps:9,goals:0,assists:0,rating:1.6666666666666667},{year:"2026",apps:18,goals:0,assists:1,rating:1.7777777777777777}],sourceCorrections:[],photo:"assets/players/92号孙云柯.jpeg",archivedStats:false},
   "Yeti":{name:"Yeti",num:"",pos:"前卫",birth:"—",nation:"中国",apps:21,goals:17,assists:21,rating:33,careerRating:1.5714285714285714,seasons:[{year:"2026",apps:21,goals:17,assists:21,rating:1.5714285714285714}],r50:21,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:21,goals:17,assists:21,rating:0},rawSeasons:[{year:"2026",apps:21,goals:17,assists:21,rating:1.5714285714285714}],sourceCorrections:[],photo:null,archivedStats:false},
-  "杨坚":{name:"杨坚",num:"43",pos:"后卫",birth:"—",nation:"中国",apps:19,goals:3,assists:5,rating:5,careerRating:0.2631578947368421,seasons:[{year:"2026",apps:19,goals:3,assists:5,rating:0.2631578947368421}],r50:16,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:19,goals:3,assists:5,rating:0},rawSeasons:[{year:"2026",apps:19,goals:3,assists:5,rating:0.2631578947368421}],sourceCorrections:[],photo:null,archivedStats:false},
   "孙鸣杰":{name:"孙鸣杰",num:"90",pos:"后卫",birth:"—",nation:"中国",apps:101,goals:59,assists:39,rating:114,careerRating:1.1287128712871286,seasons:[{year:"2022",apps:15,goals:3,assists:5,rating:0.6},{year:"2023",apps:38,goals:26,assists:20,rating:1.3421052631578947},{year:"2024",apps:45,goals:30,assists:14,rating:1.1333333333333333},{year:"2025",apps:1,goals:0,assists:0,rating:3.0},{year:"2026",apps:2,goals:0,assists:0,rating:0.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:101,goals:59,assists:39,rating:114},rawSeasons:[{year:"2022",apps:15,goals:3,assists:5,rating:0.6},{year:"2023",apps:38,goals:26,assists:20,rating:1.3421052631578947},{year:"2024",apps:45,goals:30,assists:14,rating:1.1333333333333333},{year:"2025",apps:1,goals:0,assists:0,rating:3.0},{year:"2026",apps:2,goals:0,assists:0,rating:0.0}],sourceCorrections:[],photo:null,archivedStats:false},
-  "刘立宇":{name:"刘立宇",num:"89",pos:"后卫",birth:"—",nation:"中国",apps:18,goals:1,assists:1,rating:18,careerRating:1.0,seasons:[{year:"2026",apps:18,goals:1,assists:1,rating:1.0}],r50:13,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:18,goals:1,assists:1,rating:0},rawSeasons:[{year:"2026",apps:18,goals:1,assists:1,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "闵栋":{name:"闵栋",num:"34",pos:"前卫",birth:"—",nation:"中国",apps:19,goals:2,assists:2,rating:29,careerRating:1.5263157894736843,seasons:[{year:"2025",apps:2,goals:1,assists:0,rating:3.0},{year:"2026",apps:17,goals:1,assists:2,rating:1.3529411764705883}],r50:10,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:19,goals:2,assists:2,rating:6},rawSeasons:[{year:"2025",apps:2,goals:1,assists:0,rating:3.0},{year:"2026",apps:17,goals:1,assists:2,rating:1.3529411764705883}],sourceCorrections:[],photo:null,archivedStats:false},
   "JOE":{name:"JOE",num:"37",pos:"前卫",birth:"—",nation:"中国",apps:18,goals:7,assists:11,rating:34,careerRating:1.8888888888888888,seasons:[{year:"2025",apps:3,goals:2,assists:2,rating:1.6666666666666667},{year:"2026",apps:15,goals:5,assists:9,rating:1.9333333333333333}],r50:5,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:18,goals:7,assists:11,rating:5},rawSeasons:[{year:"2025",apps:3,goals:2,assists:2,rating:1.6666666666666667},{year:"2026",apps:15,goals:5,assists:9,rating:1.9333333333333333}],sourceCorrections:[],photo:null,archivedStats:false},
+  "张立尧":{name:"张立尧",num:"32",pos:"前卫",birth:"—",nation:"中国",apps:17,goals:13,assists:8,rating:15,careerRating:0.8823529411764706,seasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2026",apps:16,goals:13,assists:8,rating:1.0}],r50:15,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:17,goals:13,assists:8,rating:-1},rawSeasons:[{year:"2024",apps:1,goals:0,assists:0,rating:-1.0},{year:"2026",apps:16,goals:13,assists:8,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "jimmy":{name:"jimmy",num:"73",pos:"后卫",birth:"—",nation:"中国",apps:46,goals:25,assists:16,rating:45,careerRating:0.9782608695652174,seasons:[{year:"2022",apps:6,goals:2,assists:1,rating:0.16666666666666666},{year:"2023",apps:15,goals:4,assists:2,rating:0.7333333333333333},{year:"2024",apps:13,goals:6,assists:7,rating:1.7692307692307692},{year:"2025",apps:3,goals:0,assists:2,rating:1.0},{year:"2026",apps:9,goals:13,assists:4,rating:0.7777777777777778}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:46,goals:25,assists:16,rating:38},rawSeasons:[{year:"2022",apps:6,goals:2,assists:1,rating:0.16666666666666666},{year:"2023",apps:15,goals:4,assists:2,rating:0.7333333333333333},{year:"2024",apps:13,goals:6,assists:7,rating:1.7692307692307692},{year:"2025",apps:3,goals:0,assists:2,rating:1.0},{year:"2026",apps:9,goals:13,assists:4,rating:0.7777777777777778}],sourceCorrections:[],photo:null,archivedStats:false},
   "阳阳阳":{name:"阳阳阳",num:"85",pos:"前卫",birth:"—",nation:"中国",apps:53,goals:13,assists:15,rating:47,careerRating:0.8867924528301887,seasons:[{year:"2021",apps:1,goals:0,assists:0,rating:3.0},{year:"2022",apps:3,goals:1,assists:0,rating:1.6666666666666667},{year:"2023",apps:10,goals:0,assists:6,rating:1.2},{year:"2024",apps:28,goals:8,assists:6,rating:0.5714285714285714},{year:"2025",apps:6,goals:1,assists:2,rating:1.0},{year:"2026",apps:5,goals:3,assists:1,rating:1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:53,goals:13,assists:15,rating:42},rawSeasons:[{year:"2021",apps:1,goals:0,assists:0,rating:3.0},{year:"2022",apps:3,goals:1,assists:0,rating:1.6666666666666667},{year:"2023",apps:10,goals:0,assists:6,rating:1.2},{year:"2024",apps:28,goals:8,assists:6,rating:0.5714285714285714},{year:"2025",apps:6,goals:1,assists:2,rating:1.0},{year:"2026",apps:5,goals:3,assists:1,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "黄天翔":{name:"黄天翔",num:"95",pos:"前锋",birth:"—",nation:"中国",apps:69,goals:226,assists:81,rating:113,careerRating:1.6376811594202898,seasons:[{year:"2023",apps:20,goals:61,assists:15,rating:1.2},{year:"2024",apps:45,goals:144,assists:58,rating:1.711111111111111},{year:"2025",apps:3,goals:18,assists:8,rating:3.0},{year:"2026",apps:1,goals:3,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:69,goals:226,assists:81,rating:110},rawSeasons:[{year:"2023",apps:20,goals:61,assists:15,rating:1.2},{year:"2024",apps:45,goals:144,assists:58,rating:1.711111111111111},{year:"2025",apps:3,goals:18,assists:8,rating:3.0},{year:"2026",apps:1,goals:3,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -497,6 +491,7 @@ const PLAYER_LOOKUP = {
   "朱帅":{name:"朱帅",num:"46",pos:"后卫",birth:"—",nation:"中国",apps:23,goals:3,assists:6,rating:27,careerRating:1.173913043478261,seasons:[{year:"2024",apps:11,goals:1,assists:3,rating:1.3636363636363635},{year:"2025",apps:4,goals:0,assists:2,rating:1.5},{year:"2026",apps:8,goals:2,assists:1,rating:0.75}],r50:3,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:23,goals:3,assists:6,rating:21},rawSeasons:[{year:"2024",apps:11,goals:1,assists:3,rating:1.3636363636363635},{year:"2025",apps:4,goals:0,assists:2,rating:1.5},{year:"2026",apps:8,goals:2,assists:1,rating:0.75}],sourceCorrections:[],photo:null,archivedStats:false},
   "谷先强":{name:"谷先强",num:"53",pos:"后卫",birth:"—",nation:"中国",apps:20,goals:8,assists:13,rating:46,careerRating:2.3,seasons:[{year:"2025",apps:17,goals:7,assists:13,rating:2.176470588235294},{year:"2026",apps:3,goals:1,assists:0,rating:3.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:20,goals:8,assists:13,rating:37},rawSeasons:[{year:"2025",apps:17,goals:7,assists:13,rating:2.176470588235294},{year:"2026",apps:3,goals:1,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "韩猛":{name:"韩猛",num:"59",pos:"后卫",birth:"—",nation:"中国",apps:25,goals:5,assists:6,rating:21,careerRating:0.84,seasons:[{year:"2024",apps:8,goals:2,assists:0,rating:1.0},{year:"2025",apps:15,goals:3,assists:6,rating:0.7333333333333333},{year:"2026",apps:2,goals:0,assists:0,rating:1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:25,goals:5,assists:6,rating:19},rawSeasons:[{year:"2024",apps:8,goals:2,assists:0,rating:1.0},{year:"2025",apps:15,goals:3,assists:6,rating:0.7333333333333333},{year:"2026",apps:2,goals:0,assists:0,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  "王鑫":{name:"王鑫",num:"",pos:"前锋",birth:"—",nation:"中国",apps:10,goals:12,assists:16,rating:12,careerRating:1.2,seasons:[{year:"2026",apps:10,goals:12,assists:16,rating:1.2}],r50:10,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:10,goals:12,assists:16,rating:0},rawSeasons:[{year:"2026",apps:10,goals:12,assists:16,rating:1.2}],sourceCorrections:[],photo:null,archivedStats:false},
   "张毅达":{name:"张毅达",num:"26",pos:"前锋",birth:"—",nation:"中国",apps:13,goals:23,assists:6,rating:13,careerRating:1.0,seasons:[{year:"2025",apps:6,goals:15,assists:5,rating:2.0},{year:"2026",apps:7,goals:8,assists:1,rating:0.14285714285714285}],r50:3,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:13,goals:23,assists:6,rating:12},rawSeasons:[{year:"2025",apps:6,goals:15,assists:5,rating:2.0},{year:"2026",apps:7,goals:8,assists:1,rating:0.14285714285714285}],sourceCorrections:[],photo:null,archivedStats:false},
   "林遥":{name:"林遥",num:"75",pos:"后卫",birth:"—",nation:"中国",apps:34,goals:0,assists:2,rating:12,careerRating:0.35294117647058826,seasons:[{year:"2024",apps:21,goals:0,assists:1,rating:0.14285714285714285},{year:"2025",apps:13,goals:0,assists:1,rating:0.6923076923076923}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:34,goals:0,assists:2,rating:12},rawSeasons:[{year:"2024",apps:21,goals:0,assists:1,rating:0.14285714285714285},{year:"2025",apps:13,goals:0,assists:1,rating:0.6923076923076923}],sourceCorrections:[],photo:null,archivedStats:false},
   "王聪":{name:"王聪",num:"",pos:"后卫",birth:"—",nation:"中国",apps:12,goals:0,assists:2,rating:-8,careerRating:-0.6666666666666666,seasons:[{year:"2024",apps:3,goals:0,assists:1,rating:-1.0},{year:"2026",apps:9,goals:0,assists:1,rating:-0.5555555555555556}],r50:3,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:12,goals:0,assists:2,rating:-3},rawSeasons:[{year:"2024",apps:3,goals:0,assists:1,rating:-1.0},{year:"2026",apps:9,goals:0,assists:1,rating:-0.5555555555555556}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -536,6 +531,7 @@ const PLAYER_LOOKUP = {
   "新人汤姆":{name:"新人汤姆",num:"",pos:"中国",birth:"—",nation:"中国",apps:5,goals:3,assists:3,rating:11,careerRating:2.2,seasons:[{year:"2026",apps:5,goals:3,assists:3,rating:2.2}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:5,goals:3,assists:3,rating:0},rawSeasons:[{year:"2026",apps:5,goals:3,assists:3,rating:2.2}],sourceCorrections:[],photo:null,archivedStats:false},
   "曹璟":{name:"曹璟",num:"35",pos:"后卫",birth:"—",nation:"中国",apps:24,goals:6,assists:1,rating:6,careerRating:0.25,seasons:[{year:"2022",apps:9,goals:3,assists:0,rating:0.5555555555555556},{year:"2023",apps:12,goals:3,assists:1,rating:-0.3333333333333333},{year:"2025",apps:3,goals:0,assists:0,rating:1.6666666666666667}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:24,goals:6,assists:1,rating:6},rawSeasons:[{year:"2022",apps:9,goals:3,assists:0,rating:0.5555555555555556},{year:"2023",apps:12,goals:3,assists:1,rating:-0.3333333333333333},{year:"2025",apps:3,goals:0,assists:0,rating:1.6666666666666667}],sourceCorrections:[],photo:null,archivedStats:false},
   "赵超雄":{name:"赵超雄",num:"52",pos:"前锋",birth:"—",nation:"中国",apps:21,goals:31,assists:10,rating:35,careerRating:1.6666666666666667,seasons:[{year:"2022",apps:1,goals:0,assists:0,rating:1.0},{year:"2023",apps:16,goals:25,assists:10,rating:1.625},{year:"2024",apps:2,goals:5,assists:0,rating:1.0},{year:"2025",apps:1,goals:1,assists:0,rating:3.0},{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:21,goals:31,assists:10,rating:32},rawSeasons:[{year:"2022",apps:1,goals:0,assists:0,rating:1.0},{year:"2023",apps:16,goals:25,assists:10,rating:1.625},{year:"2024",apps:2,goals:5,assists:0,rating:1.0},{year:"2025",apps:1,goals:1,assists:0,rating:3.0},{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  "焦盐":{name:"焦盐",num:"",pos:"前卫",birth:"—",nation:"中国",apps:5,goals:7,assists:3,rating:3,careerRating:0.6,seasons:[{year:"2025",apps:1,goals:1,assists:1,rating:3.0},{year:"2026",apps:4,goals:6,assists:2,rating:0.0}],r50:4,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:5,goals:7,assists:3,rating:3},rawSeasons:[{year:"2025",apps:1,goals:1,assists:1,rating:3.0},{year:"2026",apps:4,goals:6,assists:2,rating:0.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "彭飞":{name:"彭飞",num:"54",pos:"前卫",birth:"—",nation:"中国",apps:21,goals:12,assists:14,rating:9,careerRating:0.42857142857142855,seasons:[{year:"2022",apps:11,goals:5,assists:11,rating:1.0},{year:"2023",apps:6,goals:7,assists:2,rating:0.3333333333333333},{year:"2024",apps:3,goals:0,assists:1,rating:-1.0},{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:21,goals:12,assists:14,rating:10},rawSeasons:[{year:"2022",apps:11,goals:5,assists:11,rating:1.0},{year:"2023",apps:6,goals:7,assists:2,rating:0.3333333333333333},{year:"2024",apps:3,goals:0,assists:1,rating:-1.0},{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "Jimmy楚":{name:"Jimmy楚",num:"60",pos:"后卫",birth:"—",nation:"中国",apps:26,goals:22,assists:11,rating:40,careerRating:1.5384615384615385,seasons:[{year:"2023",apps:13,goals:10,assists:8,rating:2.230769230769231},{year:"2024",apps:13,goals:12,assists:3,rating:0.8461538461538461}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:26,goals:22,assists:11,rating:40},rawSeasons:[{year:"2023",apps:13,goals:10,assists:8,rating:2.230769230769231},{year:"2024",apps:13,goals:12,assists:3,rating:0.8461538461538461}],sourceCorrections:[],photo:null,archivedStats:false},
   "薛伟":{name:"薛伟",num:"",pos:"后卫",birth:"—",nation:"中国",apps:18,goals:8,assists:2,rating:8,careerRating:0.4444444444444444,seasons:[{year:"2023",apps:7,goals:3,assists:0,rating:0.14285714285714285},{year:"2024",apps:9,goals:4,assists:2,rating:0.5555555555555556},{year:"2025",apps:1,goals:1,assists:0,rating:3.0},{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:18,goals:8,assists:2,rating:9},rawSeasons:[{year:"2023",apps:7,goals:3,assists:0,rating:0.14285714285714285},{year:"2024",apps:9,goals:4,assists:2,rating:0.5555555555555556},{year:"2025",apps:1,goals:1,assists:0,rating:3.0},{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -566,6 +562,7 @@ const PLAYER_LOOKUP = {
   "KAKA":{name:"KAKA",num:"",pos:"前卫",birth:"—",nation:"中国",apps:5,goals:3,assists:2,rating:9,careerRating:1.8,seasons:[{year:"2025",apps:5,goals:3,assists:2,rating:1.8}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:5,goals:3,assists:2,rating:9},rawSeasons:[{year:"2025",apps:5,goals:3,assists:2,rating:1.8}],sourceCorrections:[],photo:null,archivedStats:false},
   "艾麦提":{name:"艾麦提",num:"",pos:"前锋",birth:"—",nation:"中国",apps:7,goals:28,assists:16,rating:17,careerRating:2.4285714285714284,seasons:[{year:"2023",apps:1,goals:6,assists:2,rating:3.0},{year:"2024",apps:4,goals:15,assists:9,rating:2.0},{year:"2025",apps:1,goals:3,assists:4,rating:3.0},{year:"2026",apps:1,goals:4,assists:1,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:7,goals:28,assists:16,rating:14},rawSeasons:[{year:"2023",apps:1,goals:6,assists:2,rating:3.0},{year:"2024",apps:4,goals:15,assists:9,rating:2.0},{year:"2025",apps:1,goals:3,assists:4,rating:3.0},{year:"2026",apps:1,goals:4,assists:1,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "主演":{name:"主演",num:"",pos:"后卫",birth:"—",nation:"中国",apps:13,goals:0,assists:3,rating:5,careerRating:0.38461538461538464,seasons:[{year:"2023",apps:5,goals:0,assists:1,rating:0.2},{year:"2024",apps:8,goals:0,assists:2,rating:0.5}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:13,goals:0,assists:3,rating:5},rawSeasons:[{year:"2023",apps:5,goals:0,assists:1,rating:0.2},{year:"2024",apps:8,goals:0,assists:2,rating:0.5}],sourceCorrections:[],photo:null,archivedStats:false},
+  "杨华青":{name:"杨华青",num:"",pos:"—",birth:"—",nation:"—",apps:2,goals:4,assists:1,rating:6,careerRating:3.0,seasons:[{year:"2026",apps:2,goals:4,assists:1,rating:3.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:2,goals:4,assists:1,rating:0},rawSeasons:[{year:"2026",apps:2,goals:4,assists:1,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "张琦":{name:"张琦",num:"",pos:"前锋",birth:"—",nation:"中国",apps:2,goals:5,assists:1,rating:2,careerRating:1.0,seasons:[{year:"2026",apps:2,goals:5,assists:1,rating:1.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:2,goals:5,assists:1,rating:0},rawSeasons:[{year:"2026",apps:2,goals:5,assists:1,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "闵栋的戴眼镜边后卫":{name:"闵栋的戴眼镜边后卫",num:"",pos:"后卫",birth:"—",nation:"中国",apps:2,goals:0,assists:1,rating:2,careerRating:1.0,seasons:[{year:"2026",apps:2,goals:0,assists:1,rating:1.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:2,goals:0,assists:1,rating:0},rawSeasons:[{year:"2026",apps:2,goals:0,assists:1,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "闵栋的梳辫子胖朋友":{name:"闵栋的梳辫子胖朋友",num:"",pos:"前卫",birth:"—",nation:"中国",apps:2,goals:1,assists:2,rating:2,careerRating:1.0,seasons:[{year:"2026",apps:2,goals:1,assists:2,rating:1.0}],r50:2,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:2,goals:1,assists:2,rating:0},rawSeasons:[{year:"2026",apps:2,goals:1,assists:2,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -617,6 +614,9 @@ const PLAYER_LOOKUP = {
   "李俊":{name:"李俊",num:"",pos:"后卫",birth:"—",nation:"中国",apps:7,goals:2,assists:8,rating:5,careerRating:0.7142857142857143,seasons:[{year:"2021",apps:7,goals:2,assists:8,rating:0.7142857142857143}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:7,goals:2,assists:8,rating:5},rawSeasons:[{year:"2021",apps:7,goals:2,assists:8,rating:0.7142857142857143}],sourceCorrections:[],photo:null,archivedStats:false},
   "王琪":{name:"王琪",num:"",pos:"后卫",birth:"—",nation:"中国",apps:7,goals:0,assists:0,rating:-1,careerRating:-0.14285714285714285,seasons:[{year:"2021",apps:5,goals:0,assists:0,rating:0.2},{year:"2022",apps:2,goals:0,assists:0,rating:-1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:7,goals:0,assists:0,rating:-1},rawSeasons:[{year:"2021",apps:5,goals:0,assists:0,rating:0.2},{year:"2022",apps:2,goals:0,assists:0,rating:-1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "sky":{name:"sky",num:"",pos:"前锋",birth:"—",nation:"中国",apps:7,goals:2,assists:3,rating:4,careerRating:0.5714285714285714,seasons:[{year:"2021",apps:4,goals:0,assists:0,rating:0.25},{year:"2022",apps:3,goals:2,assists:3,rating:1.0}],r50:0,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:7,goals:2,assists:3,rating:4},rawSeasons:[{year:"2021",apps:4,goals:0,assists:0,rating:0.25},{year:"2022",apps:3,goals:2,assists:3,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  "董佳豪":{name:"董佳豪",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:3,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:3,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:3,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:3,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  "老吴队的个子高的边后卫":{name:"老吴队的个子高的边后卫",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
+  "老吴队的长发边后卫":{name:"老吴队的长发边后卫",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "老吴队的矮个子边后卫":{name:"老吴队的矮个子边后卫",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:3,careerRating:3.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:3.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "散客TONY":{name:"散客TONY",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:0,assists:0,rating:-1,careerRating:-1.0,seasons:[{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:0,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:0,assists:0,rating:-1.0}],sourceCorrections:[],photo:null,archivedStats:false},
   "闵栋的白色队中锋":{name:"闵栋的白色队中锋",num:"",pos:"—",birth:"—",nation:"—",apps:1,goals:3,assists:0,rating:1,careerRating:1.0,seasons:[{year:"2026",apps:1,goals:3,assists:0,rating:1.0}],r50:1,sourceDifference:{apps:0,goals:0,assists:0},rawSummary:{apps:1,goals:3,assists:0,rating:0},rawSeasons:[{year:"2026",apps:1,goals:3,assists:0,rating:1.0}],sourceCorrections:[],photo:null,archivedStats:false},
@@ -1025,11 +1025,11 @@ const MONTHLY_ASSISTS = [
 ];
 
 const MONTHLY_APPS = [
-  {name:"Yeti", num:"", apps:6},
-  {name:"罗玛尼", num:"42", apps:6},
-  {name:"金辉", num:"81", apps:6},
-  {name:"Carlo", num:"", apps:5},
-  {name:"姜珂", num:"10", apps:5},
+  {name:"Yeti",num:"",apps:6},
+  {name:"罗玛尼",num:"42",apps:6},
+  {name:"金辉",num:"81",apps:6},
+  {name:"Carlo",num:"",apps:5},
+  {name:"姜珂",num:"10",apps:5},
 ];
 
 const GOALS_ALL = [
@@ -4568,21 +4568,20 @@ const RATINGS_2021 = [
 
 const PLAYER_STREAKS = {
   "姜珂":{apps:{count:31,from:"2021.01.30",to:"2021.08.07"},win:{count:19,from:"2022.08.20",to:"2022.10.26"},unbeaten:{count:27,from:"2024.01.06",to:"2024.04.20"},nowin:{count:6,from:"2023.03.11",to:"2023.04.01"},goal:{count:45,from:"2025.11.29",to:"2026.07.11"},assist:{count:31,from:"2025.11.29",to:"2026.05.09"}},
-  "潘磊":{apps:{count:10,from:"2024.06.12",to:"2024.07.13"},win:{count:7,from:"2024.10.12",to:"2024.11.06"},unbeaten:{count:19,from:"2025.07.16",to:"2026.01.03"},nowin:{count:7,from:"2024.03.27",to:"2024.04.20"},goal:{count:19,from:"2026.03.12",to:"2026.06.04"},assist:{count:13,from:"2025.08.13",to:"2025.12.31"}},
-  "吴能":{apps:{count:3,from:"2026.07.11",to:"2026.07.18"},win:{count:5,from:"2026.07.16",to:"2026.09.20"},unbeaten:{count:10,from:"2025.11.15",to:"2026.01.31"},nowin:{count:7,from:"2026.03.07",to:"2026.07.11"},goal:{count:3,from:"2025.12.06",to:"2025.12.20"},assist:{count:5,from:"2025.12.13",to:"2026.01.17"}},
-  "孙云柯":{apps:{count:3,from:"2026.08.22",to:"2026.08.29"},win:{count:5,from:"2026.04.18",to:"2026.06.18"},unbeaten:{count:8,from:"2025.07.05",to:"2026.02.28"},nowin:{count:4,from:"2026.06.28",to:"2026.08.22"},assist:{count:1,from:"2026.04.11",to:"2026.04.11"}},
-  "张立尧":{apps:{count:3,from:"2026.08.22",to:"2026.08.29"},win:{count:4,from:"2026.08.27",to:"2026.09.20"},unbeaten:{count:6,from:"2026.08.15",to:"2026.09.20"},nowin:{count:4,from:"2026.10.10",to:"2026.12.12"},goal:{count:2,from:"2026.08.22",to:"2026.08.27"},assist:{count:2,from:"2026.08.22",to:"2026.08.27"}},
-  "王鑫":{apps:{count:3,from:"2026.09.10",to:"2026.09.17"},win:{count:4,from:"2026.09.17",to:"2026.10.13"},unbeaten:{count:4,from:"2026.09.17",to:"2026.10.13"},nowin:{count:2,from:"2026.09.10",to:"2026.09.12"},goal:{count:3,from:"2026.09.10",to:"2026.09.17"},assist:{count:3,from:"2026.09.10",to:"2026.09.17"}},
-  "焦盐":{apps:{count:2,from:"2026.07.30",to:"2026.08.01"},win:{count:2,from:"2025.08.06",to:"2026.07.30"},unbeaten:{count:2,from:"2025.08.06",to:"2026.07.30"},nowin:{count:3,from:"2026.08.01",to:"2026.09.20"},goal:{count:1,from:"2026.07.30",to:"2026.07.30"},assist:{count:1,from:"2026.09.17",to:"2026.09.17"}},
   "金辉":{apps:{count:64,from:"2025.06.21",to:"2026.02.05"},win:{count:15,from:"2025.09.24",to:"2025.11.12"},unbeaten:{count:30,from:"2025.09.24",to:"2026.01.03"},nowin:{count:7,from:"2023.05.31",to:"2023.06.24"},goal:{count:19,from:"2026.10.15",to:"2026.12.17"},assist:{count:7,from:"2025.11.01",to:"2025.11.22"}},
-  "麦超":{apps:{count:43,from:"2022.01.15",to:"2022.08.27"},win:{count:5,from:"2023.07.12",to:"2023.08.02"},unbeaten:{count:16,from:"2022.07.09",to:"2022.09.03"},nowin:{count:12,from:"2023.08.12",to:"2023.09.20"},goal:{count:1,from:"2022.07.09",to:"2022.07.09"},assist:{count:1,from:"2022.10.19",to:"2022.10.19"}},
   "张伟":{apps:{count:10,from:"2021.04.24",to:"2021.06.26"},win:{count:6,from:"2025.12.27",to:"2026.01.31"},unbeaten:{count:16,from:"2026.06.18",to:"2026.10.08"},nowin:{count:11,from:"2022.11.09",to:"2023.03.08"},goal:{count:6,from:"2025.02.22",to:"2025.04.05"},assist:{count:5,from:"2024.04.10",to:"2024.05.15"}},
   "严俊":{apps:{count:11,from:"2021.05.08",to:"2021.07.06"},win:{count:5,from:"2026.03.28",to:"2026.04.25"},unbeaten:{count:17,from:"2024.04.27",to:"2024.10.26"},nowin:{count:7,from:"2022.08.31",to:"2022.10.05"},goal:{count:4,from:"2021.08.07",to:"2021.08.21"},assist:{count:2,from:"2021.07.17",to:"2021.07.31"}},
+  "杨坤":{apps:{count:20,from:"2021.01.30",to:"2021.06.26"},win:{count:15,from:"2025.09.03",to:"2025.12.24"},unbeaten:{count:24,from:"2026.05.14",to:"2026.12.17"},nowin:{count:5,from:"2022.12.07",to:"2023.01.18"},goal:{count:6,from:"2023.09.13",to:"2023.10.25"},assist:{count:7,from:"2025.06.04",to:"2025.09.03"}},
+  "罗玛尼":{apps:{count:10,from:"2026.10.31",to:"2026.12.03"},win:{count:4,from:"2026.10.13",to:"2026.10.22"},unbeaten:{count:4,from:"2026.10.13",to:"2026.10.22"},nowin:{count:11,from:"2026.06.11",to:"2026.08.06"},goal:{count:3,from:"2026.11.12",to:"2026.11.19"},assist:{count:2,from:"2026.12.12",to:"2026.12.17"}},
+  "强尼二世":{apps:{count:2,from:"2023.07.01",to:"2023.07.05"},win:{count:3,from:"2023.08.30",to:"2023.09.23"},unbeaten:{count:6,from:"2024.02.03",to:"2024.05.25"},nowin:{count:4,from:"2022.02.26",to:"2022.07.30"},goal:{count:8,from:"2025.08.23",to:"2026.04.04"},assist:{count:2,from:"2023.04.08",to:"2023.04.22"}},
+  "杨坚":{apps:{count:3,from:"2026.08.06",to:"2026.08.13"},win:{count:2,from:"2026.08.08",to:"2026.08.13"},unbeaten:{count:3,from:"2026.11.26",to:"2026.12.24"},nowin:{count:10,from:"2026.08.20",to:"2026.12.24"},goal:{count:2,from:"2026.08.08",to:"2026.08.13"},assist:{count:2,from:"2026.08.08",to:"2026.08.13"}},
+  "刘立宇":{apps:{count:1,from:"2026.04.16",to:"2026.04.16"},win:{count:3,from:"2026.04.16",to:"2026.06.04"},unbeaten:{count:5,from:"2026.06.28",to:"2026.08.22"},nowin:{count:7,from:"2026.07.23",to:"2026.10.15"},goal:{count:1,from:"2026.04.16",to:"2026.04.16"},assist:{count:1,from:"2026.07.09",to:"2026.07.09"}},
+  "麦超":{apps:{count:43,from:"2022.01.15",to:"2022.08.27"},win:{count:5,from:"2023.07.12",to:"2023.08.02"},unbeaten:{count:16,from:"2022.07.09",to:"2022.09.03"},nowin:{count:12,from:"2023.08.12",to:"2023.09.20"},goal:{count:1,from:"2022.07.09",to:"2022.07.09"},assist:{count:1,from:"2022.10.19",to:"2022.10.19"}},
+  "潘磊":{apps:{count:10,from:"2024.06.12",to:"2024.07.13"},win:{count:7,from:"2024.10.12",to:"2024.11.06"},unbeaten:{count:19,from:"2025.07.16",to:"2026.01.03"},nowin:{count:7,from:"2024.03.27",to:"2024.04.20"},goal:{count:19,from:"2026.03.12",to:"2026.06.04"},assist:{count:13,from:"2025.08.13",to:"2025.12.31"}},
   "彭利平":{apps:{count:10,from:"2022.01.15",to:"2022.02.16"},win:{count:7,from:"2025.09.24",to:"2025.12.03"},unbeaten:{count:9,from:"2024.02.14",to:"2024.04.20"},nowin:{count:11,from:"2022.02.03",to:"2022.06.18"},goal:{count:2,from:"2026.04.11",to:"2026.04.18"},assist:{count:2,from:"2025.11.19",to:"2025.11.29"}},
   "黄纲":{apps:{count:19,from:"2021.01.30",to:"2021.06.19"},win:{count:4,from:"2021.11.03",to:"2021.11.13"},unbeaten:{count:8,from:"2021.08.24",to:"2021.09.25"},nowin:{count:9,from:"2021.03.13",to:"2021.05.08"},goal:{count:2,from:"2021.04.17",to:"2021.04.24"},assist:{count:4,from:"2021.02.16",to:"2021.03.19"}},
   "鲍梁剑":{apps:{count:19,from:"2025.10.28",to:"2025.12.31"},win:{count:8,from:"2025.09.27",to:"2025.11.12"},unbeaten:{count:20,from:"2025.09.27",to:"2025.12.24"},nowin:{count:19,from:"2021.10.27",to:"2022.08.31"},goal:{count:5,from:"2023.08.15",to:"2023.08.30"},assist:{count:4,from:"2023.08.15",to:"2023.08.26"}},
   "老徐":{apps:{count:37,from:"2024.04.10",to:"2024.08.17"},win:{count:8,from:"2023.07.12",to:"2023.08.12"},unbeaten:{count:15,from:"2024.03.20",to:"2024.05.11"},nowin:{count:13,from:"2022.02.05",to:"2022.06.29"},goal:{count:5,from:"2023.07.12",to:"2023.08.02"},assist:{count:6,from:"2023.07.22",to:"2023.08.12"}},
-  "杨坤":{apps:{count:20,from:"2021.01.30",to:"2021.06.26"},win:{count:15,from:"2025.09.03",to:"2025.12.24"},unbeaten:{count:24,from:"2026.05.14",to:"2026.12.17"},nowin:{count:5,from:"2022.12.07",to:"2023.01.18"},goal:{count:6,from:"2023.09.13",to:"2023.10.25"},assist:{count:7,from:"2025.06.04",to:"2025.09.03"}},
   "陶骏":{apps:{count:21,from:"2023.07.29",to:"2023.10.07"},win:{count:8,from:"2025.09.27",to:"2025.11.08"},unbeaten:{count:16,from:"2022.07.16",to:"2022.10.05"},nowin:{count:7,from:"2023.02.04",to:"2023.03.18"},goal:{count:9,from:"2021.10.23",to:"2021.12.11"},assist:{count:9,from:"2025.07.12",to:"2025.09.06"}},
   "鲍澜云":{apps:{count:21,from:"2021.12.04",to:"2022.02.12"},win:{count:6,from:"2025.10.22",to:"2025.11.19"},unbeaten:{count:12,from:"2025.10.22",to:"2025.12.10"},nowin:{count:20,from:"2022.03.12",to:"2022.08.24"},goal:{count:2,from:"2021.12.25",to:"2021.12.29"},assist:{count:2,from:"2021.10.02",to:"2021.10.09"}},
   "朱寿卿":{apps:{count:11,from:"2021.03.19",to:"2021.05.28"},win:{count:7,from:"2021.05.28",to:"2021.07.17"},unbeaten:{count:14,from:"2021.08.14",to:"2021.11.06"},nowin:{count:6,from:"2021.04.17",to:"2021.05.21"},goal:{count:2,from:"2021.09.25",to:"2021.10.02"},assist:{count:3,from:"2021.08.28",to:"2021.09.04"}},
@@ -4592,7 +4591,6 @@ const PLAYER_STREAKS = {
   "姚魏":{apps:{count:7,from:"2025.09.06",to:"2025.10.01"},win:{count:13,from:"2025.09.24",to:"2025.12.31"},unbeaten:{count:15,from:"2025.09.24",to:"2026.01.31"},nowin:{count:7,from:"2023.04.22",to:"2023.12.23"},goal:{count:4,from:"2023.02.11",to:"2023.03.18"},assist:{count:6,from:"2025.10.22",to:"2025.12.10"}},
   "夏浩":{apps:{count:8,from:"2021.01.30",to:"2021.04.03"},win:{count:4,from:"2021.10.27",to:"2021.11.10"},unbeaten:{count:9,from:"2025.10.04",to:"2026.02.22"},nowin:{count:12,from:"2022.06.18",to:"2022.09.03"},goal:{count:1,from:"2021.12.15",to:"2021.12.15"},assist:{count:2,from:"2026.01.10",to:"2026.01.31"}},
   "邓涛":{apps:{count:4,from:"2022.10.12",to:"2022.10.22"},win:{count:3,from:"2022.11.09",to:"2022.12.10"},unbeaten:{count:6,from:"2022.01.26",to:"2022.06.29"},nowin:{count:8,from:"2022.06.29",to:"2022.09.28"},goal:{count:6,from:"2021.12.22",to:"2022.02.23"},assist:{count:6,from:"2026.05.16",to:"2026.07.09"}},
-  "罗玛尼":{apps:{count:10,from:"2026.10.31",to:"2026.12.03"},win:{count:4,from:"2026.10.13",to:"2026.10.22"},unbeaten:{count:4,from:"2026.10.13",to:"2026.10.22"},nowin:{count:11,from:"2026.06.11",to:"2026.08.06"},goal:{count:3,from:"2026.11.12",to:"2026.11.19"},assist:{count:2,from:"2026.12.12",to:"2026.12.17"}},
   "曹峰":{apps:{count:60,from:"2021.11.13",to:"2022.08.27"},win:{count:6,from:"2021.10.05",to:"2021.10.27"},unbeaten:{count:14,from:"2021.09.06",to:"2021.11.03"},nowin:{count:11,from:"2021.03.06",to:"2021.05.21"},goal:{count:3,from:"2023.08.02",to:"2023.08.12"},assist:{count:3,from:"2025.01.25",to:"2025.02.15"}},
   "季贝赢":{apps:{count:17,from:"2021.02.06",to:"2021.06.12"},win:{count:5,from:"2026.11.12",to:"2026.12.17"},unbeaten:{count:10,from:"2021.08.21",to:"2021.10.30"},nowin:{count:8,from:"2021.02.16",to:"2021.04.17"},goal:{count:7,from:"2021.04.10",to:"2021.05.21"},assist:{count:3,from:"2021.08.07",to:"2021.08.14"}},
   "阿荣":{apps:{count:3,from:"2025.01.25",to:"2025.02.15"},win:{count:4,from:"2026.08.13",to:"2026.09.03"},unbeaten:{count:5,from:"2024.09.11",to:"2024.12.04"},nowin:{count:6,from:"2025.12.27",to:"2026.02.28"},goal:{count:1,from:"2025.02.15",to:"2025.02.15"},assist:{count:1,from:"2024.12.04",to:"2024.12.04"}},
@@ -4604,26 +4602,26 @@ const PLAYER_STREAKS = {
   "丁丁":{apps:{count:5,from:"2026.11.19",to:"2026.12.03"},win:{count:2,from:"2026.08.08",to:"2026.08.13"},unbeaten:{count:2,from:"2026.08.08",to:"2026.08.13"},nowin:{count:9,from:"2026.11.12",to:"2026.12.24"},goal:{count:7,from:"2026.09.03",to:"2026.11.05"},assist:{count:6,from:"2026.08.08",to:"2026.09.10"}},
   "朱晓程":{apps:{count:3,from:"2021.01.30",to:"2021.02.16"},win:{count:4,from:"2026.08.13",to:"2026.09.10"},unbeaten:{count:11,from:"2026.08.13",to:"2026.10.29"},nowin:{count:5,from:"2026.02.05",to:"2026.07.04"},goal:{count:18,from:"2026.07.30",to:"2026.12.03"},assist:{count:7,from:"2026.11.05",to:"2026.12.17"}},
   "刘洋":{apps:{count:3,from:"2021.07.10",to:"2021.07.17"},win:{count:6,from:"2025.08.02",to:"2025.12.06"},unbeaten:{count:21,from:"2021.12.11",to:"2023.02.11"},nowin:{count:6,from:"2026.05.16",to:"2026.10.08"},goal:{count:22,from:"2022.06.05",to:"2023.11.01"},assist:{count:6,from:"2026.01.10",to:"2026.06.06"}},
+  "吴能":{apps:{count:3,from:"2026.07.11",to:"2026.07.18"},win:{count:5,from:"2026.07.16",to:"2026.09.20"},unbeaten:{count:10,from:"2025.11.15",to:"2026.01.31"},nowin:{count:7,from:"2026.03.07",to:"2026.07.11"},goal:{count:3,from:"2025.12.06",to:"2025.12.20"},assist:{count:5,from:"2025.12.13",to:"2026.01.17"}},
   "李浩":{apps:{count:5,from:"2023.08.19",to:"2023.09.02"},win:{count:2,from:"2023.08.02",to:"2023.08.19"},unbeaten:{count:8,from:"2023.06.28",to:"2023.08.19"},nowin:{count:11,from:"2023.12.30",to:"2024.04.06"},goal:{count:3,from:"2023.07.12",to:"2023.07.22"},assist:{count:3,from:"2023.07.29",to:"2023.08.19"}},
   "Steven Li":{apps:{count:3,from:"2026.01.24",to:"2026.01.31"},win:{count:6,from:"2026.01.29",to:"2026.03.21"},unbeaten:{count:17,from:"2023.10.28",to:"2026.03.21"},nowin:{count:6,from:"2026.04.25",to:"2026.07.25"},goal:{count:1,from:"2025.12.20",to:"2025.12.20"},assist:{count:3,from:"2026.03.07",to:"2026.03.21"}},
   "赵威":{apps:{count:4,from:"2021.03.19",to:"2021.04.10"},win:{count:2,from:"2021.04.24",to:"2021.05.01"},unbeaten:{count:5,from:"2025.04.26",to:"2025.11.22"},nowin:{count:12,from:"2021.12.04",to:"2022.08.13"},goal:{count:3,from:"2024.09.25",to:"2024.12.18"},assist:{count:2,from:"2022.08.06",to:"2022.08.13"}},
   "曹胜飞":{apps:{count:4,from:"2026.08.15",to:"2026.08.27"},win:{count:4,from:"2024.10.19",to:"2024.11.06"},unbeaten:{count:7,from:"2025.10.08",to:"2026.07.18"},nowin:{count:8,from:"2025.03.29",to:"2025.06.07"},goal:{count:5,from:"2025.01.11",to:"2025.03.22"},assist:{count:5,from:"2025.03.22",to:"2025.04.19"}},
-  "强尼二世":{apps:{count:2,from:"2023.07.01",to:"2023.07.05"},win:{count:3,from:"2023.08.30",to:"2023.09.23"},unbeaten:{count:6,from:"2024.02.03",to:"2024.05.25"},nowin:{count:4,from:"2022.02.26",to:"2022.07.30"},goal:{count:8,from:"2025.08.23",to:"2026.04.04"},assist:{count:2,from:"2023.04.08",to:"2023.04.22"}},
   "金建明":{apps:{count:2,from:"2025.07.12",to:"2025.07.16"},win:{count:9,from:"2025.07.12",to:"2026.04.25"},unbeaten:{count:10,from:"2025.07.02",to:"2026.04.25"},nowin:{count:15,from:"2021.07.17",to:"2023.02.15"},goal:{count:1,from:"2023.05.31",to:"2023.05.31"},assist:{count:1,from:"2023.05.31",to:"2023.05.31"}},
   "邱天乐":{apps:{count:3,from:"2024.09.28",to:"2024.10.05"},win:{count:4,from:"2024.11.09",to:"2024.11.30"},unbeaten:{count:9,from:"2026.01.31",to:"2026.07.18"},nowin:{count:7,from:"2025.03.29",to:"2026.02.28"},goal:{count:4,from:"2024.11.09",to:"2024.11.30"},assist:{count:5,from:"2026.03.28",to:"2026.07.11"}},
   "薛峰":{apps:{count:8,from:"2022.11.02",to:"2022.11.26"},win:{count:3,from:"2025.05.14",to:"2025.05.21"},unbeaten:{count:9,from:"2025.06.11",to:"2025.08.02"},nowin:{count:7,from:"2024.04.27",to:"2025.03.22"},goal:{count:1,from:"2022.08.03",to:"2022.08.03"},assist:{count:3,from:"2023.06.07",to:"2023.06.24"}},
+  "孙云柯":{apps:{count:3,from:"2026.08.22",to:"2026.08.29"},win:{count:5,from:"2026.04.18",to:"2026.06.18"},unbeaten:{count:8,from:"2025.07.05",to:"2026.02.28"},nowin:{count:4,from:"2026.06.28",to:"2026.08.22"},assist:{count:1,from:"2026.04.11",to:"2026.04.11"}},
   "王季":{apps:{count:5,from:"2023.09.13",to:"2023.09.27"},win:{count:5,from:"2024.08.24",to:"2024.10.19"},unbeaten:{count:10,from:"2024.08.17",to:"2024.11.30"},nowin:{count:13,from:"2022.07.06",to:"2022.11.26"},goal:{count:5,from:"2023.09.23",to:"2023.10.25"},assist:{count:3,from:"2022.06.05",to:"2022.06.18"}},
   "Yeti":{apps:{count:5,from:"2026.12.10",to:"2026.12.27"},win:{count:4,from:"2026.11.12",to:"2026.11.28"},unbeaten:{count:5,from:"2026.09.24",to:"2026.11.05"},nowin:{count:2,from:"2026.08.15",to:"2026.08.20"},goal:{count:3,from:"2026.10.08",to:"2026.10.29"},assist:{count:4,from:"2026.09.03",to:"2026.09.24"}},
   "彭钢":{apps:{count:3,from:"2021.05.08",to:"2021.05.21"},win:{count:5,from:"2023.07.26",to:"2023.08.30"},unbeaten:{count:10,from:"2023.06.07",to:"2023.08.30"},nowin:{count:19,from:"2022.01.15",to:"2022.08.10"},goal:{count:2,from:"2024.06.05",to:"2024.06.12"},assist:{count:1,from:"2022.01.19",to:"2022.01.19"}},
   "李渊":{apps:{count:12,from:"2021.11.06",to:"2021.12.18"},win:{count:3,from:"2022.06.11",to:"2022.12.10"},unbeaten:{count:10,from:"2021.06.05",to:"2021.08.17"},nowin:{count:4,from:"2021.02.06",to:"2021.04.03"},goal:{count:9,from:"2021.11.17",to:"2021.12.18"},assist:{count:4,from:"2023.07.29",to:"2023.08.19"}},
   "顾嘉树":{apps:{count:7,from:"2021.01.30",to:"2021.03.27"},win:{count:3,from:"2023.05.06",to:"2023.05.27"},unbeaten:{count:11,from:"2022.10.08",to:"2022.12.17"},nowin:{count:10,from:"2022.12.17",to:"2023.04.22"},goal:{count:4,from:"2021.09.25",to:"2021.10.23"},assist:{count:4,from:"2021.12.18",to:"2022.01.08"}},
-  "杨坚":{apps:{count:3,from:"2026.08.06",to:"2026.08.13"},win:{count:2,from:"2026.08.08",to:"2026.08.13"},unbeaten:{count:3,from:"2026.11.26",to:"2026.12.24"},nowin:{count:10,from:"2026.08.20",to:"2026.12.24"},goal:{count:2,from:"2026.08.08",to:"2026.08.13"},assist:{count:2,from:"2026.08.08",to:"2026.08.13"}},
   "孙鸣杰":{apps:{count:11,from:"2024.03.23",to:"2024.04.27"},win:{count:6,from:"2023.07.05",to:"2023.08.23"},unbeaten:{count:8,from:"2024.03.30",to:"2024.04.24"},nowin:{count:16,from:"2022.06.22",to:"2023.06.07"},goal:{count:4,from:"2024.03.06",to:"2024.03.23"},assist:{count:4,from:"2023.07.05",to:"2023.08.02"}},
-  "刘立宇":{apps:{count:1,from:"2026.04.16",to:"2026.04.16"},win:{count:3,from:"2026.04.16",to:"2026.06.04"},unbeaten:{count:5,from:"2026.06.28",to:"2026.08.22"},nowin:{count:7,from:"2026.07.23",to:"2026.10.15"},goal:{count:1,from:"2026.04.16",to:"2026.04.16"},assist:{count:1,from:"2026.07.09",to:"2026.07.09"}},
   "闵栋":{apps:{count:2,from:"2026.07.18",to:"2026.07.23"},win:{count:3,from:"2025.01.11",to:"2026.02.26"},unbeaten:{count:9,from:"2026.05.14",to:"2026.10.15"},nowin:{count:5,from:"2026.10.15",to:"2026.11.26"},goal:{count:1,from:"2026.03.26",to:"2026.03.26"},assist:{count:1,from:"2026.05.21",to:"2026.05.21"}},
   "王刚":{apps:{count:12,from:"2021.07.27",to:"2021.09.04"},win:{count:5,from:"2021.09.18",to:"2021.10.12"},unbeaten:{count:7,from:"2021.01.30",to:"2021.08.03"},nowin:{count:11,from:"2024.01.10",to:"2025.01.11"},goal:{count:1,from:"2021.08.10",to:"2021.08.10"},assist:{count:3,from:"2022.09.03",to:"2022.10.26"}},
   "王积鹏":{apps:{count:3,from:"2021.03.13",to:"2021.03.27"},win:{count:4,from:"2021.10.12",to:"2021.11.10"},unbeaten:{count:8,from:"2021.08.24",to:"2021.11.10"},nowin:{count:7,from:"2023.09.27",to:"2023.11.15"},goal:{count:2,from:"2021.02.06",to:"2021.03.13"},assist:{count:2,from:"2021.07.10",to:"2021.07.27"}},
   "JOE":{apps:{count:2,from:"2025.06.07",to:"2025.06.11"},win:{count:3,from:"2026.06.28",to:"2026.08.22"},unbeaten:{count:11,from:"2026.01.31",to:"2026.08.22"},nowin:{count:4,from:"2025.06.18",to:"2026.04.04"},goal:{count:2,from:"2026.05.23",to:"2026.05.30"},assist:{count:3,from:"2026.05.30",to:"2026.06.28"}},
+  "张立尧":{apps:{count:3,from:"2026.08.22",to:"2026.08.29"},win:{count:4,from:"2026.08.27",to:"2026.09.20"},unbeaten:{count:6,from:"2026.08.15",to:"2026.09.20"},nowin:{count:4,from:"2026.10.10",to:"2026.12.12"},goal:{count:2,from:"2026.08.22",to:"2026.08.27"},assist:{count:2,from:"2026.08.22",to:"2026.08.27"}},
   "jimmy":{apps:{count:1,from:"2022.10.19",to:"2022.10.19"},win:{count:4,from:"2023.12.30",to:"2024.02.28"},unbeaten:{count:6,from:"2023.12.06",to:"2024.02.28"},nowin:{count:7,from:"2022.11.09",to:"2023.07.19"},goal:{count:4,from:"2026.04.18",to:"2026.07.25"},assist:{count:2,from:"2024.05.15",to:"2024.06.05"}},
   "夏泉":{apps:{count:12,from:"2021.04.24",to:"2021.07.03"},win:{count:3,from:"2021.07.13",to:"2021.07.20"},unbeaten:{count:8,from:"2022.08.31",to:"2023.03.11"},nowin:{count:11,from:"2021.04.03",to:"2021.06.19"},goal:{count:2,from:"2021.12.04",to:"2021.12.11"},assist:{count:2,from:"2021.08.10",to:"2021.08.14"}},
   "阳阳阳":{apps:{count:4,from:"2024.05.22",to:"2024.06.01"},win:{count:3,from:"2025.08.20",to:"2025.09.10"},unbeaten:{count:4,from:"2023.04.12",to:"2023.05.31"},nowin:{count:12,from:"2024.04.13",to:"2024.07.10"},goal:{count:2,from:"2024.03.13",to:"2024.03.20"},assist:{count:2,from:"2023.04.26",to:"2023.05.24"}},
@@ -4638,6 +4636,7 @@ const PLAYER_STREAKS = {
   "孔垂圣":{apps:{count:3,from:"2021.12.29",to:"2022.01.05"},win:{count:4,from:"2021.11.10",to:"2022.01.05"},unbeaten:{count:7,from:"2024.03.16",to:"2025.12.17"},nowin:{count:7,from:"2022.08.27",to:"2023.07.29"},goal:{count:4,from:"2021.01.30",to:"2021.04.10"},assist:{count:9,from:"2021.01.30",to:"2021.10.16"}},
   "谷先强":{apps:{count:3,from:"2025.05.27",to:"2025.06.04"},win:{count:5,from:"2025.08.06",to:"2025.09.10"},unbeaten:{count:14,from:"2025.06.21",to:"2026.04.30"},nowin:{count:1,from:"2025.05.30",to:"2025.05.30"},goal:{count:1,from:"2025.07.16",to:"2025.07.16"},assist:{count:2,from:"2025.07.16",to:"2025.07.23"}},
   "韩猛":{apps:{count:2,from:"2025.03.01",to:"2025.03.08"},win:{count:2,from:"2024.12.14",to:"2024.12.21"},unbeaten:{count:7,from:"2024.11.02",to:"2025.03.01"},nowin:{count:5,from:"2025.01.04",to:"2025.03.29"},goal:{count:2,from:"2024.12.14",to:"2024.12.21"},assist:{count:3,from:"2025.03.01",to:"2025.03.29"}},
+  "王鑫":{apps:{count:3,from:"2026.09.10",to:"2026.09.17"},win:{count:4,from:"2026.09.17",to:"2026.10.13"},unbeaten:{count:4,from:"2026.09.17",to:"2026.10.13"},nowin:{count:2,from:"2026.09.10",to:"2026.09.12"},goal:{count:3,from:"2026.09.10",to:"2026.09.17"},assist:{count:3,from:"2026.09.10",to:"2026.09.17"}},
   "张毅达":{apps:{count:2,from:"2025.08.27",to:"2025.08.30"},win:{count:2,from:"2025.08.13",to:"2025.08.27"},unbeaten:{count:3,from:"2025.11.01",to:"2025.11.15"},nowin:{count:3,from:"2026.02.07",to:"2026.06.06"},goal:{count:7,from:"2025.08.13",to:"2026.02.07"},assist:{count:1,from:"2025.08.13",to:"2025.08.13"}},
   "林遥":{apps:{count:7,from:"2024.12.25",to:"2025.01.15"},win:{count:2,from:"2024.07.24",to:"2024.08.10"},unbeaten:{count:4,from:"2025.03.01",to:"2025.04.09"},nowin:{count:19,from:"2024.08.14",to:"2025.03.01"},assist:{count:1,from:"2024.08.14",to:"2024.08.14"}},
   "王聪":{apps:{count:2,from:"2026.06.13",to:"2026.06.18"},unbeaten:{count:1,from:"2026.05.02",to:"2026.05.02"},nowin:{count:12,from:"2024.03.20",to:"2026.12.17"},assist:{count:1,from:"2024.03.20",to:"2024.03.20"}},
@@ -4685,6 +4684,7 @@ const PLAYER_STREAKS = {
   "新人汤姆":{apps:{count:1,from:"2026.05.21",to:"2026.05.21"},win:{count:2,from:"2026.05.21",to:"2026.05.28"},unbeaten:{count:2,from:"2026.05.21",to:"2026.05.28"},nowin:{count:1,from:"2026.06.11",to:"2026.06.11"},goal:{count:1,from:"2026.05.28",to:"2026.05.28"},assist:{count:2,from:"2026.05.21",to:"2026.05.28"}},
   "曹璟":{apps:{count:5,from:"2023.03.01",to:"2023.03.15"},win:{count:3,from:"2022.06.22",to:"2022.07.20"},unbeaten:{count:4,from:"2022.06.15",to:"2022.07.20"},nowin:{count:13,from:"2022.08.10",to:"2023.05.13"},goal:{count:2,from:"2022.07.13",to:"2022.07.20"},assist:{count:1,from:"2023.03.11",to:"2023.03.11"}},
   "赵超雄":{apps:{count:3,from:"2023.04.12",to:"2023.04.19"},win:{count:5,from:"2023.04.12",to:"2023.04.29"},unbeaten:{count:8,from:"2023.04.12",to:"2023.10.11"},nowin:{count:4,from:"2023.05.02",to:"2023.10.18"},goal:{count:4,from:"2023.01.18",to:"2023.02.15"},assist:{count:2,from:"2023.01.18",to:"2023.01.28"}},
+  "焦盐":{apps:{count:2,from:"2026.07.30",to:"2026.08.01"},win:{count:2,from:"2025.08.06",to:"2026.07.30"},unbeaten:{count:2,from:"2025.08.06",to:"2026.07.30"},nowin:{count:3,from:"2026.08.01",to:"2026.09.20"},goal:{count:1,from:"2026.07.30",to:"2026.07.30"},assist:{count:1,from:"2026.09.17",to:"2026.09.17"}},
   "彭飞":{apps:{count:2,from:"2022.08.20",to:"2022.08.24"},win:{count:1,from:"2022.08.20",to:"2022.08.20"},unbeaten:{count:7,from:"2022.08.03",to:"2022.10.08"},nowin:{count:6,from:"2022.10.12",to:"2023.03.18"},goal:{count:4,from:"2023.03.18",to:"2023.10.14"},assist:{count:3,from:"2022.07.16",to:"2022.08.13"}},
   "Jimmy楚":{apps:{count:3,from:"2023.12.27",to:"2024.01.03"},win:{count:3,from:"2023.11.22",to:"2023.12.13"},unbeaten:{count:14,from:"2023.09.13",to:"2024.01.03"},nowin:{count:4,from:"2024.04.24",to:"2024.05.29"},goal:{count:4,from:"2023.09.20",to:"2023.10.18"},assist:{count:2,from:"2023.09.13",to:"2023.09.20"}},
   "薛伟":{apps:{count:1,from:"2023.08.12",to:"2023.08.12"},win:{count:2,from:"2024.10.12",to:"2025.06.07"},unbeaten:{count:2,from:"2024.06.15",to:"2024.06.22"},nowin:{count:10,from:"2023.09.02",to:"2024.06.15"},goal:{count:2,from:"2023.10.14",to:"2023.10.21"},assist:{count:1,from:"2024.06.29",to:"2024.06.29"}},
@@ -4753,36 +4753,36 @@ const STREAK_RECORDS = [
 ];
 
 const ALLSEASON_PLAYERS = [
-  {name:"姜珂",num:"10",photo:"assets/players/10号姜珂.jpeg",total:441,apps:[58,68,78,85,73,79]},
-  {name:"麦超",num:"1",photo:"assets/players/1号麦超.jpeg",total:305,apps:[24,68,78,51,38,46]},
-  {name:"陶骏",num:"6",photo:"assets/players/6号陶骏.jpeg",total:284,apps:[47,53,73,50,57,4]},
-  {name:"老徐",num:"3",photo:null,total:279,apps:[7,45,88,84,27,28]},
-  {name:"黄纲",num:"18",photo:"assets/players/18号黄纲.jpeg",total:262,apps:[57,53,37,35,41,39]},
-  {name:"张伟",num:"77",photo:"assets/players/17号张伟.jpeg",total:252,apps:[40,41,37,44,41,49]},
-  {name:"严俊",num:"39",photo:"assets/players/39号严俊.jpeg",total:243,apps:[39,39,43,36,43,43]},
-  {name:"彭利平",num:"30",photo:"assets/players/33号彭利平.jpeg",total:241,apps:[24,42,39,53,38,45]},
-  {name:"曹峰",num:"2",photo:null,total:234,apps:[63,74,49,30,17,1]},
-  {name:"鲍梁剑",num:"22",photo:"assets/players/22号鲍梁剑.jpeg",total:224,apps:[6,19,62,46,55,36]},
-  {name:"杨坤",num:"8",photo:"assets/players/8号杨坤.jpeg",total:217,apps:[38,39,49,33,26,32]},
-  {name:"鲍澜云",num:"38",photo:"assets/players/38号鲍澜云.jpeg",total:201,apps:[25,53,56,10,39,18]},
-  {name:"鲁尼",num:"25",photo:"assets/players/25号鲁尼.jpeg",total:193,apps:[44,25,29,41,37,17]},
-  {name:"盛建中",num:"7",photo:null,total:164,apps:[55,41,40,15,12,1]},
-  {name:"夏浩",num:"4",photo:"assets/players/14号夏浩.jpeg",total:160,apps:[48,39,19,13,26,15]},
-  {name:"季贝赢",num:"33",photo:"assets/players/33号季贝赢.jpeg",total:141,apps:[45,37,17,11,10,21]},
-  {name:"胡磊",num:"91",photo:null,total:119,apps:[9,29,16,13,16,36]},
-  {name:"邓涛",num:"93",photo:null,total:119,apps:[8,23,23,24,13,28]},
-  {name:"李渊",num:"48",photo:null,total:108,apps:[39,17,34,15,2,1]},
-  {name:"陆晓巍",num:"24",photo:"assets/players/24号陆晓巍.jpeg",total:104,apps:[11,14,17,33,20,9]},
-  {name:"童超",num:"17",photo:null,total:99,apps:[39,23,5,10,7,15]},
-  {name:"王积鹏",num:"88",photo:"assets/players/88号王积鹏.jpeg",total:91,apps:[25,15,32,15,3,1]},
-  {name:"赵威",num:"21",photo:"assets/players/21号赵威.jpeg",total:89,apps:[29,15,12,16,7,10]},
-  {name:"刘洋",num:"29",photo:null,total:88,apps:[15,17,14,19,12,11]},
-  {name:"夏泉",num:"23",photo:"assets/players/23号夏泉.jpeg",total:80,apps:[41,21,9,5,3,1]},
-  {name:"金建明",num:"96",photo:null,total:77,apps:[3,9,10,29,21,5]},
-  {name:"王刚",num:"68",photo:"assets/players/68号王刚.jpeg",total:74,apps:[22,16,15,10,8,3]},
-  {name:"阳阳阳",num:"85",photo:null,total:53,apps:[1,3,10,28,6,5]},
-  {name:"凌晶",num:"12",photo:null,total:52,apps:[10,23,6,5,2,6]},
-  {name:"孔垂圣",num:"27",photo:null,total:47,apps:[11,10,11,10,1,4]},
+  {name:"姜珂",num:"10",photo:"assets/players/10号姜珂.jpeg",apps:[58,68,78,85,73,79],total:441},
+  {name:"麦超",num:"1",photo:"assets/players/1号麦超.jpeg",apps:[24,68,78,51,38,46],total:305},
+  {name:"陶骏",num:"6",photo:"assets/players/6号陶骏.jpeg",apps:[47,53,73,50,57,4],total:284},
+  {name:"老徐",num:"3",photo:null,apps:[7,45,88,84,27,28],total:279},
+  {name:"黄纲",num:"18",photo:"assets/players/18号黄纲.jpeg",apps:[57,53,37,35,41,39],total:262},
+  {name:"张伟",num:"77",photo:"assets/players/17号张伟.jpeg",apps:[40,41,37,44,41,49],total:252},
+  {name:"严俊",num:"39",photo:"assets/players/39号严俊.jpeg",apps:[39,39,43,36,43,43],total:243},
+  {name:"彭利平",num:"30",photo:"assets/players/33号彭利平.jpeg",apps:[24,42,39,53,38,45],total:241},
+  {name:"曹峰",num:"2",photo:null,apps:[63,74,49,30,17,1],total:234},
+  {name:"鲍梁剑",num:"22",photo:"assets/players/22号鲍梁剑.jpeg",apps:[6,19,62,46,55,36],total:224},
+  {name:"杨坤",num:"8",photo:"assets/players/8号杨坤.jpeg",apps:[38,39,49,33,26,32],total:217},
+  {name:"鲍澜云",num:"38",photo:"assets/players/38号鲍澜云.jpeg",apps:[25,53,56,10,39,18],total:201},
+  {name:"鲁尼",num:"25",photo:"assets/players/25号鲁尼.jpeg",apps:[44,25,29,41,37,17],total:193},
+  {name:"盛建中",num:"7",photo:null,apps:[55,41,40,15,12,1],total:164},
+  {name:"夏浩",num:"4",photo:"assets/players/14号夏浩.jpeg",apps:[48,39,19,13,26,15],total:160},
+  {name:"季贝赢",num:"33",photo:"assets/players/33号季贝赢.jpeg",apps:[45,37,17,11,10,21],total:141},
+  {name:"胡磊",num:"91",photo:null,apps:[9,29,16,13,16,36],total:119},
+  {name:"邓涛",num:"93",photo:null,apps:[8,23,23,24,13,28],total:119},
+  {name:"李渊",num:"48",photo:null,apps:[39,17,34,15,2,1],total:108},
+  {name:"陆晓巍",num:"24",photo:"assets/players/24号陆晓巍.jpeg",apps:[11,14,17,33,20,9],total:104},
+  {name:"童超",num:"17",photo:null,apps:[39,23,5,10,7,15],total:99},
+  {name:"王积鹏",num:"88",photo:"assets/players/88号王积鹏.jpeg",apps:[25,15,32,15,3,1],total:91},
+  {name:"赵威",num:"21",photo:"assets/players/21号赵威.jpeg",apps:[29,15,12,16,7,10],total:89},
+  {name:"刘洋",num:"29",photo:null,apps:[15,17,14,19,12,11],total:88},
+  {name:"夏泉",num:"23",photo:"assets/players/23号夏泉.jpeg",apps:[41,21,9,5,3,1],total:80},
+  {name:"金建明",num:"96",photo:null,apps:[3,9,10,29,21,5],total:77},
+  {name:"王刚",num:"68",photo:"assets/players/68号王刚.jpeg",apps:[22,16,15,10,8,3],total:74},
+  {name:"阳阳阳",num:"85",photo:null,apps:[1,3,10,28,6,5],total:53},
+  {name:"凌晶",num:"12",photo:null,apps:[10,23,6,5,2,6],total:52},
+  {name:"孔垂圣",num:"27",photo:null,apps:[11,10,11,10,1,4],total:47},
 ];
 
 const RECORDS = {
@@ -7552,103 +7552,103 @@ const LINEUP_ALL = {
 };
 
 const ROSTER_LOG_2026 = [
-  {date:"2026.01.03",attendees:["潘磊","金辉","麦超","张伟","黄纲","老徐","陶骏","胡磊","季贝赢","Steven Li","jimmy","孔垂圣","谷先强","九牛一羊毛","红队德罗巴","尤登攀"]},
-  {date:"2026.01.08",attendees:["潘磊","金辉","严俊","鲍梁剑","老徐","杨坤","鲍澜云","胡磊","阿荣","艾海提","强尼二世"]},
-  {date:"2026.01.10",attendees:["吴能","金辉","张伟","严俊","彭利平","黄纲","鲍梁剑","陶骏","鲍澜云","鲁尼","夏浩","阿荣","刘洋","李浩","Steven Li","九牛一羊毛","刘智强","红队德罗巴","6号UU","陈晋一","蒋柳青"]},
+  {date:"2026.01.03",attendees:["金辉","张伟","麦超","潘磊","黄纲","老徐","陶骏","胡磊","季贝赢","Steven Li","jimmy","孔垂圣","谷先强","九牛一羊毛","红队德罗巴","尤登攀"]},
+  {date:"2026.01.08",attendees:["金辉","严俊","杨坤","强尼二世","潘磊","鲍梁剑","老徐","鲍澜云","胡磊","阿荣","艾海提"]},
+  {date:"2026.01.10",attendees:["金辉","张伟","严俊","彭利平","黄纲","鲍梁剑","陶骏","鲍澜云","鲁尼","夏浩","阿荣","刘洋","吴能","李浩","Steven Li","九牛一羊毛","刘智强","红队德罗巴","6号UU","陈晋一","蒋柳青"]},
   {date:"2026.01.15",attendees:["姜珂","金辉","鲍澜云","邓涛","阿荣","艾海提","阳阳阳","周四6-8点的99号","王伟杰队的白色头发后卫"]},
-  {date:"2026.01.17",attendees:["姜珂","潘磊","吴能","金辉","麦超","张伟","严俊","彭利平","黄纲","鲍梁剑","老徐","陶骏","鲍澜云","姚魏","陆晓巍","李浩","Steven Li","赵威","邱天乐","韩猛","九牛一羊毛","红队德罗巴"]},
-  {date:"2026.01.22",attendees:["姜珂","潘磊","金辉","麦超","朱寿卿","胡磊","邓涛","阳阳阳","伊特","艾教练的新疆散客0122","伊特的9号中卫队友"]},
-  {date:"2026.01.24",attendees:["姜珂","潘磊","吴能","金辉","张伟","严俊","黄纲","鲍梁剑","鲍澜云","朱寿卿","邓涛","盛建中","陆晓巍","李浩","Steven Li","赵威","邱天乐","JOE","九牛一羊毛","6号UU","吴能儿子的同学","散客个子不高的边路球员","个子高一点的散客","个子高的道士散客"]},
-  {date:"2026.01.29",attendees:["姜珂","潘磊","金辉","麦超","黄纲","老徐","鲍澜云","朱寿卿","季贝赢","朱晓程","Steven Li","凌晶"]},
-  {date:"2026.01.31",attendees:["姜珂","潘磊","吴能","金辉","张伟","严俊","黄纲","鲍梁剑","姚魏","夏浩","邓涛","吴从宝","Steven Li","邱天乐","JOE","凌晶","王伟杰","王会长介绍的矮个眼镜","刘队的有钱队友","刘队的14号","王会长介绍的高个眼镜"]},
-  {date:"2026.02.05",attendees:["姜珂","潘磊","金辉","麦超","彭利平","鲍梁剑","鲍澜云","朱寿卿","胡磊","季贝赢","阿荣","艾海提","朱晓程","阳阳阳","朱帅","陈国樑","万东明"]},
-  {date:"2026.02.07",attendees:["姜珂","潘磊","吴能","张伟","严俊","彭利平","鲍梁剑","邓涛","艾海提","陆晓巍","童超","强尼二世","孔垂圣","张毅达","伊特","吴能的中卫朋友","花蝴蝶"]},
+  {date:"2026.01.17",attendees:["姜珂","金辉","张伟","严俊","麦超","潘磊","彭利平","黄纲","鲍梁剑","老徐","陶骏","鲍澜云","姚魏","陆晓巍","吴能","李浩","Steven Li","赵威","邱天乐","韩猛","九牛一羊毛","红队德罗巴"]},
+  {date:"2026.01.22",attendees:["姜珂","金辉","麦超","潘磊","朱寿卿","胡磊","邓涛","阳阳阳","伊特","艾教练的新疆散客0122","伊特的9号中卫队友"]},
+  {date:"2026.01.24",attendees:["姜珂","金辉","张伟","严俊","潘磊","黄纲","鲍梁剑","鲍澜云","朱寿卿","邓涛","盛建中","陆晓巍","吴能","李浩","Steven Li","赵威","邱天乐","JOE","九牛一羊毛","6号UU","吴能儿子的同学","散客个子不高的边路球员","个子高一点的散客","个子高的道士散客"]},
+  {date:"2026.01.29",attendees:["姜珂","金辉","麦超","潘磊","黄纲","老徐","鲍澜云","朱寿卿","季贝赢","朱晓程","Steven Li","凌晶"]},
+  {date:"2026.01.31",attendees:["姜珂","金辉","张伟","严俊","潘磊","黄纲","鲍梁剑","姚魏","夏浩","邓涛","吴从宝","吴能","Steven Li","邱天乐","JOE","凌晶","王伟杰","王会长介绍的矮个眼镜","刘队的有钱队友","刘队的14号","王会长介绍的高个眼镜"]},
+  {date:"2026.02.05",attendees:["姜珂","金辉","麦超","潘磊","彭利平","鲍梁剑","鲍澜云","朱寿卿","胡磊","季贝赢","阿荣","艾海提","朱晓程","阳阳阳","朱帅","陈国樑","万东明"]},
+  {date:"2026.02.07",attendees:["姜珂","张伟","严俊","强尼二世","潘磊","彭利平","鲍梁剑","邓涛","艾海提","陆晓巍","童超","吴能","孔垂圣","张毅达","伊特","吴能的中卫朋友","花蝴蝶"]},
   {date:"2026.02.22",attendees:["姜珂","彭利平","老徐","鲁尼","夏浩","崔光润","蓝精灵老何","老卢"]},
-  {date:"2026.02.26",attendees:["姜珂","潘磊","孙云柯","金辉","童超","吴从宝","闵栋","朱帅"]},
-  {date:"2026.02.28",attendees:["姜珂","潘磊","吴能","孙云柯","金辉","麦超","张伟","严俊","黄纲","朱寿卿","姚魏","邓涛","季贝赢","阿荣","刘洋","李浩","Steven Li","强尼二世","邱天乐","jimmy","胖伊朗人","瘦伊朗人","散客中卫28号","snake的新疆同事","散客戴帽子的"]},
-  {date:"2026.03.07",attendees:["潘磊","吴能","金辉","张伟","严俊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","胡磊","姚魏","Steven Li","邱天乐","谷先强","希特勒","散客灰机"]},
-  {date:"2026.03.12",attendees:["潘磊","孙云柯","金辉","朱寿卿","胡磊","朱晓程","阳阳阳","范君麟","新人中卫潘"]},
-  {date:"2026.03.14",attendees:["姜珂","潘磊","吴能","金辉","麦超","张伟","严俊","黄纲","阿荣","艾海提","童超","刘洋","Steven Li","jimmy","夏泉","朱帅","韩猛","hank","吴能的文雅队友"]},
-  {date:"2026.03.19",attendees:["姜珂","潘磊","金辉","麦超","彭利平","胡磊","吴从宝","强仔","冯妇队客串的小年轻边锋","冯妇队客串的小年轻后卫"]},
-  {date:"2026.03.21",attendees:["吴能","金辉","麦超","张伟","严俊","彭利平","黄纲","鲍梁剑","老徐","夏浩","邓涛","Steven Li","赵威","阳阳阳","崔光润","刘智强"]},
-  {date:"2026.03.26",attendees:["潘磊","金辉","张伟","杨坤","鲍澜云","朱寿卿","胡磊","朱晓程","赵威","闵栋"]},
-  {date:"2026.03.28",attendees:["潘磊","金辉","张伟","严俊","彭利平","黄纲","鲍梁剑","鲍澜云","倪海","姚魏","邓涛","阿荣","童超","Steven Li","强尼二世","邱天乐","朱帅","Kk的朋友：洋葱头","Kk的朋友：刚刚"]},
-  {date:"2026.04.02",attendees:["姜珂","潘磊","金辉","彭利平","老徐","杨坤","鲍澜云","胡磊","老刘队","老刘队的朋友"]},
-  {date:"2026.04.04",attendees:["潘磊","金辉","张伟","严俊","彭利平","黄纲","老徐","姚魏","邓涛","强尼二世","JOE","jimmy","周潍","辛巴","养乐多","朱喆"]},
-  {date:"2026.04.09",attendees:["姜珂","潘磊","金辉","杨坤","夏浩","旅游的老外","冯妇队的很闷的申花","冯妇队的19号","冯妇队的不会守门的门将"]},
-  {date:"2026.04.11",attendees:["姜珂","吴能","孙云柯","金辉","麦超","张伟","严俊","彭利平","黄纲","邓涛","阿荣","吴从宝","Steven Li","JOE","凌晶","Janus"]},
-  {date:"2026.04.16",attendees:["姜珂","潘磊","金辉","麦超","鲍梁剑","杨坤","胡磊","倪海","姚魏","艾海提","丁丁","刘洋","刘立宇"]},
-  {date:"2026.04.18",attendees:["姜珂","潘磊","孙云柯","金辉","麦超","张伟","严俊","彭利平","鲍梁剑","鲍澜云","朱寿卿","邓涛","Steven Li","jimmy","张毅达","崔光润","Janus","薛伟","散客：梁志鹏"]},
-  {date:"2026.04.25",attendees:["姜珂","金辉","麦超","张伟","严俊","黄纲","杨坤","鲍澜云","倪海","姚魏","夏浩","邓涛","季贝赢","Steven Li","赵威","金建明","邱天乐","JOE","张杰","散客很壮的矮小伙","新疆丹吉尔1","新疆丹吉尔2个人矮的","张杰的前锋朋友"]},
-  {date:"2026.04.30",attendees:["姜珂","潘磊","金辉","麦超","张伟","彭利平","杨坤","鲍澜云","邓涛","凌晶","谷先强"]},
-  {date:"2026.05.02",attendees:["姜珂","金辉","麦超","严俊","彭利平","朱寿卿","胡磊","倪海","阿荣","艾海提","陆晓巍","Steven Li","曹胜飞","强尼二世","JOE","凌晶","王聪","崔光润","金辉的干儿子","老朱的朋友矮个老头"]},
-  {date:"2026.05.07",attendees:["姜珂","潘磊","孙云柯","金辉","彭利平","鲍澜云","胡磊","倪海","姚魏","Dollar"]},
-  {date:"2026.05.09",attendees:["姜珂","潘磊","金辉","麦超","张伟","严俊","杨坤","倪海","阿荣","李浩","赵威"]},
-  {date:"2026.05.14",attendees:["姜珂","潘磊","孙云柯","金辉","杨坤","鲍澜云","朱寿卿","倪海","艾海提","刘立宇","闵栋"]},
-  {date:"2026.05.16",attendees:["姜珂","金辉","麦超","张伟","严俊","黄纲","鲍梁剑","老徐","鲍澜云","倪海","姚魏","夏浩","邓涛","阿荣","陆晓巍","刘洋","Steven Li","赵威","李渊","王聪","低调也是奢华","润润","汪博文"]},
-  {date:"2026.05.21",attendees:["姜珂","潘磊","金辉","麦超","张伟","鲍澜云","胡磊","倪海","丁丁","杨坚","闵栋","新人汤姆","FM治国"]},
-  {date:"2026.05.23",attendees:["姜珂","潘磊","吴能","金辉","严俊","黄纲","鲍梁剑","杨坤","朱寿卿","倪海","罗玛尼","阿荣","艾海提","陆晓巍","童超","Steven Li","赵威","强尼二世","JOE","jimmy","Devil","Eliot"]},
-  {date:"2026.05.28",attendees:["潘磊","孙云柯","金辉","张伟","彭利平","杨坤","胡磊","倪海","罗玛尼","丁丁","闵栋","新人汤姆","孙浩宇"]},
-  {date:"2026.05.30",attendees:["姜珂","潘磊","金辉","麦超","严俊","彭利平","黄纲","老徐","鲁尼","倪海","季贝赢","Steven Li","赵威","强尼二世","JOE","支持菲戈"]},
-  {date:"2026.06.04",attendees:["姜珂","潘磊","金辉","张伟","鲁尼","胡磊","倪海","罗玛尼","丁丁","杨坚","刘立宇","FM带球小能手","忠宝","FM治国"]},
-  {date:"2026.06.06",attendees:["潘磊","金辉","麦超","严俊","黄纲","鲍梁剑","老徐","朱寿卿","鲁尼","倪海","夏浩","邓涛","阿荣","刘洋","强尼二世","邱天乐","王积鹏","JOE","jimmy","张毅达","王聪","陈烨","王文旭","女足","刘洋带来的0606的新人"]},
-  {date:"2026.06.11",attendees:["潘磊","金辉","张伟","彭利平","鲍澜云","胡磊","倪海","罗玛尼","刘立宇","新人汤姆"]},
-  {date:"2026.06.13",attendees:["金辉","麦超","严俊","彭利平","黄纲","鲍梁剑","杨坤","陶骏","朱寿卿","倪海","阿荣","刘洋","张毅达","王聪","崔光润","彭飞"]},
-  {date:"2026.06.18",attendees:["姜珂","潘磊","孙云柯","金辉","张伟","杨坤","倪海","姚魏","夏浩","邓涛","罗玛尼","艾海提","吴从宝","丁丁","杨坚","朱帅","王聪","周潍","FM带球小能手","Janus","FM治国","孙海平","石晔","戴眼镜的杨队队友","戴帽子的杨队队友","叫国庆的杨队队友"]},
-  {date:"2026.06.21",attendees:["姜珂","潘磊","吴能","金辉","麦超","彭利平","倪海","姚魏","罗玛尼","曹胜飞","周潍","陈国樑","新人汤姆"]},
-  {date:"2026.06.25",attendees:["姜珂","潘磊","金辉","张伟","杨坤","鲁尼","胡磊","倪海","邓涛","罗玛尼","吴从宝","闵栋"]},
-  {date:"2026.06.28",attendees:["姜珂","潘磊","孙云柯","张立尧","金辉","麦超","严俊","彭利平","黄纲","鲍梁剑","朱寿卿","倪海","姚魏","阿荣","朱晓程","金建明","刘立宇","JOE","凌晶","王聪","Devil","Janus","林君瑞","会长介绍来的研究生小个子"]},
-  {date:"2026.07.02",attendees:["姜珂","潘磊","金辉","麦超","张伟","鲍梁剑","老徐","杨坤","胡磊","姚魏","邓涛","罗玛尼","吴从宝","闵栋","Devil"]},
-  {date:"2026.07.04",attendees:["姜珂","潘磊","张立尧","麦超","严俊","鲍梁剑","朱寿卿","夏浩","阿荣","艾海提","朱晓程","强尼二世","邱天乐","热木","散客：鲍东明"]},
-  {date:"2026.07.09",attendees:["姜珂","潘磊","金辉","麦超","张伟","彭利平","鲍梁剑","老徐","杨坤","鲁尼","倪海","邓涛","罗玛尼","吴从宝","丁丁","曹胜飞","杨坚","刘立宇","闵栋","张毅达","FM带球小能手","Janus","FM治国","Julien","外地小刘"]},
-  {date:"2026.07.11",attendees:["姜珂","潘磊","吴能","张立尧","金辉","麦超","严俊","彭利平","黄纲","鲍梁剑","朱寿卿","罗玛尼","阿荣","童超","刘洋","强尼二世","邱天乐","JOE","Devil","Janus","德保罗","个子高踢边后卫的山河","Devil的朋友7号老哥","花猫"]},
-  {date:"2026.07.16",attendees:["吴能","金辉","张伟","杨坤","鲁尼","吴从宝","丁丁","杨坚","AGE左边后卫","AGE小个子眼镜边锋","AGE高个子后腰","AGE黄毛"]},
-  {date:"2026.07.18",attendees:["姜珂","潘磊","吴能","张立尧","金辉","麦超","严俊","老徐","朱寿卿","鲁尼","倪海","姚魏","阿荣","朱晓程","曹胜飞","邱天乐","闵栋"]},
-  {date:"2026.07.23",attendees:["姜珂","潘磊","金辉","麦超","张伟","彭利平","鲍梁剑","朱寿卿","鲁尼","胡磊","倪海","夏浩","邓涛","罗玛尼","丁丁","朱晓程","刘立宇","闵栋","朱帅","FM的Leo","FM带球小能手","FM小虎","FM阿虎的男友","Julien","FM很瘦的边锋"]},
-  {date:"2026.07.25",attendees:["姜珂","潘磊","吴能","张立尧","金辉","麦超","严俊","彭利平","黄纲","倪海","童超","Steven Li","邱天乐","jimmy","新人汤姆","低调也是奢华","vasilii","樊行长","林与森"]},
-  {date:"2026.07.30",attendees:["姜珂","潘磊","孙云柯","焦盐","金辉","麦超","张伟","鲍梁剑","杨坤","朱寿卿","鲁尼","罗玛尼","阿荣","吴从宝","丁丁","朱晓程","杨坚","刘立宇","FM小虎","FM阿虎的男友","西1-后腰","FM很壮的后腰","西2-边锋"]},
-  {date:"2026.08.01",attendees:["姜珂","潘磊","张立尧","焦盐","金辉","严俊","黄纲","老徐","倪海","罗玛尼","阿荣","童超","邱天乐","崔光润","陈白露","王会长介绍来的不会踢的胖子","ACE队的小个子中场","天乐的朋友"]},
-  {date:"2026.08.06",attendees:["姜珂","潘磊","金辉","朱寿卿","罗玛尼","艾海提","吴从宝","丁丁","朱晓程","杨坚","Devil"]},
-  {date:"2026.08.08",attendees:["姜珂","孙云柯","金辉","麦超","严俊","彭利平","黄纲","老徐","鲁尼","倪海","曹峰","阿荣","艾海提","丁丁","Steven Li","曹胜飞","金建明","杨坚","王刚","张毅达","陈烨","艾麦提","热木","萨拉木","个子高的中行13号","BOB-W"]},
-  {date:"2026.08.13",attendees:["姜珂","金辉","张伟","朱寿卿","鲁尼","胡磊","邓涛","罗玛尼","季贝赢","阿荣","吴从宝","丁丁","朱晓程","杨坚","Devil","戴胜华"]},
-  {date:"2026.08.15",attendees:["姜珂","潘磊","张立尧","金辉","张伟","严俊","黄纲","朱寿卿","姚魏","罗玛尼","阿荣","艾海提","童超","曹胜飞","强尼二世","金建明","Yeti","张浩","老吴儿子的大学同学"]},
-  {date:"2026.08.20",attendees:["姜珂","金辉","麦超","张伟","彭利平","朱寿卿","胡磊","邓涛","罗玛尼","季贝赢","艾海提","吴从宝","丁丁","朱晓程","刘洋","曹胜飞","Yeti","杨坚","朱帅","FM的Leo","张浩","刘洋的边锋朋友","王会长推荐的吴姓留辫子的"]},
-  {date:"2026.08.22",attendees:["姜珂","潘磊","吴能","孙云柯","张立尧","金辉","严俊","彭利平","罗玛尼","阿荣","Steven Li","曹胜飞","强尼二世","刘立宇","JOE","陈烨"]},
-  {date:"2026.08.27",attendees:["姜珂","孙云柯","张立尧","金辉","张伟","朱寿卿","胡磊","夏浩","邓涛","丁丁","曹胜飞","杨坚","FM的Leo","FM带球小能手","FM小虎","FM阿虎的男友","FM门将小能手","散客：小李1","散客：小李2","散客：小李3","东北大高个","散客：小李11"]},
-  {date:"2026.08.29",attendees:["姜珂","潘磊","孙云柯","张立尧","彭利平","倪海","陆晓巍","童超","邱天乐","Devil","孙云柯的中行后卫"]},
-  {date:"2026.09.03",attendees:["姜珂","麦超","张伟","鲍梁剑","老徐","杨坤","胡磊","罗玛尼","季贝赢","阿荣","丁丁","曹胜飞","Yeti","杨坚"]},
-  {date:"2026.09.05",attendees:["姜珂","潘磊","孙云柯","张立尧","金辉","严俊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","倪海","罗玛尼","陆晓巍","朱晓程","刘立宇","Andy","宋很劳累"]},
-  {date:"2026.09.10",attendees:["姜珂","王鑫","麦超","张伟","黄纲","鲍梁剑","杨坤","朱寿卿","姚魏","罗玛尼","季贝赢","童超","吴从宝","丁丁","朱晓程","曹胜飞","Yeti","杨坚","FM小虎","FM阿虎的男友","陈云伟"]},
-  {date:"2026.09.12",attendees:["姜珂","潘磊","孙云柯","王鑫","麦超","严俊","彭利平","黄纲","鲍梁剑","鲁尼","姚魏","罗玛尼","阿荣","吴从宝","邱天乐","刘立宇","周潍","邓楠","辛巴"]},
-  {date:"2026.09.17",attendees:["姜珂","王鑫","焦盐","张伟","鲍梁剑","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","季贝赢","艾海提","吴从宝","朱晓程","Yeti","杨坚","Devil","FM的Leo","FM带球小能手","门将小马达","戴胜华"]},
-  {date:"2026.09.19",attendees:["姜珂","严俊","彭利平","黄纲","老徐","朱寿卿","姚魏","邓涛","李浩","刘立宇","王刚","周潍","邓楠","孙海平","辛巴","门将小马达","陈汉武","王欣","新人：昂"]},
-  {date:"2026.09.20",attendees:["姜珂","潘磊","吴能","孙云柯","张立尧","王鑫","杨华青","董佳豪","老吴队的个子高的边后卫","老吴队的长发边后卫","焦盐"]},
-  {date:"2026.09.24",attendees:["张伟","老徐","杨坤","朱寿卿","胡磊","罗玛尼","吴从宝","朱晓程","Yeti"]},
-  {date:"2026.09.26",attendees:["潘磊","严俊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","罗玛尼","正能量JACK","王春"]},
-  {date:"2026.10.08",attendees:["姜珂","王鑫","金辉","张伟","黄纲","朱寿卿","胡磊","罗玛尼","季贝赢","阿荣","艾海提","吴从宝","朱晓程","刘洋","Yeti","Devil","邓楠","陈子涵","十三信徒","郭子瑞","Forza Milan","ST","豌豆"]},
-  {date:"2026.10.10",attendees:["姜珂","潘磊","张立尧","金辉","麦超","严俊","彭利平","黄纲","鲍梁剑","朱寿卿","鲁尼","姚魏","罗玛尼","阿荣","艾海提","童超","丁丁","朱晓程","老池","noot速度很快的边后卫","DEAN","梁琦","老朱的10号朋友","丁丁的胖嘟嘟的朋友"]},
-  {date:"2026.10.13",attendees:["姜珂","王鑫","金辉","彭利平","罗玛尼","张毅达","小汤","忠宝","赵超雄","Forza Milan","Lucas球棍","桃桃","尤文7号","Paul球棍"]},
-  {date:"2026.10.15",attendees:["姜珂","金辉","麦超","张伟","鲍梁剑","老徐","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","季贝赢","丁丁","朱晓程","邱天乐","刘立宇","闵栋","FM带球小能手","忠宝","江帆","追梦花花","DEAN","梁琦"]},
-  {date:"2026.10.17",attendees:["姜珂","吴能","张立尧","王鑫","金辉","朱寿卿","鲁尼","姚魏","罗玛尼","童超","JOE","赵玉明","小汤","风","王琦"]},
-  {date:"2026.10.22",attendees:["姜珂","金辉","麦超","张伟","杨坤","朱寿卿","胡磊","夏浩","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","Yeti","杨坚","闵栋","noot速度很快的边后卫","薛锦涛","江帆","郭子瑞","王书哲"]},
-  {date:"2026.10.24",attendees:["姜珂","潘磊","吴能","王鑫","金辉","严俊","彭利平","鲍梁剑","老徐","鲁尼","姚魏","罗玛尼","童超","刘洋","李浩","孔垂圣","周潍","noot速度很快的边后卫","张琦","俞彥","石晔","noot的朋友hang","滕若晖"]},
-  {date:"2026.10.29",attendees:["姜珂","金辉","张伟","杨坤","朱寿卿","胡磊","季贝赢","吴从宝","丁丁","朱晓程","Yeti","刘立宇","闵栋","朱帅","FM的Leo","老池","FM的胖嘟嘟边后卫","FM的在吃减肥药的小伙","FM瘦瘦的斯文小伙"]},
-  {date:"2026.10.31",attendees:["姜珂","潘磊","金辉","麦超","严俊","彭利平","黄纲","罗玛尼","邱天乐","JOE","jimmy","黄天翔","李铸澎","养乐多","散客sam","姆巴佩的朋友莫德里奇"]},
-  {date:"2026.11.05",attendees:["姜珂","王鑫","金辉","张伟","老徐","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","Yeti","刘立宇","闵栋","忠宝","追梦花花","十三信徒"]},
-  {date:"2026.11.07",attendees:["姜珂","潘磊","吴能","金辉","麦超","严俊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","夏浩","罗玛尼","Yeti","孔垂圣","小汤","风","DAVID","散客摔断胳膊的徐"]},
-  {date:"2026.11.12",attendees:["姜珂","金辉","张伟","鲍梁剑","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","李浩","Yeti","Carlo","FM的Leo","FM的WILL","李铸澎"]},
-  {date:"2026.11.14",attendees:["姜珂","金辉","麦超","彭利平","黄纲","鲍梁剑","姚魏","邓涛","罗玛尼","陆晓巍","金建明","周潍","老池","陈子涵","DAVID","ACE队伍的高个眼睛中卫","ACE本尊","ACE队伍的门将"]},
-  {date:"2026.11.19",attendees:["姜珂","金辉","张伟","彭利平","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","杨坚","刘立宇","Carlo","邓楠","FM小虎","Carlo的韩国朋友","孙冬","罗旭","Richard沈","FM的蓝色3号"]},
-  {date:"2026.11.21",attendees:["姜珂","金辉","麦超","严俊","彭利平","黄纲","老徐","邓涛","罗玛尼","丁丁","邱天乐","Yeti","老池","小汤","风","散客：梁志鹏"]},
-  {date:"2026.11.26",attendees:["姜珂","金辉","张伟","杨坤","朱寿卿","罗玛尼","季贝赢","丁丁","朱晓程","Yeti","杨坚","刘立宇","闵栋","邓楠","闵栋的戴眼镜边后卫","闵栋的梳辫子胖朋友","闵栋的蓝色短裤壮小伙","闵栋的朋友18号卡塞米罗"]},
-  {date:"2026.11.28",attendees:["姜珂","吴能","张立尧","金辉","麦超","严俊","彭利平","黄纲","罗玛尼","童超","丁丁","赵威","Yeti","孙鸣杰","JOE","风","王子辰","JOE的朋友","鹏鹏朋友：瘦瘦边后卫","鹏鹏朋友：非常好的中卫","鹏鹏朋友：10号胖嘟嘟的中锋","鹏鹏朋友：黄色边后卫","鹏鹏朋友：紫色边后卫"]},
-  {date:"2026.12.03",attendees:["姜珂","金辉","张伟","杨坤","朱寿卿","胡磊","夏浩","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","Yeti","刘立宇","闵栋","Carlo","薛锦涛","薛锦涛的游泳教练朋友"]},
-  {date:"2026.12.05",attendees:["姜珂","吴能","王鑫","金辉","麦超","彭利平","黄纲","鲍梁剑","邓涛","阿荣","Steven Li","邱天乐","孙鸣杰","王聪","老池","风"]},
-  {date:"2026.12.10",attendees:["姜珂","金辉","张伟","杨坤","朱寿卿","胡磊","姚魏","罗玛尼","丁丁","朱晓程","Yeti","闵栋","Carlo","FM的Leo","忠宝","张杰","FM的WILL","李铸澎","闵栋的戴眼镜边后卫","闵栋的梳辫子胖朋友","闵栋的蓝色短裤壮小伙","闵栋的朋友18号卡塞米罗","闵栋的白色队中锋","闵栋的白色队米色衣服","闵栋的白色队41号rice"]},
-  {date:"2026.12.12",attendees:["张立尧","金辉","麦超","严俊","彭利平","黄纲","姚魏","罗玛尼","李浩","Steven Li","Yeti","王聪","赵玉明","Carlo","孙海平","Carlo的韩国朋友","张琦","俞彥","王子辰","Yeti的朋友","朱懿"]},
-  {date:"2026.12.17",attendees:["姜珂","金辉","张伟","老徐","杨坤","朱寿卿","胡磊","罗玛尼","季贝赢","吴从宝","丁丁","朱晓程","李浩","Yeti","杨坚","王聪","Carlo","FM的WILL","Carlo的韩国朋友","散客TONY"]},
-  {date:"2026.12.24",attendees:["金辉","严俊","朱寿卿","胡磊","罗玛尼","吴从宝","丁丁","朱晓程","Yeti","杨坚","Carlo","老池"]},
-  {date:"2026.12.27",attendees:["姜珂","吴能","杨华青","邓涛","罗玛尼","Yeti","王刚","小汤","老吴队的矮个子边后卫"]},
+  {date:"2026.02.26",attendees:["姜珂","金辉","潘磊","童超","吴从宝","孙云柯","闵栋","朱帅"]},
+  {date:"2026.02.28",attendees:["姜珂","金辉","张伟","严俊","强尼二世","麦超","潘磊","黄纲","朱寿卿","姚魏","邓涛","季贝赢","阿荣","刘洋","吴能","李浩","Steven Li","邱天乐","孙云柯","jimmy","胖伊朗人","瘦伊朗人","散客中卫28号","snake的新疆同事","散客戴帽子的"]},
+  {date:"2026.03.07",attendees:["金辉","张伟","严俊","潘磊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","胡磊","姚魏","吴能","Steven Li","邱天乐","谷先强","希特勒","散客灰机"]},
+  {date:"2026.03.12",attendees:["金辉","潘磊","朱寿卿","胡磊","朱晓程","孙云柯","阳阳阳","范君麟","新人中卫潘"]},
+  {date:"2026.03.14",attendees:["姜珂","金辉","张伟","严俊","麦超","潘磊","黄纲","阿荣","艾海提","童超","刘洋","吴能","Steven Li","jimmy","夏泉","朱帅","韩猛","hank","吴能的文雅队友"]},
+  {date:"2026.03.19",attendees:["姜珂","金辉","麦超","潘磊","彭利平","胡磊","吴从宝","强仔","冯妇队客串的小年轻边锋","冯妇队客串的小年轻后卫"]},
+  {date:"2026.03.21",attendees:["金辉","张伟","严俊","麦超","彭利平","黄纲","鲍梁剑","老徐","夏浩","邓涛","吴能","Steven Li","赵威","阳阳阳","崔光润","刘智强"]},
+  {date:"2026.03.26",attendees:["金辉","张伟","杨坤","潘磊","鲍澜云","朱寿卿","胡磊","朱晓程","赵威","闵栋"]},
+  {date:"2026.03.28",attendees:["金辉","张伟","严俊","强尼二世","潘磊","彭利平","黄纲","鲍梁剑","鲍澜云","倪海","姚魏","邓涛","阿荣","童超","Steven Li","邱天乐","朱帅","Kk的朋友：洋葱头","Kk的朋友：刚刚"]},
+  {date:"2026.04.02",attendees:["姜珂","金辉","杨坤","潘磊","彭利平","老徐","鲍澜云","胡磊","老刘队","老刘队的朋友"]},
+  {date:"2026.04.04",attendees:["金辉","张伟","严俊","强尼二世","潘磊","彭利平","黄纲","老徐","姚魏","邓涛","JOE","jimmy","周潍","辛巴","养乐多","朱喆"]},
+  {date:"2026.04.09",attendees:["姜珂","金辉","杨坤","潘磊","夏浩","旅游的老外","冯妇队的很闷的申花","冯妇队的19号","冯妇队的不会守门的门将"]},
+  {date:"2026.04.11",attendees:["姜珂","金辉","张伟","严俊","麦超","彭利平","黄纲","邓涛","阿荣","吴从宝","吴能","Steven Li","孙云柯","JOE","凌晶","Janus"]},
+  {date:"2026.04.16",attendees:["姜珂","金辉","杨坤","刘立宇","麦超","潘磊","鲍梁剑","胡磊","倪海","姚魏","艾海提","丁丁","刘洋"]},
+  {date:"2026.04.18",attendees:["姜珂","金辉","张伟","严俊","麦超","潘磊","彭利平","鲍梁剑","鲍澜云","朱寿卿","邓涛","Steven Li","孙云柯","jimmy","张毅达","崔光润","Janus","薛伟","散客：梁志鹏"]},
+  {date:"2026.04.25",attendees:["姜珂","金辉","张伟","严俊","杨坤","麦超","黄纲","鲍澜云","倪海","姚魏","夏浩","邓涛","季贝赢","Steven Li","赵威","金建明","邱天乐","JOE","张杰","散客很壮的矮小伙","新疆丹吉尔1","新疆丹吉尔2个人矮的","张杰的前锋朋友"]},
+  {date:"2026.04.30",attendees:["姜珂","金辉","张伟","杨坤","麦超","潘磊","彭利平","鲍澜云","邓涛","凌晶","谷先强"]},
+  {date:"2026.05.02",attendees:["姜珂","金辉","严俊","强尼二世","麦超","彭利平","朱寿卿","胡磊","倪海","阿荣","艾海提","陆晓巍","Steven Li","曹胜飞","JOE","凌晶","王聪","崔光润","金辉的干儿子","老朱的朋友矮个老头"]},
+  {date:"2026.05.07",attendees:["姜珂","金辉","潘磊","彭利平","鲍澜云","胡磊","倪海","姚魏","孙云柯","Dollar"]},
+  {date:"2026.05.09",attendees:["姜珂","金辉","张伟","严俊","杨坤","麦超","潘磊","倪海","阿荣","李浩","赵威"]},
+  {date:"2026.05.14",attendees:["姜珂","金辉","杨坤","刘立宇","潘磊","鲍澜云","朱寿卿","倪海","艾海提","孙云柯","闵栋"]},
+  {date:"2026.05.16",attendees:["姜珂","金辉","张伟","严俊","麦超","黄纲","鲍梁剑","老徐","鲍澜云","倪海","姚魏","夏浩","邓涛","阿荣","陆晓巍","刘洋","Steven Li","赵威","李渊","王聪","低调也是奢华","润润","汪博文"]},
+  {date:"2026.05.21",attendees:["姜珂","金辉","张伟","杨坚","麦超","潘磊","鲍澜云","胡磊","倪海","丁丁","闵栋","新人汤姆","FM治国"]},
+  {date:"2026.05.23",attendees:["姜珂","金辉","严俊","杨坤","罗玛尼","强尼二世","潘磊","黄纲","鲍梁剑","朱寿卿","倪海","阿荣","艾海提","陆晓巍","童超","吴能","Steven Li","赵威","JOE","jimmy","Devil","Eliot"]},
+  {date:"2026.05.28",attendees:["金辉","张伟","杨坤","罗玛尼","潘磊","彭利平","胡磊","倪海","丁丁","孙云柯","闵栋","新人汤姆","孙浩宇"]},
+  {date:"2026.05.30",attendees:["姜珂","金辉","严俊","强尼二世","麦超","潘磊","彭利平","黄纲","老徐","鲁尼","倪海","季贝赢","Steven Li","赵威","JOE","支持菲戈"]},
+  {date:"2026.06.04",attendees:["姜珂","金辉","张伟","罗玛尼","杨坚","刘立宇","潘磊","鲁尼","胡磊","倪海","丁丁","FM带球小能手","忠宝","FM治国"]},
+  {date:"2026.06.06",attendees:["金辉","严俊","强尼二世","麦超","潘磊","黄纲","鲍梁剑","老徐","朱寿卿","鲁尼","倪海","夏浩","邓涛","阿荣","刘洋","邱天乐","王积鹏","JOE","jimmy","张毅达","王聪","陈烨","王文旭","女足","刘洋带来的0606的新人"]},
+  {date:"2026.06.11",attendees:["金辉","张伟","罗玛尼","刘立宇","潘磊","彭利平","鲍澜云","胡磊","倪海","新人汤姆"]},
+  {date:"2026.06.13",attendees:["金辉","严俊","杨坤","麦超","彭利平","黄纲","鲍梁剑","陶骏","朱寿卿","倪海","阿荣","刘洋","张毅达","王聪","崔光润","彭飞"]},
+  {date:"2026.06.18",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","潘磊","倪海","姚魏","夏浩","邓涛","艾海提","吴从宝","丁丁","孙云柯","朱帅","王聪","周潍","FM带球小能手","Janus","FM治国","孙海平","石晔","戴眼镜的杨队队友","戴帽子的杨队队友","叫国庆的杨队队友"]},
+  {date:"2026.06.21",attendees:["姜珂","金辉","罗玛尼","麦超","潘磊","彭利平","倪海","姚魏","吴能","曹胜飞","周潍","陈国樑","新人汤姆"]},
+  {date:"2026.06.25",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","潘磊","鲁尼","胡磊","倪海","邓涛","吴从宝","闵栋"]},
+  {date:"2026.06.28",attendees:["姜珂","金辉","严俊","刘立宇","麦超","潘磊","彭利平","黄纲","鲍梁剑","朱寿卿","倪海","姚魏","阿荣","朱晓程","金建明","孙云柯","JOE","张立尧","凌晶","王聪","Devil","Janus","林君瑞","会长介绍来的研究生小个子"]},
+  {date:"2026.07.02",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","麦超","潘磊","鲍梁剑","老徐","胡磊","姚魏","邓涛","吴从宝","闵栋","Devil"]},
+  {date:"2026.07.04",attendees:["姜珂","严俊","强尼二世","麦超","潘磊","鲍梁剑","朱寿卿","夏浩","阿荣","艾海提","朱晓程","邱天乐","张立尧","热木","散客：鲍东明"]},
+  {date:"2026.07.09",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","刘立宇","麦超","潘磊","彭利平","鲍梁剑","老徐","鲁尼","倪海","邓涛","吴从宝","丁丁","曹胜飞","闵栋","张毅达","FM带球小能手","Janus","FM治国","Julien","外地小刘"]},
+  {date:"2026.07.11",attendees:["姜珂","金辉","严俊","罗玛尼","强尼二世","麦超","潘磊","彭利平","黄纲","鲍梁剑","朱寿卿","阿荣","童超","刘洋","吴能","邱天乐","JOE","张立尧","Devil","Janus","德保罗","个子高踢边后卫的山河","Devil的朋友7号老哥","花猫"]},
+  {date:"2026.07.16",attendees:["金辉","张伟","杨坤","杨坚","鲁尼","吴从宝","丁丁","吴能","AGE左边后卫","AGE小个子眼镜边锋","AGE高个子后腰","AGE黄毛"]},
+  {date:"2026.07.18",attendees:["姜珂","金辉","严俊","麦超","潘磊","老徐","朱寿卿","鲁尼","倪海","姚魏","阿荣","朱晓程","吴能","曹胜飞","邱天乐","闵栋","张立尧"]},
+  {date:"2026.07.23",attendees:["姜珂","金辉","张伟","罗玛尼","刘立宇","麦超","潘磊","彭利平","鲍梁剑","朱寿卿","鲁尼","胡磊","倪海","夏浩","邓涛","丁丁","朱晓程","闵栋","朱帅","FM的Leo","FM带球小能手","FM小虎","FM阿虎的男友","Julien","FM很瘦的边锋"]},
+  {date:"2026.07.25",attendees:["姜珂","金辉","严俊","麦超","潘磊","彭利平","黄纲","倪海","童超","吴能","Steven Li","邱天乐","张立尧","jimmy","新人汤姆","低调也是奢华","vasilii","樊行长","林与森"]},
+  {date:"2026.07.30",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","刘立宇","麦超","潘磊","鲍梁剑","朱寿卿","鲁尼","阿荣","吴从宝","丁丁","朱晓程","孙云柯","FM小虎","焦盐","FM阿虎的男友","西1-后腰","FM很壮的后腰","西2-边锋"]},
+  {date:"2026.08.01",attendees:["姜珂","金辉","严俊","罗玛尼","潘磊","黄纲","老徐","倪海","阿荣","童超","邱天乐","张立尧","崔光润","焦盐","陈白露","王会长介绍来的不会踢的胖子","ACE队的小个子中场","天乐的朋友"]},
+  {date:"2026.08.06",attendees:["姜珂","金辉","罗玛尼","杨坚","潘磊","朱寿卿","艾海提","吴从宝","丁丁","朱晓程","Devil"]},
+  {date:"2026.08.08",attendees:["姜珂","金辉","严俊","杨坚","麦超","彭利平","黄纲","老徐","鲁尼","倪海","曹峰","阿荣","艾海提","丁丁","Steven Li","曹胜飞","金建明","孙云柯","王刚","张毅达","陈烨","艾麦提","热木","萨拉木","个子高的中行13号","BOB-W"]},
+  {date:"2026.08.13",attendees:["姜珂","金辉","张伟","罗玛尼","杨坚","朱寿卿","鲁尼","胡磊","邓涛","季贝赢","阿荣","吴从宝","丁丁","朱晓程","Devil","戴胜华"]},
+  {date:"2026.08.15",attendees:["姜珂","金辉","张伟","严俊","罗玛尼","强尼二世","潘磊","黄纲","朱寿卿","姚魏","阿荣","艾海提","童超","曹胜飞","金建明","Yeti","张立尧","张浩","老吴儿子的大学同学"]},
+  {date:"2026.08.20",attendees:["姜珂","金辉","张伟","罗玛尼","杨坚","麦超","彭利平","朱寿卿","胡磊","邓涛","季贝赢","艾海提","吴从宝","丁丁","朱晓程","刘洋","曹胜飞","Yeti","朱帅","FM的Leo","张浩","刘洋的边锋朋友","王会长推荐的吴姓留辫子的"]},
+  {date:"2026.08.22",attendees:["姜珂","金辉","严俊","罗玛尼","强尼二世","刘立宇","潘磊","彭利平","阿荣","吴能","Steven Li","曹胜飞","孙云柯","JOE","张立尧","陈烨"]},
+  {date:"2026.08.27",attendees:["姜珂","金辉","张伟","杨坚","朱寿卿","胡磊","夏浩","邓涛","丁丁","曹胜飞","孙云柯","张立尧","FM的Leo","FM带球小能手","FM小虎","FM阿虎的男友","FM门将小能手","散客：小李1","散客：小李2","散客：小李3","东北大高个","散客：小李11"]},
+  {date:"2026.08.29",attendees:["姜珂","潘磊","彭利平","倪海","陆晓巍","童超","邱天乐","孙云柯","张立尧","Devil","孙云柯的中行后卫"]},
+  {date:"2026.09.03",attendees:["姜珂","张伟","杨坤","罗玛尼","杨坚","麦超","鲍梁剑","老徐","胡磊","季贝赢","阿荣","丁丁","曹胜飞","Yeti"]},
+  {date:"2026.09.05",attendees:["姜珂","金辉","严俊","罗玛尼","刘立宇","潘磊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","倪海","陆晓巍","朱晓程","孙云柯","张立尧","Andy","宋很劳累"]},
+  {date:"2026.09.10",attendees:["姜珂","张伟","杨坤","罗玛尼","杨坚","麦超","黄纲","鲍梁剑","朱寿卿","姚魏","季贝赢","童超","吴从宝","丁丁","朱晓程","曹胜飞","Yeti","王鑫","FM小虎","FM阿虎的男友","陈云伟"]},
+  {date:"2026.09.12",attendees:["姜珂","严俊","罗玛尼","刘立宇","麦超","潘磊","彭利平","黄纲","鲍梁剑","鲁尼","姚魏","阿荣","吴从宝","邱天乐","孙云柯","王鑫","周潍","邓楠","辛巴"]},
+  {date:"2026.09.17",attendees:["姜珂","张伟","杨坤","罗玛尼","杨坚","鲍梁剑","朱寿卿","胡磊","姚魏","季贝赢","艾海提","吴从宝","朱晓程","Yeti","王鑫","Devil","FM的Leo","FM带球小能手","焦盐","门将小马达","戴胜华"]},
+  {date:"2026.09.19",attendees:["姜珂","严俊","刘立宇","彭利平","黄纲","老徐","朱寿卿","姚魏","邓涛","李浩","王刚","周潍","邓楠","孙海平","辛巴","门将小马达","陈汉武","王欣","新人：昂"]},
+  {date:"2026.09.20",attendees:["姜珂","潘磊","吴能","孙云柯","张立尧","王鑫","焦盐","杨华青","董佳豪","老吴队的个子高的边后卫","老吴队的长发边后卫"]},
+  {date:"2026.09.24",attendees:["张伟","杨坤","罗玛尼","老徐","朱寿卿","胡磊","吴从宝","朱晓程","Yeti"]},
+  {date:"2026.09.26",attendees:["严俊","罗玛尼","潘磊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","正能量JACK","王春"]},
+  {date:"2026.10.08",attendees:["姜珂","金辉","张伟","罗玛尼","黄纲","朱寿卿","胡磊","季贝赢","阿荣","艾海提","吴从宝","朱晓程","刘洋","Yeti","王鑫","Devil","邓楠","陈子涵","十三信徒","郭子瑞","Forza Milan","ST","豌豆"]},
+  {date:"2026.10.10",attendees:["姜珂","金辉","严俊","罗玛尼","麦超","潘磊","彭利平","黄纲","鲍梁剑","朱寿卿","鲁尼","姚魏","阿荣","艾海提","童超","丁丁","朱晓程","张立尧","老池","noot速度很快的边后卫","DEAN","梁琦","老朱的10号朋友","丁丁的胖嘟嘟的朋友"]},
+  {date:"2026.10.13",attendees:["姜珂","金辉","罗玛尼","彭利平","王鑫","张毅达","小汤","忠宝","赵超雄","Forza Milan","Lucas球棍","桃桃","尤文7号","Paul球棍"]},
+  {date:"2026.10.15",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","刘立宇","麦超","鲍梁剑","老徐","朱寿卿","胡磊","姚魏","季贝赢","丁丁","朱晓程","邱天乐","闵栋","FM带球小能手","忠宝","江帆","追梦花花","DEAN","梁琦"]},
+  {date:"2026.10.17",attendees:["姜珂","金辉","罗玛尼","朱寿卿","鲁尼","姚魏","童超","吴能","JOE","张立尧","王鑫","赵玉明","小汤","风","王琦"]},
+  {date:"2026.10.22",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","麦超","朱寿卿","胡磊","夏浩","季贝赢","吴从宝","丁丁","朱晓程","Yeti","闵栋","noot速度很快的边后卫","薛锦涛","江帆","郭子瑞","王书哲"]},
+  {date:"2026.10.24",attendees:["姜珂","金辉","严俊","罗玛尼","潘磊","彭利平","鲍梁剑","老徐","鲁尼","姚魏","童超","刘洋","吴能","李浩","孔垂圣","王鑫","周潍","noot速度很快的边后卫","张琦","俞彥","石晔","noot的朋友hang","滕若晖"]},
+  {date:"2026.10.29",attendees:["姜珂","金辉","张伟","杨坤","刘立宇","朱寿卿","胡磊","季贝赢","吴从宝","丁丁","朱晓程","Yeti","闵栋","朱帅","FM的Leo","老池","FM的胖嘟嘟边后卫","FM的在吃减肥药的小伙","FM瘦瘦的斯文小伙"]},
+  {date:"2026.10.31",attendees:["姜珂","金辉","严俊","罗玛尼","麦超","潘磊","彭利平","黄纲","邱天乐","JOE","jimmy","黄天翔","李铸澎","养乐多","散客sam","姆巴佩的朋友莫德里奇"]},
+  {date:"2026.11.05",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","刘立宇","老徐","朱寿卿","胡磊","姚魏","季贝赢","吴从宝","丁丁","朱晓程","Yeti","闵栋","王鑫","忠宝","追梦花花","十三信徒"]},
+  {date:"2026.11.07",attendees:["姜珂","金辉","严俊","罗玛尼","麦超","潘磊","彭利平","黄纲","鲍梁剑","老徐","朱寿卿","夏浩","吴能","Yeti","孔垂圣","小汤","风","DAVID","散客摔断胳膊的徐"]},
+  {date:"2026.11.12",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","鲍梁剑","朱寿卿","胡磊","姚魏","季贝赢","吴从宝","丁丁","朱晓程","李浩","Yeti","Carlo","FM的Leo","FM的WILL","李铸澎"]},
+  {date:"2026.11.14",attendees:["姜珂","金辉","罗玛尼","麦超","彭利平","黄纲","鲍梁剑","姚魏","邓涛","陆晓巍","金建明","周潍","老池","陈子涵","DAVID","ACE队伍的高个眼睛中卫","ACE本尊","ACE队伍的门将"]},
+  {date:"2026.11.19",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","刘立宇","彭利平","朱寿卿","胡磊","姚魏","季贝赢","吴从宝","丁丁","朱晓程","Carlo","邓楠","FM小虎","Carlo的韩国朋友","孙冬","罗旭","Richard沈","FM的蓝色3号"]},
+  {date:"2026.11.21",attendees:["姜珂","金辉","严俊","罗玛尼","麦超","彭利平","黄纲","老徐","邓涛","丁丁","邱天乐","Yeti","老池","小汤","风","散客：梁志鹏"]},
+  {date:"2026.11.26",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","刘立宇","朱寿卿","季贝赢","丁丁","朱晓程","Yeti","闵栋","邓楠","闵栋的戴眼镜边后卫","闵栋的梳辫子胖朋友","闵栋的蓝色短裤壮小伙","闵栋的朋友18号卡塞米罗"]},
+  {date:"2026.11.28",attendees:["姜珂","金辉","严俊","罗玛尼","麦超","彭利平","黄纲","童超","丁丁","吴能","赵威","Yeti","孙鸣杰","JOE","张立尧","风","王子辰","JOE的朋友","鹏鹏朋友：瘦瘦边后卫","鹏鹏朋友：非常好的中卫","鹏鹏朋友：10号胖嘟嘟的中锋","鹏鹏朋友：黄色边后卫","鹏鹏朋友：紫色边后卫"]},
+  {date:"2026.12.03",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","刘立宇","朱寿卿","胡磊","夏浩","季贝赢","吴从宝","丁丁","朱晓程","Yeti","闵栋","Carlo","薛锦涛","薛锦涛的游泳教练朋友"]},
+  {date:"2026.12.05",attendees:["姜珂","金辉","麦超","彭利平","黄纲","鲍梁剑","邓涛","阿荣","吴能","Steven Li","邱天乐","孙鸣杰","王鑫","王聪","老池","风"]},
+  {date:"2026.12.10",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","朱寿卿","胡磊","姚魏","丁丁","朱晓程","Yeti","闵栋","Carlo","FM的Leo","忠宝","张杰","FM的WILL","李铸澎","闵栋的戴眼镜边后卫","闵栋的梳辫子胖朋友","闵栋的蓝色短裤壮小伙","闵栋的朋友18号卡塞米罗","闵栋的白色队中锋","闵栋的白色队米色衣服","闵栋的白色队41号rice"]},
+  {date:"2026.12.12",attendees:["金辉","严俊","罗玛尼","麦超","彭利平","黄纲","姚魏","李浩","Steven Li","Yeti","张立尧","王聪","赵玉明","Carlo","孙海平","Carlo的韩国朋友","张琦","俞彥","王子辰","Yeti的朋友","朱懿"]},
+  {date:"2026.12.17",attendees:["姜珂","金辉","张伟","杨坤","罗玛尼","杨坚","老徐","朱寿卿","胡磊","季贝赢","吴从宝","丁丁","朱晓程","李浩","Yeti","王聪","Carlo","FM的WILL","Carlo的韩国朋友","散客TONY"]},
+  {date:"2026.12.24",attendees:["金辉","严俊","罗玛尼","杨坚","朱寿卿","胡磊","吴从宝","丁丁","朱晓程","Yeti","Carlo","老池"]},
+  {date:"2026.12.27",attendees:["姜珂","罗玛尼","邓涛","吴能","Yeti","王刚","小汤","杨华青","老吴队的矮个子边后卫"]},
 ];
 
 const MATCH_DATA = {
@@ -8260,4160 +8260,608 @@ const ATTENDANCE_HEATMAP = {
 
 // [AUTO] JOIN_ATTENDANCE — computed by compute_join_attendance.py
 const JOIN_ATTENDANCE = {
-  "姜珂": {
-    "name": "姜珂",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 441,
-    "teamMatches": 539,
-    "rate": 0.8181818181818182
-  },
-  "潘磊": {
-    "name": "潘磊",
-    "firstAppearance": "2023-09-13",
-    "totalApps": 203,
-    "teamMatches": 327,
-    "rate": 0.6207951070336392
-  },
-  "吴能": {
-    "name": "吴能",
-    "firstAppearance": "2024-05-01",
-    "totalApps": 31,
-    "teamMatches": 261,
-    "rate": 0.11877394636015326
-  },
-  "孙云柯": {
-    "name": "孙云柯",
-    "firstAppearance": "2025-05-24",
-    "totalApps": 27,
-    "teamMatches": 159,
-    "rate": 0.16981132075471697
-  },
-  "张立尧": {
-    "name": "张立尧",
-    "firstAppearance": "2024-09-21",
-    "totalApps": 17,
-    "teamMatches": 220,
-    "rate": 0.07727272727272727
-  },
-  "王鑫": {
-    "name": "王鑫",
-    "firstAppearance": "2026-09-10",
-    "totalApps": 10,
-    "teamMatches": 31,
-    "rate": 0.3225806451612903
-  },
-  "杨华青": {
-    "name": "杨华青",
-    "firstAppearance": "2026-09-20",
-    "totalApps": 2,
-    "teamMatches": 27,
-    "rate": 0.07407407407407407
-  },
-  "董佳豪": {
-    "name": "董佳豪",
-    "firstAppearance": "2026-09-20",
-    "totalApps": 1,
-    "teamMatches": 27,
-    "rate": 0.037037037037037035
-  },
-  "老吴队的个子高的边后卫": {
-    "name": "老吴队的个子高的边后卫",
-    "firstAppearance": "2026-09-20",
-    "totalApps": 1,
-    "teamMatches": 27,
-    "rate": 0.037037037037037035
-  },
-  "老吴队的长发边后卫": {
-    "name": "老吴队的长发边后卫",
-    "firstAppearance": "2026-09-20",
-    "totalApps": 1,
-    "teamMatches": 27,
-    "rate": 0.037037037037037035
-  },
-  "焦盐": {
-    "name": "焦盐",
-    "firstAppearance": "2025-08-06",
-    "totalApps": 5,
-    "teamMatches": 139,
-    "rate": 0.03597122302158273
-  },
-  "金辉": {
-    "name": "金辉",
-    "firstAppearance": "2022-03-09",
-    "totalApps": 373,
-    "teamMatches": 452,
-    "rate": 0.8252212389380531
-  },
-  "麦超": {
-    "name": "麦超",
-    "firstAppearance": "2021-03-27",
-    "totalApps": 305,
-    "teamMatches": 533,
-    "rate": 0.5722326454033771
-  },
-  "张伟": {
-    "name": "张伟",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 252,
-    "teamMatches": 539,
-    "rate": 0.4675324675324675
-  },
-  "严俊": {
-    "name": "严俊",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 243,
-    "teamMatches": 539,
-    "rate": 0.45083487940630795
-  },
-  "彭利平": {
-    "name": "彭利平",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 241,
-    "teamMatches": 539,
-    "rate": 0.44712430426716143
-  },
-  "黄纲": {
-    "name": "黄纲",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 262,
-    "teamMatches": 539,
-    "rate": 0.48608534322820035
-  },
-  "鲍梁剑": {
-    "name": "鲍梁剑",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 224,
-    "teamMatches": 489,
-    "rate": 0.45807770961145194
-  },
-  "老徐": {
-    "name": "老徐",
-    "firstAppearance": "2021-11-03",
-    "totalApps": 279,
-    "teamMatches": 487,
-    "rate": 0.5728952772073922
-  },
-  "杨坤": {
-    "name": "杨坤",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 217,
-    "teamMatches": 539,
-    "rate": 0.4025974025974026
-  },
-  "陶骏": {
-    "name": "陶骏",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 284,
-    "teamMatches": 539,
-    "rate": 0.5269016697588126
-  },
-  "鲍澜云": {
-    "name": "鲍澜云",
-    "firstAppearance": "2021-05-28",
-    "totalApps": 201,
-    "teamMatches": 524,
-    "rate": 0.383587786259542
-  },
-  "朱寿卿": {
-    "name": "朱寿卿",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 109,
-    "teamMatches": 539,
-    "rate": 0.20222634508348794
-  },
-  "鲁尼": {
-    "name": "鲁尼",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 193,
-    "teamMatches": 539,
-    "rate": 0.3580705009276438
-  },
-  "胡磊": {
-    "name": "胡磊",
-    "firstAppearance": "2021-10-30",
-    "totalApps": 119,
-    "teamMatches": 488,
-    "rate": 0.24385245901639344
-  },
-  "倪海": {
-    "name": "倪海",
-    "firstAppearance": "2021-08-14",
-    "totalApps": 99,
-    "teamMatches": 507,
-    "rate": 0.1952662721893491
-  },
-  "姚魏": {
-    "name": "姚魏",
-    "firstAppearance": "2023-02-11",
-    "totalApps": 106,
-    "teamMatches": 385,
-    "rate": 0.2753246753246753
-  },
-  "夏浩": {
-    "name": "夏浩",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 160,
-    "teamMatches": 539,
-    "rate": 0.29684601113172543
-  },
-  "邓涛": {
-    "name": "邓涛",
-    "firstAppearance": "2021-09-06",
-    "totalApps": 119,
-    "teamMatches": 500,
-    "rate": 0.238
-  },
-  "罗玛尼": {
-    "name": "罗玛尼",
-    "firstAppearance": "2026-05-23",
-    "totalApps": 47,
-    "teamMatches": 62,
-    "rate": 0.7580645161290323
-  },
-  "曹峰": {
-    "name": "曹峰",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 234,
-    "teamMatches": 539,
-    "rate": 0.43413729128014844
-  },
-  "季贝赢": {
-    "name": "季贝赢",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 141,
-    "teamMatches": 538,
-    "rate": 0.2620817843866171
-  },
-  "阿荣": {
-    "name": "阿荣",
-    "firstAppearance": "2023-10-11",
-    "totalApps": 57,
-    "teamMatches": 319,
-    "rate": 0.1786833855799373
-  },
-  "艾海提": {
-    "name": "艾海提",
-    "firstAppearance": "2023-11-29",
-    "totalApps": 62,
-    "teamMatches": 305,
-    "rate": 0.20327868852459016
-  },
-  "盛建中": {
-    "name": "盛建中",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 164,
-    "teamMatches": 539,
-    "rate": 0.3042671614100185
-  },
-  "陆晓巍": {
-    "name": "陆晓巍",
-    "firstAppearance": "2021-07-27",
-    "totalApps": 104,
-    "teamMatches": 512,
-    "rate": 0.203125
-  },
-  "童超": {
-    "name": "童超",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 99,
-    "teamMatches": 538,
-    "rate": 0.18401486988847585
-  },
-  "吴从宝": {
-    "name": "吴从宝",
-    "firstAppearance": "2024-06-05",
-    "totalApps": 48,
-    "teamMatches": 251,
-    "rate": 0.19123505976095617
-  },
-  "丁丁": {
-    "name": "丁丁",
-    "firstAppearance": "2026-04-16",
-    "totalApps": 30,
-    "teamMatches": 72,
-    "rate": 0.4166666666666667
-  },
-  "朱晓程": {
-    "name": "朱晓程",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 33,
-    "teamMatches": 539,
-    "rate": 0.061224489795918366
-  },
-  "刘洋": {
-    "name": "刘洋",
-    "firstAppearance": "2021-04-03",
-    "totalApps": 88,
-    "teamMatches": 532,
-    "rate": 0.16541353383458646
-  },
-  "李浩": {
-    "name": "李浩",
-    "firstAppearance": "2023-05-31",
-    "totalApps": 84,
-    "teamMatches": 355,
-    "rate": 0.23661971830985915
-  },
-  "steven li": {
-    "name": "Steven Li",
-    "firstAppearance": "2023-10-21",
-    "totalApps": 31,
-    "teamMatches": 316,
-    "rate": 0.0981012658227848
-  },
-  "赵威": {
-    "name": "赵威",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 89,
-    "teamMatches": 539,
-    "rate": 0.16512059369202226
-  },
-  "曹胜飞": {
-    "name": "曹胜飞",
-    "firstAppearance": "2024-05-29",
-    "totalApps": 51,
-    "teamMatches": 253,
-    "rate": 0.2015810276679842
-  },
-  "强尼二世": {
-    "name": "强尼二世",
-    "firstAppearance": "2022-01-29",
-    "totalApps": 62,
-    "teamMatches": 463,
-    "rate": 0.13390928725701945
-  },
-  "金建明": {
-    "name": "金建明",
-    "firstAppearance": "2021-07-17",
-    "totalApps": 77,
-    "teamMatches": 514,
-    "rate": 0.14980544747081712
-  },
-  "邱天乐": {
-    "name": "邱天乐",
-    "firstAppearance": "2024-09-21",
-    "totalApps": 35,
-    "teamMatches": 220,
-    "rate": 0.1590909090909091
-  },
-  "薛峰": {
-    "name": "薛峰",
-    "firstAppearance": "2022-07-06",
-    "totalApps": 91,
-    "teamMatches": 440,
-    "rate": 0.20681818181818182
-  },
-  "王季": {
-    "name": "王季",
-    "firstAppearance": "2021-05-01",
-    "totalApps": 118,
-    "teamMatches": 528,
-    "rate": 0.22348484848484848
-  },
-  "yeti": {
-    "name": "Yeti",
-    "firstAppearance": "2026-08-15",
-    "totalApps": 21,
-    "teamMatches": 38,
-    "rate": 0.5526315789473685
-  },
-  "彭钢": {
-    "name": "彭钢",
-    "firstAppearance": "2021-03-06",
-    "totalApps": 118,
-    "teamMatches": 536,
-    "rate": 0.22014925373134328
-  },
-  "李渊": {
-    "name": "李渊",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 108,
-    "teamMatches": 539,
-    "rate": 0.20037105751391465
-  },
-  "顾嘉树": {
-    "name": "顾嘉树",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 117,
-    "teamMatches": 539,
-    "rate": 0.21706864564007422
-  },
-  "杨坚": {
-    "name": "杨坚",
-    "firstAppearance": "2026-05-21",
-    "totalApps": 19,
-    "teamMatches": 63,
-    "rate": 0.30158730158730157
-  },
-  "孙鸣杰": {
-    "name": "孙鸣杰",
-    "firstAppearance": "2022-02-09",
-    "totalApps": 101,
-    "teamMatches": 460,
-    "rate": 0.21956521739130436
-  },
-  "刘立宇": {
-    "name": "刘立宇",
-    "firstAppearance": "2026-04-16",
-    "totalApps": 18,
-    "teamMatches": 72,
-    "rate": 0.25
-  },
-  "闵栋": {
-    "name": "闵栋",
-    "firstAppearance": "2025-01-11",
-    "totalApps": 19,
-    "teamMatches": 188,
-    "rate": 0.10106382978723404
-  },
-  "王刚": {
-    "name": "王刚",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 74,
-    "teamMatches": 539,
-    "rate": 0.137291280148423
-  },
-  "王积鹏": {
-    "name": "王积鹏",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 91,
-    "teamMatches": 538,
-    "rate": 0.1691449814126394
-  },
-  "joe": {
-    "name": "JOE",
-    "firstAppearance": "2025-06-07",
-    "totalApps": 18,
-    "teamMatches": 155,
-    "rate": 0.11612903225806452
-  },
-  "jimmy": {
-    "name": "jimmy",
-    "firstAppearance": "2022-10-19",
-    "totalApps": 46,
-    "teamMatches": 410,
-    "rate": 0.11219512195121951
-  },
-  "夏泉": {
-    "name": "夏泉",
-    "firstAppearance": "2021-03-19",
-    "totalApps": 80,
-    "teamMatches": 534,
-    "rate": 0.149812734082397
-  },
-  "阳阳阳": {
-    "name": "阳阳阳",
-    "firstAppearance": "2021-09-28",
-    "totalApps": 53,
-    "teamMatches": 496,
-    "rate": 0.10685483870967742
-  },
-  "凌晶": {
-    "name": "凌晶",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 52,
-    "teamMatches": 539,
-    "rate": 0.09647495361781076
-  },
-  "傅于": {
-    "name": "傅于",
-    "firstAppearance": "2021-03-19",
-    "totalApps": 85,
-    "teamMatches": 534,
-    "rate": 0.15917602996254682
-  },
-  "黄天翔": {
-    "name": "黄天翔",
-    "firstAppearance": "2023-09-13",
-    "totalApps": 69,
-    "teamMatches": 327,
-    "rate": 0.21100917431192662
-  },
-  "杨勇": {
-    "name": "杨勇",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 80,
-    "teamMatches": 539,
-    "rate": 0.14842300556586271
-  },
-  "陈彦孚": {
-    "name": "陈彦孚",
-    "firstAppearance": "2021-03-27",
-    "totalApps": 78,
-    "teamMatches": 533,
-    "rate": 0.14634146341463414
-  },
-  "朱艺华": {
-    "name": "朱艺华",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 74,
-    "teamMatches": 489,
-    "rate": 0.15132924335378323
-  },
-  "杨洪星": {
-    "name": "杨洪星",
-    "firstAppearance": "2022-10-15",
-    "totalApps": 73,
-    "teamMatches": 411,
-    "rate": 0.17761557177615572
-  },
-  "朱帅": {
-    "name": "朱帅",
-    "firstAppearance": "2024-09-04",
-    "totalApps": 23,
-    "teamMatches": 226,
-    "rate": 0.10176991150442478
-  },
-  "孔垂圣": {
-    "name": "孔垂圣",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 47,
-    "teamMatches": 539,
-    "rate": 0.08719851576994433
-  },
-  "谷先强": {
-    "name": "谷先强",
-    "firstAppearance": "2025-04-23",
-    "totalApps": 20,
-    "teamMatches": 167,
-    "rate": 0.11976047904191617
-  },
-  "韩猛": {
-    "name": "韩猛",
-    "firstAppearance": "2024-09-21",
-    "totalApps": 25,
-    "teamMatches": 220,
-    "rate": 0.11363636363636363
-  },
-  "张毅达": {
-    "name": "张毅达",
-    "firstAppearance": "2025-08-13",
-    "totalApps": 13,
-    "teamMatches": 137,
-    "rate": 0.0948905109489051
-  },
-  "林遥": {
-    "name": "林遥",
-    "firstAppearance": "2024-06-22",
-    "totalApps": 34,
-    "teamMatches": 246,
-    "rate": 0.13821138211382114
-  },
-  "王聪": {
-    "name": "王聪",
-    "firstAppearance": "2024-03-20",
-    "totalApps": 12,
-    "teamMatches": 273,
-    "rate": 0.04395604395604396
-  },
-  "devil": {
-    "name": "Devil",
-    "firstAppearance": "2026-05-23",
-    "totalApps": 9,
-    "teamMatches": 62,
-    "rate": 0.14516129032258066
-  },
-  "陆扬": {
-    "name": "陆扬",
-    "firstAppearance": "2021-03-06",
-    "totalApps": 54,
-    "teamMatches": 536,
-    "rate": 0.10074626865671642
-  },
-  "陈烨": {
-    "name": "陈烨",
-    "firstAppearance": "2022-01-08",
-    "totalApps": 36,
-    "teamMatches": 469,
-    "rate": 0.0767590618336887
-  },
-  "希特勒": {
-    "name": "希特勒",
-    "firstAppearance": "2023-09-27",
-    "totalApps": 46,
-    "teamMatches": 323,
-    "rate": 0.14241486068111456
-  },
-  "邱凯奇": {
-    "name": "邱凯奇",
-    "firstAppearance": "2025-03-13",
-    "totalApps": 17,
-    "teamMatches": 178,
-    "rate": 0.09550561797752809
-  },
-  "虞虎杰": {
-    "name": "虞虎杰",
-    "firstAppearance": "2021-05-28",
-    "totalApps": 51,
-    "teamMatches": 524,
-    "rate": 0.09732824427480916
-  },
-  "tony yao": {
-    "name": "Tony Yao",
-    "firstAppearance": "2023-03-11",
-    "totalApps": 48,
-    "teamMatches": 377,
-    "rate": 0.1273209549071618
-  },
-  "唐铭泽": {
-    "name": "唐铭泽",
-    "firstAppearance": "2023-10-21",
-    "totalApps": 45,
-    "teamMatches": 316,
-    "rate": 0.14240506329113925
-  },
-  "飞云": {
-    "name": "飞云",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 47,
-    "teamMatches": 538,
-    "rate": 0.08736059479553904
-  },
-  "崔光润": {
-    "name": "崔光润",
-    "firstAppearance": "2025-08-09",
-    "totalApps": 10,
-    "teamMatches": 138,
-    "rate": 0.07246376811594203
-  },
-  "赵玉明": {
-    "name": "赵玉明",
-    "firstAppearance": "2025-03-19",
-    "totalApps": 14,
-    "teamMatches": 176,
-    "rate": 0.07954545454545454
-  },
-  "段晓敏": {
-    "name": "段晓敏",
-    "firstAppearance": "2021-03-06",
-    "totalApps": 48,
-    "teamMatches": 536,
-    "rate": 0.08955223880597014
-  },
-  "金鑫": {
-    "name": "金鑫",
-    "firstAppearance": "2023-09-16",
-    "totalApps": 46,
-    "teamMatches": 326,
-    "rate": 0.1411042944785276
-  },
-  "周潍": {
-    "name": "周潍",
-    "firstAppearance": "2023-06-24",
-    "totalApps": 9,
-    "teamMatches": 349,
-    "rate": 0.025787965616045846
-  },
-  "andy": {
-    "name": "Andy",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 36,
-    "teamMatches": 539,
-    "rate": 0.06679035250463822
-  },
-  "carlo": {
-    "name": "Carlo",
-    "firstAppearance": "2026-11-12",
-    "totalApps": 7,
-    "teamMatches": 13,
-    "rate": 0.5384615384615384
-  },
-  "fm的leo": {
-    "name": "FM的Leo",
-    "firstAppearance": "2026-07-23",
-    "totalApps": 7,
-    "teamMatches": 45,
-    "rate": 0.15555555555555556
-  },
-  "fm带球小能手": {
-    "name": "FM带球小能手",
-    "firstAppearance": "2026-06-04",
-    "totalApps": 7,
-    "teamMatches": 59,
-    "rate": 0.11864406779661017
-  },
-  "九牛一羊毛": {
-    "name": "九牛一羊毛",
-    "firstAppearance": "2025-11-15",
-    "totalApps": 10,
-    "teamMatches": 111,
-    "rate": 0.09009009009009009
-  },
-  "大宝": {
-    "name": "大宝",
-    "firstAppearance": "2021-03-13",
-    "totalApps": 38,
-    "teamMatches": 535,
-    "rate": 0.07102803738317758
-  },
-  "小吴": {
-    "name": "小吴",
-    "firstAppearance": "2021-03-13",
-    "totalApps": 42,
-    "teamMatches": 535,
-    "rate": 0.07850467289719626
-  },
-  "郁壮鸿": {
-    "name": "郁壮鸿",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 39,
-    "teamMatches": 539,
-    "rate": 0.07235621521335807
-  },
-  "刘智强": {
-    "name": "刘智强",
-    "firstAppearance": "2022-10-15",
-    "totalApps": 20,
-    "teamMatches": 411,
-    "rate": 0.04866180048661801
-  },
-  "老池": {
-    "name": "老池",
-    "firstAppearance": "2024-11-02",
-    "totalApps": 7,
-    "teamMatches": 208,
-    "rate": 0.03365384615384615
-  },
-  "迪力": {
-    "name": "迪力",
-    "firstAppearance": "2024-11-02",
-    "totalApps": 13,
-    "teamMatches": 208,
-    "rate": 0.0625
-  },
-  "janus": {
-    "name": "Janus",
-    "firstAppearance": "2026-04-11",
-    "totalApps": 6,
-    "teamMatches": 73,
-    "rate": 0.0821917808219178
-  },
-  "红队德罗巴": {
-    "name": "红队德罗巴",
-    "firstAppearance": "2025-11-15",
-    "totalApps": 9,
-    "teamMatches": 111,
-    "rate": 0.08108108108108109
-  },
-  "蒋光太": {
-    "name": "蒋光太",
-    "firstAppearance": "2023-09-27",
-    "totalApps": 36,
-    "teamMatches": 323,
-    "rate": 0.11145510835913312
-  },
-  "尤登攀": {
-    "name": "尤登攀",
-    "firstAppearance": "2022-07-09",
-    "totalApps": 30,
-    "teamMatches": 439,
-    "rate": 0.0683371298405467
-  },
-  "张一君": {
-    "name": "张一君",
-    "firstAppearance": "2021-06-05",
-    "totalApps": 35,
-    "teamMatches": 523,
-    "rate": 0.06692160611854685
-  },
-  "宫磊": {
-    "name": "宫磊",
-    "firstAppearance": "2022-08-17",
-    "totalApps": 35,
-    "teamMatches": 428,
-    "rate": 0.08177570093457943
-  },
-  "王小二蛮": {
-    "name": "王小二蛮",
-    "firstAppearance": "2023-10-28",
-    "totalApps": 31,
-    "teamMatches": 314,
-    "rate": 0.09872611464968153
-  },
-  "ronnie": {
-    "name": "ronnie",
-    "firstAppearance": "2021-10-02",
-    "totalApps": 30,
-    "teamMatches": 495,
-    "rate": 0.06060606060606061
-  },
-  "徐亮": {
-    "name": "徐亮",
-    "firstAppearance": "2022-10-26",
-    "totalApps": 32,
-    "teamMatches": 408,
-    "rate": 0.0784313725490196
-  },
-  "陈国樑": {
-    "name": "陈国樑",
-    "firstAppearance": "2021-08-14",
-    "totalApps": 21,
-    "teamMatches": 507,
-    "rate": 0.04142011834319527
-  },
-  "陈之浩": {
-    "name": "陈之浩",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 31,
-    "teamMatches": 489,
-    "rate": 0.06339468302658487
-  },
-  "小汤": {
-    "name": "小汤",
-    "firstAppearance": "2026-10-13",
-    "totalApps": 5,
-    "teamMatches": 22,
-    "rate": 0.22727272727272727
-  },
-  "邓楠": {
-    "name": "邓楠",
-    "firstAppearance": "2026-09-12",
-    "totalApps": 5,
-    "teamMatches": 30,
-    "rate": 0.16666666666666666
-  },
-  "忠宝": {
-    "name": "忠宝",
-    "firstAppearance": "2026-06-04",
-    "totalApps": 5,
-    "teamMatches": 59,
-    "rate": 0.0847457627118644
-  },
-  "fm小虎": {
-    "name": "FM小虎",
-    "firstAppearance": "2026-07-23",
-    "totalApps": 5,
-    "teamMatches": 45,
-    "rate": 0.1111111111111111
-  },
-  "风": {
-    "name": "风",
-    "firstAppearance": "2026-10-17",
-    "totalApps": 5,
-    "teamMatches": 20,
-    "rate": 0.25
-  },
-  "新人汤姆": {
-    "name": "新人汤姆",
-    "firstAppearance": "2026-05-21",
-    "totalApps": 5,
-    "teamMatches": 63,
-    "rate": 0.07936507936507936
-  },
-  "曹璟": {
-    "name": "曹璟",
-    "firstAppearance": "2022-06-05",
-    "totalApps": 24,
-    "teamMatches": 449,
-    "rate": 0.053452115812917596
-  },
-  "赵超雄": {
-    "name": "赵超雄",
-    "firstAppearance": "2022-11-26",
-    "totalApps": 21,
-    "teamMatches": 399,
-    "rate": 0.05263157894736842
-  },
-  "彭飞": {
-    "name": "彭飞",
-    "firstAppearance": "2022-07-16",
-    "totalApps": 21,
-    "teamMatches": 437,
-    "rate": 0.04805491990846682
-  },
-  "jimmy楚": {
-    "name": "Jimmy楚",
-    "firstAppearance": "2023-09-13",
-    "totalApps": 26,
-    "teamMatches": 327,
-    "rate": 0.07951070336391437
-  },
-  "薛伟": {
-    "name": "薛伟",
-    "firstAppearance": "2023-08-12",
-    "totalApps": 18,
-    "teamMatches": 336,
-    "rate": 0.05357142857142857
-  },
-  "老顾": {
-    "name": "老顾",
-    "firstAppearance": "2021-10-12",
-    "totalApps": 9,
-    "teamMatches": 492,
-    "rate": 0.018292682926829267
-  },
-  "陶陶的大金链子同学": {
-    "name": "陶陶的大金链子同学",
-    "firstAppearance": "2024-01-31",
-    "totalApps": 11,
-    "teamMatches": 287,
-    "rate": 0.03832752613240418
-  },
-  "fm治国": {
-    "name": "FM治国",
-    "firstAppearance": "2026-05-21",
-    "totalApps": 4,
-    "teamMatches": 63,
-    "rate": 0.06349206349206349
-  },
-  "fm阿虎的男友": {
-    "name": "FM阿虎的男友",
-    "firstAppearance": "2026-07-23",
-    "totalApps": 4,
-    "teamMatches": 45,
-    "rate": 0.08888888888888889
-  },
-  "张杰": {
-    "name": "张杰",
-    "firstAppearance": "2025-04-09",
-    "totalApps": 6,
-    "teamMatches": 171,
-    "rate": 0.03508771929824561
-  },
-  "6号uu": {
-    "name": "6号UU",
-    "firstAppearance": "2025-11-29",
-    "totalApps": 6,
-    "teamMatches": 107,
-    "rate": 0.056074766355140186
-  },
-  "江江": {
-    "name": "江江",
-    "firstAppearance": "2024-06-22",
-    "totalApps": 18,
-    "teamMatches": 246,
-    "rate": 0.07317073170731707
-  },
-  "赵敏": {
-    "name": "赵敏",
-    "firstAppearance": "2021-05-15",
-    "totalApps": 17,
-    "teamMatches": 526,
-    "rate": 0.03231939163498099
-  },
-  "孙海平": {
-    "name": "孙海平",
-    "firstAppearance": "2025-11-22",
-    "totalApps": 4,
-    "teamMatches": 109,
-    "rate": 0.03669724770642202
-  },
-  "王文旭": {
-    "name": "王文旭",
-    "firstAppearance": "2024-03-02",
-    "totalApps": 12,
-    "teamMatches": 279,
-    "rate": 0.043010752688172046
-  },
-  "张卫": {
-    "name": "张卫",
-    "firstAppearance": "2025-11-15",
-    "totalApps": 7,
-    "teamMatches": 111,
-    "rate": 0.06306306306306306
-  },
-  "辛巴": {
-    "name": "辛巴",
-    "firstAppearance": "2023-02-25",
-    "totalApps": 5,
-    "teamMatches": 381,
-    "rate": 0.013123359580052493
-  },
-  "琅琊阁": {
-    "name": "琅琊阁",
-    "firstAppearance": "2022-01-12",
-    "totalApps": 20,
-    "teamMatches": 468,
-    "rate": 0.042735042735042736
-  },
-  "fm的will": {
-    "name": "FM的WILL",
-    "firstAppearance": "2026-11-12",
-    "totalApps": 3,
-    "teamMatches": 13,
-    "rate": 0.23076923076923078
-  },
-  "carlo的韩国朋友": {
-    "name": "Carlo的韩国朋友",
-    "firstAppearance": "2026-11-19",
-    "totalApps": 3,
-    "teamMatches": 11,
-    "rate": 0.2727272727272727
-  },
-  "李铸澎": {
-    "name": "李铸澎",
-    "firstAppearance": "2026-10-31",
-    "totalApps": 3,
-    "teamMatches": 16,
-    "rate": 0.1875
-  },
-  "noot速度很快的边后卫": {
-    "name": "noot速度很快的边后卫",
-    "firstAppearance": "2026-10-10",
-    "totalApps": 3,
-    "teamMatches": 23,
-    "rate": 0.13043478260869565
-  },
-  "陈晋一": {
-    "name": "陈晋一",
-    "firstAppearance": "2025-11-12",
-    "totalApps": 5,
-    "teamMatches": 112,
-    "rate": 0.044642857142857144
-  },
-  "王俊琦": {
-    "name": "王俊琦",
-    "firstAppearance": "2022-10-19",
-    "totalApps": 18,
-    "teamMatches": 410,
-    "rate": 0.04390243902439024
-  },
-  "贝毅": {
-    "name": "贝毅",
-    "firstAppearance": "2023-06-10",
-    "totalApps": 18,
-    "teamMatches": 352,
-    "rate": 0.05113636363636364
-  },
-  "王伟杰": {
-    "name": "王伟杰",
-    "firstAppearance": "2023-04-19",
-    "totalApps": 6,
-    "teamMatches": 366,
-    "rate": 0.01639344262295082
-  },
-  "王新尧": {
-    "name": "王新尧",
-    "firstAppearance": "2023-10-28",
-    "totalApps": 17,
-    "teamMatches": 314,
-    "rate": 0.054140127388535034
-  },
-  "养乐多": {
-    "name": "养乐多",
-    "firstAppearance": "2024-06-15",
-    "totalApps": 5,
-    "teamMatches": 248,
-    "rate": 0.020161290322580645
-  },
-  "伊特": {
-    "name": "伊特",
-    "firstAppearance": "2025-01-11",
-    "totalApps": 3,
-    "teamMatches": 188,
-    "rate": 0.015957446808510637
-  },
-  "kaka": {
-    "name": "KAKA",
-    "firstAppearance": "2025-03-13",
-    "totalApps": 5,
-    "teamMatches": 178,
-    "rate": 0.028089887640449437
-  },
-  "艾麦提": {
-    "name": "艾麦提",
-    "firstAppearance": "2023-11-29",
-    "totalApps": 7,
-    "teamMatches": 305,
-    "rate": 0.022950819672131147
-  },
-  "主演": {
-    "name": "主演",
-    "firstAppearance": "2023-10-28",
-    "totalApps": 13,
-    "teamMatches": 314,
-    "rate": 0.041401273885350316
-  },
-  "张琦": {
-    "name": "张琦",
-    "firstAppearance": "2026-10-24",
-    "totalApps": 2,
-    "teamMatches": 18,
-    "rate": 0.1111111111111111
-  },
-  "闵栋的戴眼镜边后卫": {
-    "name": "闵栋的戴眼镜边后卫",
-    "firstAppearance": "2026-11-26",
-    "totalApps": 2,
-    "teamMatches": 9,
-    "rate": 0.2222222222222222
-  },
-  "闵栋的梳辫子胖朋友": {
-    "name": "闵栋的梳辫子胖朋友",
-    "firstAppearance": "2026-11-26",
-    "totalApps": 2,
-    "teamMatches": 9,
-    "rate": 0.2222222222222222
-  },
-  "闵栋的蓝色短裤壮小伙": {
-    "name": "闵栋的蓝色短裤壮小伙",
-    "firstAppearance": "2026-11-26",
-    "totalApps": 2,
-    "teamMatches": 9,
-    "rate": 0.2222222222222222
-  },
-  "闵栋的朋友18号卡塞米罗": {
-    "name": "闵栋的朋友18号卡塞米罗",
-    "firstAppearance": "2026-11-26",
-    "totalApps": 2,
-    "teamMatches": 9,
-    "rate": 0.2222222222222222
-  },
-  "俞彥": {
-    "name": "俞彥",
-    "firstAppearance": "2026-10-24",
-    "totalApps": 2,
-    "teamMatches": 18,
-    "rate": 0.1111111111111111
-  },
-  "王子辰": {
-    "name": "王子辰",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 2,
-    "teamMatches": 8,
-    "rate": 0.25
-  },
-  "石晔": {
-    "name": "石晔",
-    "firstAppearance": "2026-06-18",
-    "totalApps": 2,
-    "teamMatches": 55,
-    "rate": 0.03636363636363636
-  },
-  "薛锦涛": {
-    "name": "薛锦涛",
-    "firstAppearance": "2026-10-22",
-    "totalApps": 2,
-    "teamMatches": 19,
-    "rate": 0.10526315789473684
-  },
-  "散客：梁志鹏": {
-    "name": "散客：梁志鹏",
-    "firstAppearance": "2026-04-18",
-    "totalApps": 2,
-    "teamMatches": 71,
-    "rate": 0.028169014084507043
-  },
-  "江帆": {
-    "name": "江帆",
-    "firstAppearance": "2026-10-15",
-    "totalApps": 2,
-    "teamMatches": 21,
-    "rate": 0.09523809523809523
-  },
-  "陈子涵": {
-    "name": "陈子涵",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 2,
-    "teamMatches": 24,
-    "rate": 0.08333333333333333
-  },
-  "david": {
-    "name": "DAVID",
-    "firstAppearance": "2026-11-07",
-    "totalApps": 2,
-    "teamMatches": 14,
-    "rate": 0.14285714285714285
-  },
-  "追梦花花": {
-    "name": "追梦花花",
-    "firstAppearance": "2026-10-15",
-    "totalApps": 2,
-    "teamMatches": 21,
-    "rate": 0.09523809523809523
-  },
-  "十三信徒": {
-    "name": "十三信徒",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 2,
-    "teamMatches": 24,
-    "rate": 0.08333333333333333
-  },
-  "郭子瑞": {
-    "name": "郭子瑞",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 2,
-    "teamMatches": 24,
-    "rate": 0.08333333333333333
-  },
-  "门将小马达": {
-    "name": "门将小马达",
-    "firstAppearance": "2026-09-17",
-    "totalApps": 2,
-    "teamMatches": 29,
-    "rate": 0.06896551724137931
-  },
-  "戴胜华": {
-    "name": "戴胜华",
-    "firstAppearance": "2026-08-13",
-    "totalApps": 2,
-    "teamMatches": 39,
-    "rate": 0.05128205128205128
-  },
-  "forza milan": {
-    "name": "Forza Milan",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 2,
-    "teamMatches": 24,
-    "rate": 0.08333333333333333
-  },
-  "dean": {
-    "name": "DEAN",
-    "firstAppearance": "2026-10-10",
-    "totalApps": 2,
-    "teamMatches": 23,
-    "rate": 0.08695652173913043
-  },
-  "梁琦": {
-    "name": "梁琦",
-    "firstAppearance": "2026-10-10",
-    "totalApps": 2,
-    "teamMatches": 23,
-    "rate": 0.08695652173913043
-  },
-  "张浩": {
-    "name": "张浩",
-    "firstAppearance": "2026-08-15",
-    "totalApps": 2,
-    "teamMatches": 38,
-    "rate": 0.05263157894736842
-  },
-  "热木": {
-    "name": "热木",
-    "firstAppearance": "2026-07-04",
-    "totalApps": 2,
-    "teamMatches": 50,
-    "rate": 0.04
-  },
-  "julien": {
-    "name": "Julien",
-    "firstAppearance": "2026-07-09",
-    "totalApps": 2,
-    "teamMatches": 49,
-    "rate": 0.04081632653061224
-  },
-  "低调也是奢华": {
-    "name": "低调也是奢华",
-    "firstAppearance": "2026-05-16",
-    "totalApps": 2,
-    "teamMatches": 64,
-    "rate": 0.03125
-  },
-  "薛超": {
-    "name": "薛超",
-    "firstAppearance": "2021-07-20",
-    "totalApps": 12,
-    "teamMatches": 513,
-    "rate": 0.023391812865497075
-  },
-  "陈云伟": {
-    "name": "陈云伟",
-    "firstAppearance": "2023-12-30",
-    "totalApps": 6,
-    "teamMatches": 296,
-    "rate": 0.02027027027027027
-  },
-  "gary": {
-    "name": "gary",
-    "firstAppearance": "2021-08-07",
-    "totalApps": 11,
-    "teamMatches": 509,
-    "rate": 0.021611001964636542
-  },
-  "冯强": {
-    "name": "冯强",
-    "firstAppearance": "2022-01-22",
-    "totalApps": 11,
-    "teamMatches": 465,
-    "rate": 0.023655913978494623
-  },
-  "胡亚峰": {
-    "name": "胡亚峰",
-    "firstAppearance": "2023-03-01",
-    "totalApps": 6,
-    "teamMatches": 380,
-    "rate": 0.015789473684210527
-  },
-  "孟亮": {
-    "name": "孟亮",
-    "firstAppearance": "2021-11-03",
-    "totalApps": 8,
-    "teamMatches": 487,
-    "rate": 0.01642710472279261
-  },
-  "小姜": {
-    "name": "小姜",
-    "firstAppearance": "2023-06-21",
-    "totalApps": 8,
-    "teamMatches": 350,
-    "rate": 0.022857142857142857
-  },
-  "tommy": {
-    "name": "Tommy",
-    "firstAppearance": "2021-08-31",
-    "totalApps": 10,
-    "teamMatches": 502,
-    "rate": 0.0199203187250996
-  },
-  "万佳和": {
-    "name": "万佳和",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 10,
-    "teamMatches": 489,
-    "rate": 0.02044989775051125
-  },
-  "孙茂华": {
-    "name": "孙茂华",
-    "firstAppearance": "2024-06-01",
-    "totalApps": 10,
-    "teamMatches": 252,
-    "rate": 0.03968253968253968
-  },
-  "范君麟": {
-    "name": "范君麟",
-    "firstAppearance": "2025-05-24",
-    "totalApps": 2,
-    "teamMatches": 159,
-    "rate": 0.012578616352201259
-  },
-  "萨拉木": {
-    "name": "萨拉木",
-    "firstAppearance": "2025-05-14",
-    "totalApps": 2,
-    "teamMatches": 162,
-    "rate": 0.012345679012345678
-  },
-  "老刘队": {
-    "name": "老刘队",
-    "firstAppearance": "2025-05-10",
-    "totalApps": 2,
-    "teamMatches": 163,
-    "rate": 0.012269938650306749
-  },
-  "ablat": {
-    "name": "ablat",
-    "firstAppearance": "2025-05-07",
-    "totalApps": 3,
-    "teamMatches": 164,
-    "rate": 0.018292682926829267
-  },
-  "陆超": {
-    "name": "陆超",
-    "firstAppearance": "2025-11-05",
-    "totalApps": 3,
-    "teamMatches": 114,
-    "rate": 0.02631578947368421
-  },
-  "thirty": {
-    "name": "Thirty",
-    "firstAppearance": "2023-11-15",
-    "totalApps": 7,
-    "teamMatches": 309,
-    "rate": 0.022653721682847898
-  },
-  "洪斌": {
-    "name": "洪斌",
-    "firstAppearance": "2021-08-17",
-    "totalApps": 9,
-    "teamMatches": 506,
-    "rate": 0.017786561264822136
-  },
-  "薛峰朋友": {
-    "name": "薛峰朋友",
-    "firstAppearance": "2023-12-13",
-    "totalApps": 9,
-    "teamMatches": 301,
-    "rate": 0.029900332225913623
-  },
-  "蒋家平": {
-    "name": "蒋家平",
-    "firstAppearance": "2023-05-13",
-    "totalApps": 9,
-    "teamMatches": 359,
-    "rate": 0.025069637883008356
-  },
-  "eliot": {
-    "name": "Eliot",
-    "firstAppearance": "2023-07-01",
-    "totalApps": 3,
-    "teamMatches": 347,
-    "rate": 0.008645533141210375
-  },
-  "ynuo": {
-    "name": "YNUO",
-    "firstAppearance": "2024-12-14",
-    "totalApps": 4,
-    "teamMatches": 196,
-    "rate": 0.02040816326530612
-  },
-  "ray": {
-    "name": "Ray",
-    "firstAppearance": "2021-03-19",
-    "totalApps": 8,
-    "teamMatches": 534,
-    "rate": 0.0149812734082397
-  },
-  "李伟": {
-    "name": "李伟",
-    "firstAppearance": "2021-03-19",
-    "totalApps": 8,
-    "teamMatches": 534,
-    "rate": 0.0149812734082397
-  },
-  "林蔚": {
-    "name": "林蔚",
-    "firstAppearance": "2023-10-28",
-    "totalApps": 8,
-    "teamMatches": 314,
-    "rate": 0.025477707006369428
-  },
-  "林君瑞": {
-    "name": "林君瑞",
-    "firstAppearance": "2024-09-21",
-    "totalApps": 2,
-    "teamMatches": 220,
-    "rate": 0.00909090909090909
-  },
-  "秦大夫": {
-    "name": "秦大夫",
-    "firstAppearance": "2024-09-21",
-    "totalApps": 7,
-    "teamMatches": 220,
-    "rate": 0.031818181818181815
-  },
-  "李俊": {
-    "name": "李俊",
-    "firstAppearance": "2021-03-06",
-    "totalApps": 7,
-    "teamMatches": 536,
-    "rate": 0.013059701492537313
-  },
-  "王琪": {
-    "name": "王琪",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 7,
-    "teamMatches": 489,
-    "rate": 0.014314928425357873
-  },
-  "sky": {
-    "name": "sky",
-    "firstAppearance": "2021-11-10",
-    "totalApps": 7,
-    "teamMatches": 485,
-    "rate": 0.01443298969072165
-  },
-  "老吴队的矮个子边后卫": {
-    "name": "老吴队的矮个子边后卫",
-    "firstAppearance": "2026-12-27",
-    "totalApps": 1,
-    "teamMatches": 1,
-    "rate": 1.0
-  },
-  "散客tony": {
-    "name": "散客TONY",
-    "firstAppearance": "2026-12-17",
-    "totalApps": 1,
-    "teamMatches": 3,
-    "rate": 0.3333333333333333
-  },
-  "闵栋的白色队中锋": {
-    "name": "闵栋的白色队中锋",
-    "firstAppearance": "2026-12-10",
-    "totalApps": 1,
-    "teamMatches": 5,
-    "rate": 0.2
-  },
-  "闵栋的白色队米色衣服": {
-    "name": "闵栋的白色队米色衣服",
-    "firstAppearance": "2026-12-10",
-    "totalApps": 1,
-    "teamMatches": 5,
-    "rate": 0.2
-  },
-  "闵栋的白色队41号rice": {
-    "name": "闵栋的白色队41号rice",
-    "firstAppearance": "2026-12-10",
-    "totalApps": 1,
-    "teamMatches": 5,
-    "rate": 0.2
-  },
-  "yeti的朋友": {
-    "name": "Yeti的朋友",
-    "firstAppearance": "2026-12-12",
-    "totalApps": 1,
-    "teamMatches": 4,
-    "rate": 0.25
-  },
-  "朱懿": {
-    "name": "朱懿",
-    "firstAppearance": "2026-12-12",
-    "totalApps": 1,
-    "teamMatches": 4,
-    "rate": 0.25
-  },
-  "noot的朋友hang": {
-    "name": "noot的朋友hang",
-    "firstAppearance": "2026-10-24",
-    "totalApps": 1,
-    "teamMatches": 18,
-    "rate": 0.05555555555555555
-  },
-  "滕若晖": {
-    "name": "滕若晖",
-    "firstAppearance": "2026-10-24",
-    "totalApps": 1,
-    "teamMatches": 18,
-    "rate": 0.05555555555555555
-  },
-  "薛锦涛的游泳教练朋友": {
-    "name": "薛锦涛的游泳教练朋友",
-    "firstAppearance": "2026-12-03",
-    "totalApps": 1,
-    "teamMatches": 7,
-    "rate": 0.14285714285714285
-  },
-  "joe的朋友": {
-    "name": "JOE的朋友",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "鹏鹏朋友：瘦瘦边后卫": {
-    "name": "鹏鹏朋友：瘦瘦边后卫",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "鹏鹏朋友：非常好的中卫": {
-    "name": "鹏鹏朋友：非常好的中卫",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "鹏鹏朋友：10号胖嘟嘟的中锋": {
-    "name": "鹏鹏朋友：10号胖嘟嘟的中锋",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "鹏鹏朋友：黄色边后卫": {
-    "name": "鹏鹏朋友：黄色边后卫",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "鹏鹏朋友：紫色边后卫": {
-    "name": "鹏鹏朋友：紫色边后卫",
-    "firstAppearance": "2026-11-28",
-    "totalApps": 1,
-    "teamMatches": 8,
-    "rate": 0.125
-  },
-  "散客摔断胳膊的徐": {
-    "name": "散客摔断胳膊的徐",
-    "firstAppearance": "2026-11-07",
-    "totalApps": 1,
-    "teamMatches": 14,
-    "rate": 0.07142857142857142
-  },
-  "孙冬": {
-    "name": "孙冬",
-    "firstAppearance": "2026-11-19",
-    "totalApps": 1,
-    "teamMatches": 11,
-    "rate": 0.09090909090909091
-  },
-  "罗旭": {
-    "name": "罗旭",
-    "firstAppearance": "2026-11-19",
-    "totalApps": 1,
-    "teamMatches": 11,
-    "rate": 0.09090909090909091
-  },
-  "richard沈": {
-    "name": "Richard沈",
-    "firstAppearance": "2026-11-19",
-    "totalApps": 1,
-    "teamMatches": 11,
-    "rate": 0.09090909090909091
-  },
-  "fm的蓝色3号": {
-    "name": "FM的蓝色3号",
-    "firstAppearance": "2026-11-19",
-    "totalApps": 1,
-    "teamMatches": 11,
-    "rate": 0.09090909090909091
-  },
-  "ace队伍的高个眼睛中卫": {
-    "name": "ACE队伍的高个眼睛中卫",
-    "firstAppearance": "2026-11-14",
-    "totalApps": 1,
-    "teamMatches": 12,
-    "rate": 0.08333333333333333
-  },
-  "ace本尊": {
-    "name": "ACE本尊",
-    "firstAppearance": "2026-11-14",
-    "totalApps": 1,
-    "teamMatches": 12,
-    "rate": 0.08333333333333333
-  },
-  "ace队伍的门将": {
-    "name": "ACE队伍的门将",
-    "firstAppearance": "2026-11-14",
-    "totalApps": 1,
-    "teamMatches": 12,
-    "rate": 0.08333333333333333
-  },
-  "fm的胖嘟嘟边后卫": {
-    "name": "FM的胖嘟嘟边后卫",
-    "firstAppearance": "2026-10-29",
-    "totalApps": 1,
-    "teamMatches": 17,
-    "rate": 0.058823529411764705
-  },
-  "fm的在吃减肥药的小伙": {
-    "name": "FM的在吃减肥药的小伙",
-    "firstAppearance": "2026-10-29",
-    "totalApps": 1,
-    "teamMatches": 17,
-    "rate": 0.058823529411764705
-  },
-  "fm瘦瘦的斯文小伙": {
-    "name": "FM瘦瘦的斯文小伙",
-    "firstAppearance": "2026-10-29",
-    "totalApps": 1,
-    "teamMatches": 17,
-    "rate": 0.058823529411764705
-  },
-  "散客sam": {
-    "name": "散客sam",
-    "firstAppearance": "2026-10-31",
-    "totalApps": 1,
-    "teamMatches": 16,
-    "rate": 0.0625
-  },
-  "姆巴佩的朋友莫德里奇": {
-    "name": "姆巴佩的朋友莫德里奇",
-    "firstAppearance": "2026-10-31",
-    "totalApps": 1,
-    "teamMatches": 16,
-    "rate": 0.0625
-  },
-  "王书哲": {
-    "name": "王书哲",
-    "firstAppearance": "2026-10-22",
-    "totalApps": 1,
-    "teamMatches": 19,
-    "rate": 0.05263157894736842
-  },
-  "戴眼镜的杨队队友": {
-    "name": "戴眼镜的杨队队友",
-    "firstAppearance": "2026-06-18",
-    "totalApps": 1,
-    "teamMatches": 55,
-    "rate": 0.01818181818181818
-  },
-  "戴帽子的杨队队友": {
-    "name": "戴帽子的杨队队友",
-    "firstAppearance": "2026-06-18",
-    "totalApps": 1,
-    "teamMatches": 55,
-    "rate": 0.01818181818181818
-  },
-  "叫国庆的杨队队友": {
-    "name": "叫国庆的杨队队友",
-    "firstAppearance": "2026-06-18",
-    "totalApps": 1,
-    "teamMatches": 55,
-    "rate": 0.01818181818181818
-  },
-  "陈汉武": {
-    "name": "陈汉武",
-    "firstAppearance": "2026-09-19",
-    "totalApps": 1,
-    "teamMatches": 28,
-    "rate": 0.03571428571428571
-  },
-  "王欣": {
-    "name": "王欣",
-    "firstAppearance": "2026-09-19",
-    "totalApps": 1,
-    "teamMatches": 28,
-    "rate": 0.03571428571428571
-  },
-  "新人：昂": {
-    "name": "新人：昂",
-    "firstAppearance": "2026-09-19",
-    "totalApps": 1,
-    "teamMatches": 28,
-    "rate": 0.03571428571428571
-  },
-  "正能量jack": {
-    "name": "正能量JACK",
-    "firstAppearance": "2026-09-26",
-    "totalApps": 1,
-    "teamMatches": 25,
-    "rate": 0.04
-  },
-  "王春": {
-    "name": "王春",
-    "firstAppearance": "2026-09-26",
-    "totalApps": 1,
-    "teamMatches": 25,
-    "rate": 0.04
-  },
-  "王琦": {
-    "name": "王琦",
-    "firstAppearance": "2026-10-17",
-    "totalApps": 1,
-    "teamMatches": 20,
-    "rate": 0.05
-  },
-  "lucas球棍": {
-    "name": "Lucas球棍",
-    "firstAppearance": "2026-10-13",
-    "totalApps": 1,
-    "teamMatches": 22,
-    "rate": 0.045454545454545456
-  },
-  "桃桃": {
-    "name": "桃桃",
-    "firstAppearance": "2026-10-13",
-    "totalApps": 1,
-    "teamMatches": 22,
-    "rate": 0.045454545454545456
-  },
-  "尤文7号": {
-    "name": "尤文7号",
-    "firstAppearance": "2026-10-13",
-    "totalApps": 1,
-    "teamMatches": 22,
-    "rate": 0.045454545454545456
-  },
-  "paul球棍": {
-    "name": "Paul球棍",
-    "firstAppearance": "2026-10-13",
-    "totalApps": 1,
-    "teamMatches": 22,
-    "rate": 0.045454545454545456
-  },
-  "st": {
-    "name": "ST",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 1,
-    "teamMatches": 24,
-    "rate": 0.041666666666666664
-  },
-  "豌豆": {
-    "name": "豌豆",
-    "firstAppearance": "2026-10-08",
-    "totalApps": 1,
-    "teamMatches": 24,
-    "rate": 0.041666666666666664
-  },
-  "老朱的10号朋友": {
-    "name": "老朱的10号朋友",
-    "firstAppearance": "2026-10-10",
-    "totalApps": 1,
-    "teamMatches": 23,
-    "rate": 0.043478260869565216
-  },
-  "丁丁的胖嘟嘟的朋友": {
-    "name": "丁丁的胖嘟嘟的朋友",
-    "firstAppearance": "2026-10-10",
-    "totalApps": 1,
-    "teamMatches": 23,
-    "rate": 0.043478260869565216
-  },
-  "刘洋的边锋朋友": {
-    "name": "刘洋的边锋朋友",
-    "firstAppearance": "2026-08-20",
-    "totalApps": 1,
-    "teamMatches": 37,
-    "rate": 0.02702702702702703
-  },
-  "王会长推荐的吴姓留辫子的": {
-    "name": "王会长推荐的吴姓留辫子的",
-    "firstAppearance": "2026-08-20",
-    "totalApps": 1,
-    "teamMatches": 37,
-    "rate": 0.02702702702702703
-  },
-  "fm门将小能手": {
-    "name": "FM门将小能手",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "散客：小李1": {
-    "name": "散客：小李1",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "散客：小李2": {
-    "name": "散客：小李2",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "散客：小李3": {
-    "name": "散客：小李3",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "东北大高个": {
-    "name": "东北大高个",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "散客：小李11": {
-    "name": "散客：小李11",
-    "firstAppearance": "2026-08-27",
-    "totalApps": 1,
-    "teamMatches": 35,
-    "rate": 0.02857142857142857
-  },
-  "宋很劳累": {
-    "name": "宋很劳累",
-    "firstAppearance": "2026-09-05",
-    "totalApps": 1,
-    "teamMatches": 32,
-    "rate": 0.03125
-  },
-  "孙云柯的中行后卫": {
-    "name": "孙云柯的中行后卫",
-    "firstAppearance": "2026-08-29",
-    "totalApps": 1,
-    "teamMatches": 34,
-    "rate": 0.029411764705882353
-  },
-  "旅游的老外": {
-    "name": "旅游的老外",
-    "firstAppearance": "2026-04-09",
-    "totalApps": 1,
-    "teamMatches": 74,
-    "rate": 0.013513513513513514
-  },
-  "西1-后腰": {
-    "name": "西1-后腰",
-    "firstAppearance": "2026-07-30",
-    "totalApps": 1,
-    "teamMatches": 43,
-    "rate": 0.023255813953488372
-  },
-  "女足": {
-    "name": "女足",
-    "firstAppearance": "2026-06-06",
-    "totalApps": 1,
-    "teamMatches": 58,
-    "rate": 0.017241379310344827
-  },
-  "胖伊朗人": {
-    "name": "胖伊朗人",
-    "firstAppearance": "2026-02-28",
-    "totalApps": 1,
-    "teamMatches": 84,
-    "rate": 0.011904761904761904
-  },
-  "散客很壮的矮小伙": {
-    "name": "散客很壮的矮小伙",
-    "firstAppearance": "2026-04-25",
-    "totalApps": 1,
-    "teamMatches": 70,
-    "rate": 0.014285714285714285
-  },
-  "瘦伊朗人": {
-    "name": "瘦伊朗人",
-    "firstAppearance": "2026-02-28",
-    "totalApps": 1,
-    "teamMatches": 84,
-    "rate": 0.011904761904761904
-  },
-  "王会长介绍的矮个眼镜": {
-    "name": "王会长介绍的矮个眼镜",
-    "firstAppearance": "2026-01-31",
-    "totalApps": 1,
-    "teamMatches": 89,
-    "rate": 0.011235955056179775
-  },
-  "hank": {
-    "name": "hank",
-    "firstAppearance": "2026-03-14",
-    "totalApps": 1,
-    "teamMatches": 81,
-    "rate": 0.012345679012345678
-  },
-  "个子高的中行13号": {
-    "name": "个子高的中行13号",
-    "firstAppearance": "2026-08-08",
-    "totalApps": 1,
-    "teamMatches": 40,
-    "rate": 0.025
-  },
-  "fm很瘦的边锋": {
-    "name": "FM很瘦的边锋",
-    "firstAppearance": "2026-07-23",
-    "totalApps": 1,
-    "teamMatches": 45,
-    "rate": 0.022222222222222223
-  },
-  "age左边后卫": {
-    "name": "AGE左边后卫",
-    "firstAppearance": "2026-07-16",
-    "totalApps": 1,
-    "teamMatches": 47,
-    "rate": 0.02127659574468085
-  },
-  "德保罗": {
-    "name": "德保罗",
-    "firstAppearance": "2026-07-11",
-    "totalApps": 1,
-    "teamMatches": 48,
-    "rate": 0.020833333333333332
-  },
-  "孙浩宇": {
-    "name": "孙浩宇",
-    "firstAppearance": "2026-05-28",
-    "totalApps": 1,
-    "teamMatches": 61,
-    "rate": 0.01639344262295082
-  },
-  "kk的朋友：洋葱头": {
-    "name": "Kk的朋友：洋葱头",
-    "firstAppearance": "2026-03-28",
-    "totalApps": 1,
-    "teamMatches": 77,
-    "rate": 0.012987012987012988
-  },
-  "kk的朋友：刚刚": {
-    "name": "Kk的朋友：刚刚",
-    "firstAppearance": "2026-03-28",
-    "totalApps": 1,
-    "teamMatches": 77,
-    "rate": 0.012987012987012988
-  },
-  "强仔": {
-    "name": "强仔",
-    "firstAppearance": "2026-03-19",
-    "totalApps": 1,
-    "teamMatches": 80,
-    "rate": 0.0125
-  },
-  "散客中卫28号": {
-    "name": "散客中卫28号",
-    "firstAppearance": "2026-02-28",
-    "totalApps": 1,
-    "teamMatches": 84,
-    "rate": 0.011904761904761904
-  },
-  "吴能的中卫朋友": {
-    "name": "吴能的中卫朋友",
-    "firstAppearance": "2026-02-07",
-    "totalApps": 1,
-    "teamMatches": 87,
-    "rate": 0.011494252873563218
-  },
-  "吴能儿子的同学": {
-    "name": "吴能儿子的同学",
-    "firstAppearance": "2026-01-24",
-    "totalApps": 1,
-    "teamMatches": 91,
-    "rate": 0.01098901098901099
-  },
-  "散客个子不高的边路球员": {
-    "name": "散客个子不高的边路球员",
-    "firstAppearance": "2026-01-24",
-    "totalApps": 1,
-    "teamMatches": 91,
-    "rate": 0.01098901098901099
-  },
-  "个子高一点的散客": {
-    "name": "个子高一点的散客",
-    "firstAppearance": "2026-01-24",
-    "totalApps": 1,
-    "teamMatches": 91,
-    "rate": 0.01098901098901099
-  },
-  "花蝴蝶": {
-    "name": "花蝴蝶",
-    "firstAppearance": "2026-02-07",
-    "totalApps": 1,
-    "teamMatches": 87,
-    "rate": 0.011494252873563218
-  },
-  "snake的新疆同事": {
-    "name": "snake的新疆同事",
-    "firstAppearance": "2026-02-28",
-    "totalApps": 1,
-    "teamMatches": 84,
-    "rate": 0.011904761904761904
-  },
-  "散客灰机": {
-    "name": "散客灰机",
-    "firstAppearance": "2026-03-07",
-    "totalApps": 1,
-    "teamMatches": 83,
-    "rate": 0.012048192771084338
-  },
-  "冯妇队的很闷的申花": {
-    "name": "冯妇队的很闷的申花",
-    "firstAppearance": "2026-04-09",
-    "totalApps": 1,
-    "teamMatches": 74,
-    "rate": 0.013513513513513514
-  },
-  "老吴儿子的大学同学": {
-    "name": "老吴儿子的大学同学",
-    "firstAppearance": "2026-08-15",
-    "totalApps": 1,
-    "teamMatches": 38,
-    "rate": 0.02631578947368421
-  },
-  "bob-w": {
-    "name": "BOB-W",
-    "firstAppearance": "2026-08-08",
-    "totalApps": 1,
-    "teamMatches": 40,
-    "rate": 0.025
-  },
-  "散客：鲍东明": {
-    "name": "散客：鲍东明",
-    "firstAppearance": "2026-07-04",
-    "totalApps": 1,
-    "teamMatches": 50,
-    "rate": 0.02
-  },
-  "fm很壮的后腰": {
-    "name": "FM很壮的后腰",
-    "firstAppearance": "2026-07-30",
-    "totalApps": 1,
-    "teamMatches": 43,
-    "rate": 0.023255813953488372
-  },
-  "西2-边锋": {
-    "name": "西2-边锋",
-    "firstAppearance": "2026-07-30",
-    "totalApps": 1,
-    "teamMatches": 43,
-    "rate": 0.023255813953488372
-  },
-  "陈白露": {
-    "name": "陈白露",
-    "firstAppearance": "2026-08-01",
-    "totalApps": 1,
-    "teamMatches": 42,
-    "rate": 0.023809523809523808
-  },
-  "王会长介绍来的不会踢的胖子": {
-    "name": "王会长介绍来的不会踢的胖子",
-    "firstAppearance": "2026-08-01",
-    "totalApps": 1,
-    "teamMatches": 42,
-    "rate": 0.023809523809523808
-  },
-  "ace队的小个子中场": {
-    "name": "ACE队的小个子中场",
-    "firstAppearance": "2026-08-01",
-    "totalApps": 1,
-    "teamMatches": 42,
-    "rate": 0.023809523809523808
-  },
-  "天乐的朋友": {
-    "name": "天乐的朋友",
-    "firstAppearance": "2026-08-01",
-    "totalApps": 1,
-    "teamMatches": 42,
-    "rate": 0.023809523809523808
-  },
-  "vasilii": {
-    "name": "vasilii",
-    "firstAppearance": "2026-07-25",
-    "totalApps": 1,
-    "teamMatches": 44,
-    "rate": 0.022727272727272728
-  },
-  "樊行长": {
-    "name": "樊行长",
-    "firstAppearance": "2026-07-25",
-    "totalApps": 1,
-    "teamMatches": 44,
-    "rate": 0.022727272727272728
-  },
-  "林与森": {
-    "name": "林与森",
-    "firstAppearance": "2026-07-25",
-    "totalApps": 1,
-    "teamMatches": 44,
-    "rate": 0.022727272727272728
-  },
-  "age小个子眼镜边锋": {
-    "name": "AGE小个子眼镜边锋",
-    "firstAppearance": "2026-07-16",
-    "totalApps": 1,
-    "teamMatches": 47,
-    "rate": 0.02127659574468085
-  },
-  "age高个子后腰": {
-    "name": "AGE高个子后腰",
-    "firstAppearance": "2026-07-16",
-    "totalApps": 1,
-    "teamMatches": 47,
-    "rate": 0.02127659574468085
-  },
-  "age黄毛": {
-    "name": "AGE黄毛",
-    "firstAppearance": "2026-07-16",
-    "totalApps": 1,
-    "teamMatches": 47,
-    "rate": 0.02127659574468085
-  },
-  "个子高踢边后卫的山河": {
-    "name": "个子高踢边后卫的山河",
-    "firstAppearance": "2026-07-11",
-    "totalApps": 1,
-    "teamMatches": 48,
-    "rate": 0.020833333333333332
-  },
-  "devil的朋友7号老哥": {
-    "name": "Devil的朋友7号老哥",
-    "firstAppearance": "2026-07-11",
-    "totalApps": 1,
-    "teamMatches": 48,
-    "rate": 0.020833333333333332
-  },
-  "花猫": {
-    "name": "花猫",
-    "firstAppearance": "2026-07-11",
-    "totalApps": 1,
-    "teamMatches": 48,
-    "rate": 0.020833333333333332
-  },
-  "外地小刘": {
-    "name": "外地小刘",
-    "firstAppearance": "2026-07-09",
-    "totalApps": 1,
-    "teamMatches": 49,
-    "rate": 0.02040816326530612
-  },
-  "刘洋带来的0606的新人": {
-    "name": "刘洋带来的0606的新人",
-    "firstAppearance": "2026-06-06",
-    "totalApps": 1,
-    "teamMatches": 58,
-    "rate": 0.017241379310344827
-  },
-  "金辉的干儿子": {
-    "name": "金辉的干儿子",
-    "firstAppearance": "2026-05-02",
-    "totalApps": 1,
-    "teamMatches": 68,
-    "rate": 0.014705882352941176
-  },
-  "刘队的有钱队友": {
-    "name": "刘队的有钱队友",
-    "firstAppearance": "2026-01-31",
-    "totalApps": 1,
-    "teamMatches": 89,
-    "rate": 0.011235955056179775
-  },
-  "支持菲戈": {
-    "name": "支持菲戈",
-    "firstAppearance": "2026-05-30",
-    "totalApps": 1,
-    "teamMatches": 60,
-    "rate": 0.016666666666666666
-  },
-  "润润": {
-    "name": "润润",
-    "firstAppearance": "2026-05-16",
-    "totalApps": 1,
-    "teamMatches": 64,
-    "rate": 0.015625
-  },
-  "汪博文": {
-    "name": "汪博文",
-    "firstAppearance": "2026-05-16",
-    "totalApps": 1,
-    "teamMatches": 64,
-    "rate": 0.015625
-  },
-  "dollar": {
-    "name": "Dollar",
-    "firstAppearance": "2026-05-07",
-    "totalApps": 1,
-    "teamMatches": 67,
-    "rate": 0.014925373134328358
-  },
-  "老朱的朋友矮个老头": {
-    "name": "老朱的朋友矮个老头",
-    "firstAppearance": "2026-05-02",
-    "totalApps": 1,
-    "teamMatches": 68,
-    "rate": 0.014705882352941176
-  },
-  "新疆丹吉尔1": {
-    "name": "新疆丹吉尔1",
-    "firstAppearance": "2026-04-25",
-    "totalApps": 1,
-    "teamMatches": 70,
-    "rate": 0.014285714285714285
-  },
-  "新疆丹吉尔2个人矮的": {
-    "name": "新疆丹吉尔2个人矮的",
-    "firstAppearance": "2026-04-25",
-    "totalApps": 1,
-    "teamMatches": 70,
-    "rate": 0.014285714285714285
-  },
-  "张杰的前锋朋友": {
-    "name": "张杰的前锋朋友",
-    "firstAppearance": "2026-04-25",
-    "totalApps": 1,
-    "teamMatches": 70,
-    "rate": 0.014285714285714285
-  },
-  "朱喆": {
-    "name": "朱喆",
-    "firstAppearance": "2026-04-04",
-    "totalApps": 1,
-    "teamMatches": 75,
-    "rate": 0.013333333333333334
-  },
-  "老刘队的朋友": {
-    "name": "老刘队的朋友",
-    "firstAppearance": "2026-04-02",
-    "totalApps": 1,
-    "teamMatches": 76,
-    "rate": 0.013157894736842105
-  },
-  "冯妇队的19号": {
-    "name": "冯妇队的19号",
-    "firstAppearance": "2026-04-09",
-    "totalApps": 1,
-    "teamMatches": 74,
-    "rate": 0.013513513513513514
-  },
-  "冯妇队的不会守门的门将": {
-    "name": "冯妇队的不会守门的门将",
-    "firstAppearance": "2026-04-09",
-    "totalApps": 1,
-    "teamMatches": 74,
-    "rate": 0.013513513513513514
-  },
-  "冯妇队客串的小年轻边锋": {
-    "name": "冯妇队客串的小年轻边锋",
-    "firstAppearance": "2026-03-19",
-    "totalApps": 1,
-    "teamMatches": 80,
-    "rate": 0.0125
-  },
-  "冯妇队客串的小年轻后卫": {
-    "name": "冯妇队客串的小年轻后卫",
-    "firstAppearance": "2026-03-19",
-    "totalApps": 1,
-    "teamMatches": 80,
-    "rate": 0.0125
-  },
-  "散客戴帽子的": {
-    "name": "散客戴帽子的",
-    "firstAppearance": "2026-02-28",
-    "totalApps": 1,
-    "teamMatches": 84,
-    "rate": 0.011904761904761904
-  },
-  "万东明": {
-    "name": "万东明",
-    "firstAppearance": "2026-02-05",
-    "totalApps": 1,
-    "teamMatches": 88,
-    "rate": 0.011363636363636364
-  },
-  "蓝精灵老何": {
-    "name": "蓝精灵老何",
-    "firstAppearance": "2026-02-22",
-    "totalApps": 1,
-    "teamMatches": 86,
-    "rate": 0.011627906976744186
-  },
-  "吴能的文雅队友": {
-    "name": "吴能的文雅队友",
-    "firstAppearance": "2026-03-14",
-    "totalApps": 1,
-    "teamMatches": 81,
-    "rate": 0.012345679012345678
-  },
-  "老卢": {
-    "name": "老卢",
-    "firstAppearance": "2026-02-22",
-    "totalApps": 1,
-    "teamMatches": 86,
-    "rate": 0.011627906976744186
-  },
-  "蒋柳青": {
-    "name": "蒋柳青",
-    "firstAppearance": "2026-01-10",
-    "totalApps": 1,
-    "teamMatches": 95,
-    "rate": 0.010526315789473684
-  },
-  "周四6-8点的99号": {
-    "name": "周四6-8点的99号",
-    "firstAppearance": "2026-01-15",
-    "totalApps": 1,
-    "teamMatches": 94,
-    "rate": 0.010638297872340425
-  },
-  "王伟杰队的白色头发后卫": {
-    "name": "王伟杰队的白色头发后卫",
-    "firstAppearance": "2026-01-15",
-    "totalApps": 1,
-    "teamMatches": 94,
-    "rate": 0.010638297872340425
-  },
-  "艾教练的新疆散客0122": {
-    "name": "艾教练的新疆散客0122",
-    "firstAppearance": "2026-01-22",
-    "totalApps": 1,
-    "teamMatches": 92,
-    "rate": 0.010869565217391304
-  },
-  "伊特的9号中卫队友": {
-    "name": "伊特的9号中卫队友",
-    "firstAppearance": "2026-01-22",
-    "totalApps": 1,
-    "teamMatches": 92,
-    "rate": 0.010869565217391304
-  },
-  "个子高的道士散客": {
-    "name": "个子高的道士散客",
-    "firstAppearance": "2026-01-24",
-    "totalApps": 1,
-    "teamMatches": 91,
-    "rate": 0.01098901098901099
-  },
-  "刘队的14号": {
-    "name": "刘队的14号",
-    "firstAppearance": "2026-01-31",
-    "totalApps": 1,
-    "teamMatches": 89,
-    "rate": 0.011235955056179775
-  },
-  "王会长介绍的高个眼镜": {
-    "name": "王会长介绍的高个眼镜",
-    "firstAppearance": "2026-01-31",
-    "totalApps": 1,
-    "teamMatches": 89,
-    "rate": 0.011235955056179775
-  },
-  "新人中卫潘": {
-    "name": "新人中卫潘",
-    "firstAppearance": "2026-03-12",
-    "totalApps": 1,
-    "teamMatches": 82,
-    "rate": 0.012195121951219513
-  },
-  "会长介绍来的研究生小个子": {
-    "name": "会长介绍来的研究生小个子",
-    "firstAppearance": "2026-06-28",
-    "totalApps": 1,
-    "teamMatches": 52,
-    "rate": 0.019230769230769232
-  },
-  "李志虹": {
-    "name": "李志虹",
-    "firstAppearance": "2025-08-13",
-    "totalApps": 2,
-    "teamMatches": 137,
-    "rate": 0.014598540145985401
-  },
-  "会长叫来的中场踢得很好的高个后腰": {
-    "name": "会长叫来的中场踢得很好的高个后腰",
-    "firstAppearance": "2025-08-13",
-    "totalApps": 2,
-    "teamMatches": 137,
-    "rate": 0.014598540145985401
-  },
-  "艾海提青训教练玛尔": {
-    "name": "艾海提青训教练玛尔",
-    "firstAppearance": "2025-03-19",
-    "totalApps": 2,
-    "teamMatches": 176,
-    "rate": 0.011363636363636364
-  },
-  "张卫队的黄色后卫": {
-    "name": "张卫队的黄色后卫",
-    "firstAppearance": "2025-11-15",
-    "totalApps": 2,
-    "teamMatches": 111,
-    "rate": 0.018018018018018018
-  },
-  "张倩仑": {
-    "name": "张倩仑",
-    "firstAppearance": "2021-10-02",
-    "totalApps": 4,
-    "teamMatches": 495,
-    "rate": 0.00808080808080808
-  },
-  "赵姜": {
-    "name": "赵姜",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 6,
-    "teamMatches": 539,
-    "rate": 0.011131725417439703
-  },
-  "杨乐": {
-    "name": "杨乐",
-    "firstAppearance": "2021-07-17",
-    "totalApps": 6,
-    "teamMatches": 514,
-    "rate": 0.011673151750972763
-  },
-  "江江朋友宋": {
-    "name": "江江朋友宋",
-    "firstAppearance": "2024-06-08",
-    "totalApps": 6,
-    "teamMatches": 250,
-    "rate": 0.024
-  },
-  "周钰程": {
-    "name": "周钰程",
-    "firstAppearance": "2022-08-17",
-    "totalApps": 6,
-    "teamMatches": 428,
-    "rate": 0.014018691588785047
-  },
-  "新人j": {
-    "name": "新人J",
-    "firstAppearance": "2024-08-10",
-    "totalApps": 3,
-    "teamMatches": 233,
-    "rate": 0.012875536480686695
-  },
-  "苏比": {
-    "name": "苏比",
-    "firstAppearance": "2024-01-27",
-    "totalApps": 3,
-    "teamMatches": 288,
-    "rate": 0.010416666666666666
-  },
-  "李成杰": {
-    "name": "李成杰",
-    "firstAppearance": "2021-06-29",
-    "totalApps": 5,
-    "teamMatches": 519,
-    "rate": 0.009633911368015413
-  },
-  "潘帕斯": {
-    "name": "潘帕斯",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 5,
-    "teamMatches": 538,
-    "rate": 0.00929368029739777
-  },
-  "张月华": {
-    "name": "张月华",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 5,
-    "teamMatches": 538,
-    "rate": 0.00929368029739777
-  },
-  "李蒙簃": {
-    "name": "李蒙簃",
-    "firstAppearance": "2022-02-05",
-    "totalApps": 5,
-    "teamMatches": 461,
-    "rate": 0.010845986984815618
-  },
-  "14号小邓": {
-    "name": "14号小邓",
-    "firstAppearance": "2023-09-27",
-    "totalApps": 5,
-    "teamMatches": 323,
-    "rate": 0.015479876160990712
-  },
-  "潘一": {
-    "name": "潘一",
-    "firstAppearance": "2022-10-15",
-    "totalApps": 5,
-    "teamMatches": 411,
-    "rate": 0.012165450121654502
-  },
-  "barry": {
-    "name": "BARRY",
-    "firstAppearance": "2022-08-31",
-    "totalApps": 5,
-    "teamMatches": 424,
-    "rate": 0.01179245283018868
-  },
-  "白队的10号小个子中卫": {
-    "name": "白队的10号小个子中卫",
-    "firstAppearance": "2023-10-18",
-    "totalApps": 5,
-    "teamMatches": 317,
-    "rate": 0.015772870662460567
-  },
-  "小罗": {
-    "name": "小罗",
-    "firstAppearance": "2024-03-20",
-    "totalApps": 5,
-    "teamMatches": 273,
-    "rate": 0.018315018315018316
-  },
-  "王珺": {
-    "name": "王珺",
-    "firstAppearance": "2024-02-03",
-    "totalApps": 5,
-    "teamMatches": 286,
-    "rate": 0.017482517482517484
-  },
-  "薛总朋友鹿倪": {
-    "name": "薛总朋友鹿倪",
-    "firstAppearance": "2024-11-09",
-    "totalApps": 2,
-    "teamMatches": 206,
-    "rate": 0.009708737864077669
-  },
-  "ben": {
-    "name": "Ben",
-    "firstAppearance": "2021-07-03",
-    "totalApps": 4,
-    "teamMatches": 518,
-    "rate": 0.007722007722007722
-  },
-  "陈文博": {
-    "name": "陈文博",
-    "firstAppearance": "2021-02-06",
-    "totalApps": 4,
-    "teamMatches": 538,
-    "rate": 0.007434944237918215
-  },
-  "体坛": {
-    "name": "体坛",
-    "firstAppearance": "2021-01-30",
-    "totalApps": 4,
-    "teamMatches": 539,
-    "rate": 0.0074211502782931356
-  },
-  "kimi": {
-    "name": "Kimi",
-    "firstAppearance": "2021-07-20",
-    "totalApps": 4,
-    "teamMatches": 513,
-    "rate": 0.007797270955165692
-  },
-  "张磊": {
-    "name": "张磊",
-    "firstAppearance": "2021-11-10",
-    "totalApps": 4,
-    "teamMatches": 485,
-    "rate": 0.008247422680412371
-  },
-  "大何": {
-    "name": "大何",
-    "firstAppearance": "2021-11-10",
-    "totalApps": 4,
-    "teamMatches": 485,
-    "rate": 0.008247422680412371
-  },
-  "李自然": {
-    "name": "李自然",
-    "firstAppearance": "2024-05-29",
-    "totalApps": 4,
-    "teamMatches": 253,
-    "rate": 0.015810276679841896
-  },
-  "张勇": {
-    "name": "张勇",
-    "firstAppearance": "2023-07-12",
-    "totalApps": 4,
-    "teamMatches": 344,
-    "rate": 0.011627906976744186
-  },
-  "shawn": {
-    "name": "Shawn",
-    "firstAppearance": "2023-04-08",
-    "totalApps": 4,
-    "teamMatches": 369,
-    "rate": 0.01084010840108401
-  },
-  "贝嫂": {
-    "name": "贝嫂",
-    "firstAppearance": "2023-09-09",
-    "totalApps": 4,
-    "teamMatches": 328,
-    "rate": 0.012195121951219513
-  },
-  "白队的28号后卫": {
-    "name": "白队的28号后卫",
-    "firstAppearance": "2023-10-18",
-    "totalApps": 4,
-    "teamMatches": 317,
-    "rate": 0.012618296529968454
-  },
-  "祝成邦": {
-    "name": "祝成邦",
-    "firstAppearance": "2025-05-21",
-    "totalApps": 1,
-    "teamMatches": 160,
-    "rate": 0.00625
-  },
-  "王伟杰带来的世博管理局10号": {
-    "name": "王伟杰带来的世博管理局10号",
-    "firstAppearance": "2025-04-23",
-    "totalApps": 1,
-    "teamMatches": 167,
-    "rate": 0.005988023952095809
-  },
-  "新疆艾米": {
-    "name": "新疆艾米",
-    "firstAppearance": "2025-02-08",
-    "totalApps": 1,
-    "teamMatches": 184,
-    "rate": 0.005434782608695652
-  },
-  "招商银行叛变来的高个前锋": {
-    "name": "招商银行叛变来的高个前锋",
-    "firstAppearance": "2025-09-03",
-    "totalApps": 1,
-    "teamMatches": 131,
-    "rate": 0.007633587786259542
-  },
-  "艾教练带来的短发姑娘": {
-    "name": "艾教练带来的短发姑娘",
-    "firstAppearance": "2025-01-11",
-    "totalApps": 1,
-    "teamMatches": 188,
-    "rate": 0.005319148936170213
-  },
-  "ricky带来的光头朋友": {
-    "name": "Ricky带来的光头朋友",
-    "firstAppearance": "2025-01-15",
-    "totalApps": 1,
-    "teamMatches": 187,
-    "rate": 0.0053475935828877
-  },
-  "leo的高胖我爱我家": {
-    "name": "Leo的高胖我爱我家",
-    "firstAppearance": "2025-01-25",
-    "totalApps": 1,
-    "teamMatches": 185,
-    "rate": 0.005405405405405406
-  },
-  "张三带来的生猛边后卫": {
-    "name": "张三带来的生猛边后卫",
-    "firstAppearance": "2025-08-20",
-    "totalApps": 1,
-    "teamMatches": 135,
-    "rate": 0.007407407407407408
-  },
-  "张三": {
-    "name": "张三",
-    "firstAppearance": "2025-08-20",
-    "totalApps": 1,
-    "teamMatches": 135,
-    "rate": 0.007407407407407408
-  },
-  "散客葡萄牙6号": {
-    "name": "散客葡萄牙6号",
-    "firstAppearance": "2025-06-04",
-    "totalApps": 1,
-    "teamMatches": 156,
-    "rate": 0.00641025641025641
-  },
-  "散客250618的黑色队服": {
-    "name": "散客250618的黑色队服",
-    "firstAppearance": "2025-06-18",
-    "totalApps": 1,
-    "teamMatches": 152,
-    "rate": 0.006578947368421052
-  },
-  "散客250618的17号队服": {
-    "name": "散客250618的17号队服",
-    "firstAppearance": "2025-06-18",
-    "totalApps": 1,
-    "teamMatches": 152,
-    "rate": 0.006578947368421052
-  },
-  "李安": {
-    "name": "李安",
-    "firstAppearance": "2025-04-05",
-    "totalApps": 1,
-    "teamMatches": 172,
-    "rate": 0.005813953488372093
-  },
-  "老刘队的8号": {
-    "name": "老刘队的8号",
-    "firstAppearance": "2025-05-10",
-    "totalApps": 1,
-    "teamMatches": 163,
-    "rate": 0.006134969325153374
-  },
-  "国泰君安68号": {
-    "name": "国泰君安68号",
-    "firstAppearance": "2025-08-20",
-    "totalApps": 1,
-    "teamMatches": 135,
-    "rate": 0.007407407407407408
-  },
-  "会长叫来的速度很快的边后卫": {
-    "name": "会长叫来的速度很快的边后卫",
-    "firstAppearance": "2025-09-03",
-    "totalApps": 1,
-    "teamMatches": 131,
-    "rate": 0.007633587786259542
-  },
-  "艾教练带来的长发姑娘": {
-    "name": "艾教练带来的长发姑娘",
-    "firstAppearance": "2025-01-11",
-    "totalApps": 1,
-    "teamMatches": 188,
-    "rate": 0.005319148936170213
-  },
-  "姚魏带来的耳钉小伙": {
-    "name": "姚魏带来的耳钉小伙",
-    "firstAppearance": "2025-04-26",
-    "totalApps": 1,
-    "teamMatches": 166,
-    "rate": 0.006024096385542169
-  },
-  "姚魏带来的穿黄马甲的小伙": {
-    "name": "姚魏带来的穿黄马甲的小伙",
-    "firstAppearance": "2025-04-26",
-    "totalApps": 1,
-    "teamMatches": 166,
-    "rate": 0.006024096385542169
-  },
-  "吵架的黄毛": {
-    "name": "吵架的黄毛",
-    "firstAppearance": "2025-04-26",
-    "totalApps": 1,
-    "teamMatches": 166,
-    "rate": 0.006024096385542169
-  },
-  "会长介绍来的98年小申花": {
-    "name": "会长介绍来的98年小申花",
-    "firstAppearance": "2025-04-23",
-    "totalApps": 1,
-    "teamMatches": 167,
-    "rate": 0.005988023952095809
-  },
-  "新人inn": {
-    "name": "新人inn",
-    "firstAppearance": "2025-11-01",
-    "totalApps": 1,
-    "teamMatches": 115,
-    "rate": 0.008695652173913044
-  },
-  "张卫队的1220散客": {
-    "name": "张卫队的1220散客",
-    "firstAppearance": "2025-12-20",
-    "totalApps": 1,
-    "teamMatches": 101,
-    "rate": 0.009900990099009901
-  },
-  "红队新来的技术很好的左边前": {
-    "name": "红队新来的技术很好的左边前",
-    "firstAppearance": "2025-12-06",
-    "totalApps": 1,
-    "teamMatches": 105,
-    "rate": 0.009523809523809525
-  },
-  "zhu的队员": {
-    "name": "Zhu的队员",
-    "firstAppearance": "2025-02-08",
-    "totalApps": 1,
-    "teamMatches": 184,
-    "rate": 0.005434782608695652
-  },
-  "ynuo带来的阿根廷": {
-    "name": "YNUO带来的阿根廷",
-    "firstAppearance": "2025-08-23",
-    "totalApps": 1,
-    "teamMatches": 134,
-    "rate": 0.007462686567164179
-  },
-  "ynuo带来的7号皇马": {
-    "name": "YNUO带来的7号皇马",
-    "firstAppearance": "2025-08-23",
-    "totalApps": 1,
-    "teamMatches": 134,
-    "rate": 0.007462686567164179
-  },
-  "leo0712朋友": {
-    "name": "LEO0712朋友",
-    "firstAppearance": "2025-07-12",
-    "totalApps": 1,
-    "teamMatches": 145,
-    "rate": 0.006896551724137931
-  },
-  "ccccc-粉色": {
-    "name": "CCCCC-粉色",
-    "firstAppearance": "2025-08-09",
-    "totalApps": 1,
-    "teamMatches": 138,
-    "rate": 0.007246376811594203
-  },
-  "ccccc-27号": {
-    "name": "CCCCC-27号",
-    "firstAppearance": "2025-08-09",
-    "totalApps": 1,
-    "teamMatches": 138,
-    "rate": 0.007246376811594203
-  },
-  "cage的朋友will": {
-    "name": "cage的朋友will",
-    "firstAppearance": "2025-04-16",
-    "totalApps": 1,
-    "teamMatches": 169,
-    "rate": 0.005917159763313609
-  },
-  "cage的朋友大伟": {
-    "name": "cage的朋友大伟",
-    "firstAppearance": "2025-04-16",
-    "totalApps": 1,
-    "teamMatches": 169,
-    "rate": 0.005917159763313609
-  },
-  "招商银行老哥": {
-    "name": "招商银行老哥",
-    "firstAppearance": "2025-08-06",
-    "totalApps": 1,
-    "teamMatches": 139,
-    "rate": 0.007194244604316547
-  },
-  "张三带来的大巴黎7号": {
-    "name": "张三带来的大巴黎7号",
-    "firstAppearance": "2025-08-20",
-    "totalApps": 1,
-    "teamMatches": 135,
-    "rate": 0.007407407407407408
-  },
-  "欣": {
-    "name": "欣",
-    "firstAppearance": "2025-06-07",
-    "totalApps": 1,
-    "teamMatches": 155,
-    "rate": 0.0064516129032258064
-  },
-  "王博": {
-    "name": "王博",
-    "firstAppearance": "2025-05-10",
-    "totalApps": 1,
-    "teamMatches": 163,
-    "rate": 0.006134969325153374
-  },
-  "陶骏0709朋友b": {
-    "name": "陶骏0709朋友B",
-    "firstAppearance": "2025-07-09",
-    "totalApps": 1,
-    "teamMatches": 146,
-    "rate": 0.00684931506849315
-  },
-  "陶骏0709朋友a": {
-    "name": "陶骏0709朋友A",
-    "firstAppearance": "2025-07-09",
-    "totalApps": 1,
-    "teamMatches": 146,
-    "rate": 0.00684931506849315
-  },
-  "苏比女友": {
-    "name": "苏比女友",
-    "firstAppearance": "2025-08-02",
-    "totalApps": 1,
-    "teamMatches": 140,
-    "rate": 0.007142857142857143
-  },
-  "潘磊的瘦男友": {
-    "name": "潘磊的瘦男友",
-    "firstAppearance": "2025-04-19",
-    "totalApps": 1,
-    "teamMatches": 168,
-    "rate": 0.005952380952380952
-  },
-  "潘磊的胖男友": {
-    "name": "潘磊的胖男友",
-    "firstAppearance": "2025-04-19",
-    "totalApps": 1,
-    "teamMatches": 168,
-    "rate": 0.005952380952380952
-  },
-  "魔兜兜朋友潘": {
-    "name": "魔兜兜朋友潘",
-    "firstAppearance": "2025-01-25",
-    "totalApps": 1,
-    "teamMatches": 185,
-    "rate": 0.005405405405405406
-  },
-  "闵栋带来的瘦小新疆小伙": {
-    "name": "闵栋带来的瘦小新疆小伙",
-    "firstAppearance": "2025-05-14",
-    "totalApps": 1,
-    "teamMatches": 162,
-    "rate": 0.006172839506172839
-  },
-  "洛克踢过的大连前锋": {
-    "name": "洛克踢过的大连前锋",
-    "firstAppearance": "2025-01-01",
-    "totalApps": 1,
-    "teamMatches": 191,
-    "rate": 0.005235602094240838
-  },
-  "刘智强朋友": {
-    "name": "刘智强朋友",
-    "firstAppearance": "2025-03-15",
-    "totalApps": 1,
-    "teamMatches": 177,
-    "rate": 0.005649717514124294
-  },
-  "刘洋朋友6": {
-    "name": "刘洋朋友6",
-    "firstAppearance": "2025-01-25",
-    "totalApps": 1,
-    "teamMatches": 185,
-    "rate": 0.005405405405405406
-  },
-  "老刘队的瘦小哥们": {
-    "name": "老刘队的瘦小哥们",
-    "firstAppearance": "2025-06-07",
-    "totalApps": 1,
-    "teamMatches": 155,
-    "rate": 0.0064516129032258064
-  },
-  "老顾认识的胖嘟嘟的不会踢的": {
-    "name": "老顾认识的胖嘟嘟的不会踢的",
-    "firstAppearance": "2025-08-13",
-    "totalApps": 1,
-    "teamMatches": 137,
-    "rate": 0.0072992700729927005
-  },
-  "会长介绍来的速度很慢的边锋": {
-    "name": "会长介绍来的速度很慢的边锋",
-    "firstAppearance": "2025-08-30",
-    "totalApps": 1,
-    "teamMatches": 132,
-    "rate": 0.007575757575757576
-  },
-  "会长介绍的拉伤的7号": {
-    "name": "会长介绍的拉伤的7号",
-    "firstAppearance": "2025-08-30",
-    "totalApps": 1,
-    "teamMatches": 132,
-    "rate": 0.007575757575757576
-  },
-  "会长介绍的技术一般的年轻前场": {
-    "name": "会长介绍的技术一般的年轻前场",
-    "firstAppearance": "2025-08-30",
-    "totalApps": 1,
-    "teamMatches": 132,
-    "rate": 0.007575757575757576
-  },
-  "会长叫来的4号老哥": {
-    "name": "会长叫来的4号老哥",
-    "firstAppearance": "2025-08-13",
-    "totalApps": 1,
-    "teamMatches": 137,
-    "rate": 0.0072992700729927005
-  },
-  "艾教练251018来的朋友": {
-    "name": "艾教练251018来的朋友",
-    "firstAppearance": "2025-10-18",
-    "totalApps": 1,
-    "teamMatches": 119,
-    "rate": 0.008403361344537815
-  },
-  "0726散客王磊": {
-    "name": "0726散客王磊",
-    "firstAppearance": "2025-07-26",
-    "totalApps": 1,
-    "teamMatches": 141,
-    "rate": 0.0070921985815602835
-  },
-  "0723新人一辉": {
-    "name": "0723新人一辉",
-    "firstAppearance": "2025-07-23",
-    "totalApps": 1,
-    "teamMatches": 142,
-    "rate": 0.007042253521126761
-  },
-  "0723新人小陈": {
-    "name": "0723新人小陈",
-    "firstAppearance": "2025-07-23",
-    "totalApps": 1,
-    "teamMatches": 142,
-    "rate": 0.007042253521126761
-  },
-  "0716尤文10号散客": {
-    "name": "0716尤文10号散客",
-    "firstAppearance": "2025-07-16",
-    "totalApps": 1,
-    "teamMatches": 144,
-    "rate": 0.006944444444444444
-  },
-  "0716黑衣散客": {
-    "name": "0716黑衣散客",
-    "firstAppearance": "2025-07-16",
-    "totalApps": 1,
-    "teamMatches": 144,
-    "rate": 0.006944444444444444
-  },
-  "幻寒": {
-    "name": "幻寒",
-    "firstAppearance": "2021-04-17",
-    "totalApps": 3,
-    "teamMatches": 530,
-    "rate": 0.005660377358490566
-  },
-  "魏坤基": {
-    "name": "魏坤基",
-    "firstAppearance": "2021-02-16",
-    "totalApps": 3,
-    "teamMatches": 537,
-    "rate": 0.00558659217877095
-  },
-  "张效竟": {
-    "name": "张效竟",
-    "firstAppearance": "2021-10-05",
-    "totalApps": 3,
-    "teamMatches": 494,
-    "rate": 0.006072874493927126
-  },
-  "eason zhang": {
-    "name": "Eason Zhang",
-    "firstAppearance": "2021-12-22",
-    "totalApps": 3,
-    "teamMatches": 474,
-    "rate": 0.006329113924050633
-  },
-  "snake": {
-    "name": "snake",
-    "firstAppearance": "2021-12-29",
-    "totalApps": 3,
-    "teamMatches": 472,
-    "rate": 0.006355932203389831
-  },
-  "小妹": {
-    "name": "小妹",
-    "firstAppearance": "2023-09-27",
-    "totalApps": 3,
-    "teamMatches": 323,
-    "rate": 0.009287925696594427
-  },
-  "凌晶的justin": {
-    "name": "凌晶的Justin",
-    "firstAppearance": "2022-12-17",
-    "totalApps": 3,
-    "teamMatches": 393,
-    "rate": 0.007633587786259542
-  },
-  "天成": {
-    "name": "天成",
-    "firstAppearance": "2023-08-12",
-    "totalApps": 3,
-    "teamMatches": 336,
-    "rate": 0.008928571428571428
-  },
-  "菜队": {
-    "name": "菜队",
-    "firstAppearance": "2024-08-17",
-    "totalApps": 3,
-    "teamMatches": 231,
-    "rate": 0.012987012987012988
-  },
-  "eric10": {
-    "name": "Eric10",
-    "firstAppearance": "2023-05-06",
-    "totalApps": 3,
-    "teamMatches": 361,
-    "rate": 0.008310249307479225
-  },
-  "赵威朋友": {
-    "name": "赵威朋友",
-    "firstAppearance": "2022-09-03",
-    "totalApps": 3,
-    "teamMatches": 423,
-    "rate": 0.0070921985815602835
-  },
-  "eric10的儿子": {
-    "name": "Eric10的儿子",
-    "firstAppearance": "2023-05-06",
-    "totalApps": 3,
-    "teamMatches": 361,
-    "rate": 0.008310249307479225
-  },
-  "李铁": {
-    "name": "李铁",
-    "firstAppearance": "2023-11-18",
-    "totalApps": 3,
-    "teamMatches": 308,
-    "rate": 0.00974025974025974
-  },
-  "行者无疆": {
-    "name": "行者无疆",
-    "firstAppearance": "2023-06-03",
-    "totalApps": 3,
-    "teamMatches": 354,
-    "rate": 0.00847457627118644
-  },
-  "lsz": {
-    "name": "LSZ",
-    "firstAppearance": "2023-05-06",
-    "totalApps": 3,
-    "teamMatches": 361,
-    "rate": 0.008310249307479225
-  },
-  "李德胜": {
-    "name": "李德胜",
-    "firstAppearance": "2023-12-13",
-    "totalApps": 2,
-    "teamMatches": 301,
-    "rate": 0.006644518272425249
-  },
-  "chao z": {
-    "name": "Chao Z",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 2,
-    "teamMatches": 489,
-    "rate": 0.00408997955010225
-  },
-  "杨帆": {
-    "name": "杨帆",
-    "firstAppearance": "2021-03-27",
-    "totalApps": 2,
-    "teamMatches": 533,
-    "rate": 0.00375234521575985
-  },
-  "张一君朋友": {
-    "name": "张一君朋友",
-    "firstAppearance": "2021-11-24",
-    "totalApps": 2,
-    "teamMatches": 481,
-    "rate": 0.004158004158004158
-  },
-  "万科老朱": {
-    "name": "万科老朱",
-    "firstAppearance": "2021-11-03",
-    "totalApps": 2,
-    "teamMatches": 487,
-    "rate": 0.004106776180698152
-  },
-  "托雷斯": {
-    "name": "托雷斯",
-    "firstAppearance": "2021-11-20",
-    "totalApps": 2,
-    "teamMatches": 482,
-    "rate": 0.004149377593360996
-  },
-  "bunny": {
-    "name": "bunny",
-    "firstAppearance": "2021-10-12",
-    "totalApps": 2,
-    "teamMatches": 492,
-    "rate": 0.0040650406504065045
-  },
-  "钱建标": {
-    "name": "钱建标",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 2,
-    "teamMatches": 489,
-    "rate": 0.00408997955010225
-  },
-  "梁同福": {
-    "name": "梁同福",
-    "firstAppearance": "2021-02-16",
-    "totalApps": 2,
-    "teamMatches": 537,
-    "rate": 0.0037243947858473
-  },
-  "老万": {
-    "name": "老万",
-    "firstAppearance": "2021-10-02",
-    "totalApps": 2,
-    "teamMatches": 495,
-    "rate": 0.00404040404040404
-  },
-  "黄杰": {
-    "name": "黄杰",
-    "firstAppearance": "2021-10-02",
-    "totalApps": 2,
-    "teamMatches": 495,
-    "rate": 0.00404040404040404
-  },
-  "刘凯": {
-    "name": "刘凯",
-    "firstAppearance": "2023-01-14",
-    "totalApps": 2,
-    "teamMatches": 391,
-    "rate": 0.005115089514066497
-  },
-  "维维豆奶": {
-    "name": "维维豆奶",
-    "firstAppearance": "2023-07-22",
-    "totalApps": 2,
-    "teamMatches": 342,
-    "rate": 0.005847953216374269
-  },
-  "howard": {
-    "name": "Howard",
-    "firstAppearance": "2024-09-28",
-    "totalApps": 2,
-    "teamMatches": 218,
-    "rate": 0.009174311926605505
-  },
-  "孟令晟": {
-    "name": "孟令晟",
-    "firstAppearance": "2024-01-31",
-    "totalApps": 2,
-    "teamMatches": 287,
-    "rate": 0.006968641114982578
-  },
-  "kk": {
-    "name": "KK",
-    "firstAppearance": "2023-08-15",
-    "totalApps": 2,
-    "teamMatches": 335,
-    "rate": 0.005970149253731343
-  },
-  "王迪菲": {
-    "name": "王迪菲",
-    "firstAppearance": "2022-08-06",
-    "totalApps": 2,
-    "teamMatches": 431,
-    "rate": 0.004640371229698376
-  },
-  "白队中场穿蓝白菱形队服": {
-    "name": "白队中场穿蓝白菱形队服",
-    "firstAppearance": "2023-10-25",
-    "totalApps": 2,
-    "teamMatches": 315,
-    "rate": 0.006349206349206349
-  },
-  "chris7": {
-    "name": "Chris7",
-    "firstAppearance": "2022-09-10",
-    "totalApps": 2,
-    "teamMatches": 421,
-    "rate": 0.004750593824228029
-  },
-  "姜珂新招的torres": {
-    "name": "姜珂新招的torres",
-    "firstAppearance": "2023-11-18",
-    "totalApps": 2,
-    "teamMatches": 308,
-    "rate": 0.006493506493506494
-  },
-  "倪海的甘肃队友": {
-    "name": "倪海的甘肃队友",
-    "firstAppearance": "2024-10-09",
-    "totalApps": 2,
-    "teamMatches": 215,
-    "rate": 0.009302325581395349
-  },
-  "陶骏的瘦朋友": {
-    "name": "陶骏的瘦朋友",
-    "firstAppearance": "2022-02-05",
-    "totalApps": 2,
-    "teamMatches": 461,
-    "rate": 0.004338394793926247
-  },
-  "ten": {
-    "name": "ten",
-    "firstAppearance": "2022-02-09",
-    "totalApps": 2,
-    "teamMatches": 460,
-    "rate": 0.004347826086956522
-  },
-  "呼噜噜": {
-    "name": "呼噜噜",
-    "firstAppearance": "2023-03-11",
-    "totalApps": 2,
-    "teamMatches": 377,
-    "rate": 0.005305039787798408
-  },
-  "小冷": {
-    "name": "小冷",
-    "firstAppearance": "2022-12-17",
-    "totalApps": 2,
-    "teamMatches": 393,
-    "rate": 0.005089058524173028
-  },
-  "猪肉": {
-    "name": "猪肉",
-    "firstAppearance": "2023-05-20",
-    "totalApps": 2,
-    "teamMatches": 358,
-    "rate": 0.00558659217877095
-  },
-  "周志威": {
-    "name": "周志威",
-    "firstAppearance": "2023-06-10",
-    "totalApps": 2,
-    "teamMatches": 352,
-    "rate": 0.005681818181818182
-  },
-  "袁玮": {
-    "name": "袁玮",
-    "firstAppearance": "2023-06-10",
-    "totalApps": 2,
-    "teamMatches": 352,
-    "rate": 0.005681818181818182
-  },
-  "余先生": {
-    "name": "余先生",
-    "firstAppearance": "2023-03-25",
-    "totalApps": 2,
-    "teamMatches": 373,
-    "rate": 0.005361930294906166
-  },
-  "耀江推荐来的17号": {
-    "name": "耀江推荐来的17号",
-    "firstAppearance": "2024-02-14",
-    "totalApps": 2,
-    "teamMatches": 283,
-    "rate": 0.007067137809187279
-  },
-  "小罗门将朋友赵明": {
-    "name": "小罗门将朋友赵明",
-    "firstAppearance": "2024-04-10",
-    "totalApps": 2,
-    "teamMatches": 267,
-    "rate": 0.00749063670411985
-  },
-  "孙总北蔡的小个朋友": {
-    "name": "孙总北蔡的小个朋友",
-    "firstAppearance": "2024-02-03",
-    "totalApps": 2,
-    "teamMatches": 286,
-    "rate": 0.006993006993006993
-  },
-  "陆宇杰": {
-    "name": "陆宇杰",
-    "firstAppearance": "2024-01-31",
-    "totalApps": 2,
-    "teamMatches": 287,
-    "rate": 0.006968641114982578
-  },
-  "兽腰": {
-    "name": "兽腰",
-    "firstAppearance": "2023-04-12",
-    "totalApps": 2,
-    "teamMatches": 368,
-    "rate": 0.005434782608695652
-  },
-  "徐维勇": {
-    "name": "徐维勇",
-    "firstAppearance": "2021-10-12",
-    "totalApps": 1,
-    "teamMatches": 492,
-    "rate": 0.0020325203252032522
-  },
-  "马继海": {
-    "name": "马继海",
-    "firstAppearance": "2021-07-31",
-    "totalApps": 1,
-    "teamMatches": 511,
-    "rate": 0.0019569471624266144
-  },
-  "韦宝": {
-    "name": "韦宝",
-    "firstAppearance": "2021-04-17",
-    "totalApps": 1,
-    "teamMatches": 530,
-    "rate": 0.0018867924528301887
-  },
-  "力哥": {
-    "name": "力哥",
-    "firstAppearance": "2021-07-10",
-    "totalApps": 1,
-    "teamMatches": 516,
-    "rate": 0.001937984496124031
-  },
-  "马敏": {
-    "name": "马敏",
-    "firstAppearance": "2021-11-27",
-    "totalApps": 1,
-    "teamMatches": 480,
-    "rate": 0.0020833333333333333
-  },
-  "叶锐": {
-    "name": "叶锐",
-    "firstAppearance": "2021-11-13",
-    "totalApps": 1,
-    "teamMatches": 484,
-    "rate": 0.002066115702479339
-  },
-  "老钟": {
-    "name": "老钟",
-    "firstAppearance": "2021-03-06",
-    "totalApps": 1,
-    "teamMatches": 536,
-    "rate": 0.0018656716417910447
-  },
-  "樊口口": {
-    "name": "樊口口",
-    "firstAppearance": "2021-04-03",
-    "totalApps": 1,
-    "teamMatches": 532,
-    "rate": 0.0018796992481203006
-  },
-  "陈琪": {
-    "name": "陈琪",
-    "firstAppearance": "2021-09-06",
-    "totalApps": 1,
-    "teamMatches": 500,
-    "rate": 0.002
-  },
-  "ryan": {
-    "name": "Ryan",
-    "firstAppearance": "2021-10-16",
-    "totalApps": 1,
-    "teamMatches": 491,
-    "rate": 0.002036659877800407
-  },
-  "日升月恒": {
-    "name": "日升月恒",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 1,
-    "teamMatches": 489,
-    "rate": 0.002044989775051125
-  },
-  "王卓": {
-    "name": "王卓",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 1,
-    "teamMatches": 489,
-    "rate": 0.002044989775051125
-  },
-  "袁航": {
-    "name": "袁航",
-    "firstAppearance": "2021-10-27",
-    "totalApps": 1,
-    "teamMatches": 489,
-    "rate": 0.002044989775051125
-  },
-  "穆贤": {
-    "name": "穆贤",
-    "firstAppearance": "2021-11-06",
-    "totalApps": 1,
-    "teamMatches": 486,
-    "rate": 0.00205761316872428
-  },
-  "刘阳河": {
-    "name": "刘阳河",
-    "firstAppearance": "2021-09-28",
-    "totalApps": 1,
-    "teamMatches": 496,
-    "rate": 0.0020161290322580645
-  },
-  "喀麦隆olly": {
-    "name": "喀麦隆OLLY",
-    "firstAppearance": "2024-04-13",
-    "totalApps": 1,
-    "teamMatches": 266,
-    "rate": 0.0037593984962406013
-  },
-  "陈通": {
-    "name": "陈通",
-    "firstAppearance": "2023-03-25",
-    "totalApps": 1,
-    "teamMatches": 373,
-    "rate": 0.002680965147453083
-  },
-  "段晓敏朋友": {
-    "name": "段晓敏朋友",
-    "firstAppearance": "2022-08-31",
-    "totalApps": 1,
-    "teamMatches": 424,
-    "rate": 0.0023584905660377358
-  },
-  "陶骏的朋友小吕": {
-    "name": "陶骏的朋友小吕",
-    "firstAppearance": "2023-11-01",
-    "totalApps": 1,
-    "teamMatches": 313,
-    "rate": 0.003194888178913738
-  },
-  "刘凯的矮个朋友": {
-    "name": "刘凯的矮个朋友",
-    "firstAppearance": "2023-01-14",
-    "totalApps": 1,
-    "teamMatches": 391,
-    "rate": 0.0025575447570332483
-  },
-  "胥京坤": {
-    "name": "胥京坤",
-    "firstAppearance": "2023-05-31",
-    "totalApps": 1,
-    "teamMatches": 355,
-    "rate": 0.0028169014084507044
-  },
-  "龙少": {
-    "name": "龙少",
-    "firstAppearance": "2022-01-08",
-    "totalApps": 1,
-    "teamMatches": 469,
-    "rate": 0.0021321961620469083
-  },
-  "李以仓": {
-    "name": "李以仓",
-    "firstAppearance": "2023-06-03",
-    "totalApps": 1,
-    "teamMatches": 354,
-    "rate": 0.002824858757062147
-  },
-  "leo带来的小胖子": {
-    "name": "Leo带来的小胖子",
-    "firstAppearance": "2024-11-13",
-    "totalApps": 1,
-    "teamMatches": 205,
-    "rate": 0.004878048780487805
-  },
-  "herry": {
-    "name": "Herry",
-    "firstAppearance": "2024-06-05",
-    "totalApps": 1,
-    "teamMatches": 251,
-    "rate": 0.00398406374501992
-  },
-  "周宏": {
-    "name": "周宏",
-    "firstAppearance": "2024-06-15",
-    "totalApps": 1,
-    "teamMatches": 248,
-    "rate": 0.004032258064516129
-  },
-  "孙总的36号朋友": {
-    "name": "孙总的36号朋友",
-    "firstAppearance": "2024-01-20",
-    "totalApps": 1,
-    "teamMatches": 290,
-    "rate": 0.0034482758620689655
-  },
-  "凌晶的长发队友": {
-    "name": "凌晶的长发队友",
-    "firstAppearance": "2024-10-05",
-    "totalApps": 1,
-    "teamMatches": 216,
-    "rate": 0.004629629629629629
-  },
-  "江江朋友海斌": {
-    "name": "江江朋友海斌",
-    "firstAppearance": "2024-09-07",
-    "totalApps": 1,
-    "teamMatches": 224,
-    "rate": 0.004464285714285714
-  },
-  "吉米的中国同事": {
-    "name": "吉米的中国同事",
-    "firstAppearance": "2024-05-15",
-    "totalApps": 1,
-    "teamMatches": 257,
-    "rate": 0.0038910505836575876
-  },
-  "会长叫来的东北小伙": {
-    "name": "会长叫来的东北小伙",
-    "firstAppearance": "2024-12-14",
-    "totalApps": 1,
-    "teamMatches": 196,
-    "rate": 0.00510204081632653
-  },
-  "黄雷的中国同事": {
-    "name": "黄雷的中国同事",
-    "firstAppearance": "2024-10-26",
-    "totalApps": 1,
-    "teamMatches": 210,
-    "rate": 0.004761904761904762
-  },
-  "黄雷": {
-    "name": "黄雷",
-    "firstAppearance": "2024-10-26",
-    "totalApps": 1,
-    "teamMatches": 210,
-    "rate": 0.004761904761904762
-  },
-  "大厨的18号弟弟": {
-    "name": "大厨的18号弟弟",
-    "firstAppearance": "2024-06-29",
-    "totalApps": 1,
-    "teamMatches": 244,
-    "rate": 0.004098360655737705
-  },
-  "艾教练学弟": {
-    "name": "艾教练学弟",
-    "firstAppearance": "2024-10-05",
-    "totalApps": 1,
-    "teamMatches": 216,
-    "rate": 0.004629629629629629
-  },
-  "刘刚": {
-    "name": "刘刚",
-    "firstAppearance": "2022-09-21",
-    "totalApps": 1,
-    "teamMatches": 419,
-    "rate": 0.002386634844868735
-  },
-  "eric10的儿子的同学": {
-    "name": "Eric10的儿子的同学",
-    "firstAppearance": "2023-05-06",
-    "totalApps": 1,
-    "teamMatches": 361,
-    "rate": 0.002770083102493075
-  },
-  "新人19号": {
-    "name": "新人19号",
-    "firstAppearance": "2022-11-16",
-    "totalApps": 1,
-    "teamMatches": 402,
-    "rate": 0.0024875621890547263
-  },
-  "踢法像李渊的教练": {
-    "name": "踢法像李渊的教练",
-    "firstAppearance": "2022-09-10",
-    "totalApps": 1,
-    "teamMatches": 421,
-    "rate": 0.0023752969121140144
-  },
-  "宋宋": {
-    "name": "宋宋",
-    "firstAppearance": "2022-09-03",
-    "totalApps": 1,
-    "teamMatches": 423,
-    "rate": 0.002364066193853428
-  },
-  "黄马甲教练": {
-    "name": "黄马甲教练",
-    "firstAppearance": "2022-09-10",
-    "totalApps": 1,
-    "teamMatches": 421,
-    "rate": 0.0023752969121140144
-  },
-  "杨老师": {
-    "name": "杨老师",
-    "firstAppearance": "2023-09-13",
-    "totalApps": 1,
-    "teamMatches": 327,
-    "rate": 0.0030581039755351682
-  },
-  "小栋的胖朋友": {
-    "name": "小栋的胖朋友",
-    "firstAppearance": "2023-04-15",
-    "totalApps": 1,
-    "teamMatches": 367,
-    "rate": 0.0027247956403269754
-  },
-  "陶骏罗圈腿朋友": {
-    "name": "陶骏罗圈腿朋友",
-    "firstAppearance": "2023-03-11",
-    "totalApps": 1,
-    "teamMatches": 377,
-    "rate": 0.002652519893899204
-  },
-  "琅琊阁的朋友": {
-    "name": "琅琊阁的朋友",
-    "firstAppearance": "2022-07-13",
-    "totalApps": 1,
-    "teamMatches": 438,
-    "rate": 0.00228310502283105
-  },
-  "taribo": {
-    "name": "taribo",
-    "firstAppearance": "2022-01-08",
-    "totalApps": 1,
-    "teamMatches": 469,
-    "rate": 0.0021321961620469083
-  },
-  "vagas的朋友": {
-    "name": "vagas的朋友",
-    "firstAppearance": "2022-07-20",
-    "totalApps": 1,
-    "teamMatches": 436,
-    "rate": 0.0022935779816513763
-  },
-  "梁老师同事": {
-    "name": "梁老师同事",
-    "firstAppearance": "2022-07-09",
-    "totalApps": 1,
-    "teamMatches": 439,
-    "rate": 0.002277904328018223
-  },
-  "姚敏": {
-    "name": "姚敏",
-    "firstAppearance": "2024-07-21",
-    "totalApps": 1,
-    "teamMatches": 238,
-    "rate": 0.004201680672268907
-  },
-  "江江的后腰朋友": {
-    "name": "江江的后腰朋友",
-    "firstAppearance": "2024-06-29",
-    "totalApps": 1,
-    "teamMatches": 244,
-    "rate": 0.004098360655737705
-  },
-  "sky王": {
-    "name": "sky王",
-    "firstAppearance": "2022-09-21",
-    "totalApps": 1,
-    "teamMatches": 419,
-    "rate": 0.002386634844868735
-  },
-  "李渊他哥": {
-    "name": "李渊他哥",
-    "firstAppearance": "2022-12-17",
-    "totalApps": 1,
-    "teamMatches": 393,
-    "rate": 0.002544529262086514
-  },
-  "刺青教练": {
-    "name": "刺青教练",
-    "firstAppearance": "2022-09-10",
-    "totalApps": 1,
-    "teamMatches": 421,
-    "rate": 0.0023752969121140144
-  },
-  "quaresma": {
-    "name": "Quaresma",
-    "firstAppearance": "2022-06-22",
-    "totalApps": 1,
-    "teamMatches": 444,
-    "rate": 0.0022522522522522522
-  },
-  "季巴巴": {
-    "name": "季巴巴",
-    "firstAppearance": "2022-07-09",
-    "totalApps": 1,
-    "teamMatches": 439,
-    "rate": 0.002277904328018223
-  },
-  "万科业主9号": {
-    "name": "万科业主9号",
-    "firstAppearance": "2022-07-13",
-    "totalApps": 1,
-    "teamMatches": 438,
-    "rate": 0.00228310502283105
-  },
-  "吕超": {
-    "name": "吕超",
-    "firstAppearance": "2022-07-09",
-    "totalApps": 1,
-    "teamMatches": 439,
-    "rate": 0.002277904328018223
-  },
-  "小栋": {
-    "name": "小栋",
-    "firstAppearance": "2023-04-15",
-    "totalApps": 1,
-    "teamMatches": 367,
-    "rate": 0.0027247956403269754
-  },
-  "唐志琦": {
-    "name": "唐志琦",
-    "firstAppearance": "2023-06-17",
-    "totalApps": 1,
-    "teamMatches": 351,
-    "rate": 0.002849002849002849
-  },
-  "小唐": {
-    "name": "小唐",
-    "firstAppearance": "2022-01-12",
-    "totalApps": 1,
-    "teamMatches": 468,
-    "rate": 0.002136752136752137
-  },
-  "vagas": {
-    "name": "vagas",
-    "firstAppearance": "2022-07-20",
-    "totalApps": 1,
-    "teamMatches": 436,
-    "rate": 0.0022935779816513763
-  },
-  "王伟杰弟弟": {
-    "name": "王伟杰弟弟",
-    "firstAppearance": "2023-12-23",
-    "totalApps": 1,
-    "teamMatches": 298,
-    "rate": 0.003355704697986577
-  },
-  "edwin": {
-    "name": "Edwin",
-    "firstAppearance": "2022-01-08",
-    "totalApps": 1,
-    "teamMatches": 469,
-    "rate": 0.0021321961620469083
-  },
-  "张波": {
-    "name": "张波",
-    "firstAppearance": "2022-07-09",
-    "totalApps": 1,
-    "teamMatches": 439,
-    "rate": 0.002277904328018223
-  },
-  "万科业主16号": {
-    "name": "万科业主16号",
-    "firstAppearance": "2022-07-13",
-    "totalApps": 1,
-    "teamMatches": 438,
-    "rate": 0.00228310502283105
-  },
-  "万达广场6号的朋友": {
-    "name": "万达广场6号的朋友",
-    "firstAppearance": "2023-11-29",
-    "totalApps": 1,
-    "teamMatches": 305,
-    "rate": 0.003278688524590164
-  },
-  "许军": {
-    "name": "许军",
-    "firstAppearance": "2023-02-25",
-    "totalApps": 1,
-    "teamMatches": 381,
-    "rate": 0.0026246719160104987
-  },
-  "just because": {
-    "name": "just because",
-    "firstAppearance": "2024-01-31",
-    "totalApps": 1,
-    "teamMatches": 287,
-    "rate": 0.003484320557491289
-  },
-  "张鹤": {
-    "name": "张鹤",
-    "firstAppearance": "2024-05-29",
-    "totalApps": 1,
-    "teamMatches": 253,
-    "rate": 0.003952569169960474
-  },
-  "小潘带来的大号杨坤": {
-    "name": "小潘带来的大号杨坤",
-    "firstAppearance": "2024-08-17",
-    "totalApps": 1,
-    "teamMatches": 231,
-    "rate": 0.004329004329004329
-  },
-  "希特勒的夜店老板朋友": {
-    "name": "希特勒的夜店老板朋友",
-    "firstAppearance": "2024-05-29",
-    "totalApps": 1,
-    "teamMatches": 253,
-    "rate": 0.003952569169960474
-  },
-  "武文斌踢中场的朋友": {
-    "name": "武文斌踢中场的朋友",
-    "firstAppearance": "2024-12-11",
-    "totalApps": 1,
-    "teamMatches": 197,
-    "rate": 0.005076142131979695
-  },
-  "王伟杰的朋友田": {
-    "name": "王伟杰的朋友田",
-    "firstAppearance": "2024-10-12",
-    "totalApps": 1,
-    "teamMatches": 214,
-    "rate": 0.004672897196261682
-  },
-  "王腾": {
-    "name": "王腾",
-    "firstAppearance": "2024-10-26",
-    "totalApps": 1,
-    "teamMatches": 210,
-    "rate": 0.004761904761904762
-  },
-  "陶骏的踢后腰朋友": {
-    "name": "陶骏的踢后腰朋友",
-    "firstAppearance": "2024-05-22",
-    "totalApps": 1,
-    "teamMatches": 255,
-    "rate": 0.00392156862745098
-  },
-  "前滩eric的黄毛队友": {
-    "name": "前滩Eric的黄毛队友",
-    "firstAppearance": "2024-12-18",
-    "totalApps": 1,
-    "teamMatches": 195,
-    "rate": 0.005128205128205128
-  },
-  "前滩eric的37号队友": {
-    "name": "前滩Eric的37号队友",
-    "firstAppearance": "2024-12-18",
-    "totalApps": 1,
-    "teamMatches": 195,
-    "rate": 0.005128205128205128
-  },
-  "前滩eric": {
-    "name": "前滩Eric",
-    "firstAppearance": "2024-12-18",
-    "totalApps": 1,
-    "teamMatches": 195,
-    "rate": 0.005128205128205128
-  },
-  "汽车人20号": {
-    "name": "汽车人20号",
-    "firstAppearance": "2024-07-21",
-    "totalApps": 1,
-    "teamMatches": 238,
-    "rate": 0.004201680672268907
-  },
-  "刘洋的朋友": {
-    "name": "刘洋的朋友",
-    "firstAppearance": "2024-06-01",
-    "totalApps": 1,
-    "teamMatches": 252,
-    "rate": 0.003968253968253968
-  },
-  "林遥的朋友": {
-    "name": "林遥的朋友",
-    "firstAppearance": "2024-07-17",
-    "totalApps": 1,
-    "teamMatches": 239,
-    "rate": 0.0041841004184100415
-  },
-  "老朱带来的17号": {
-    "name": "老朱带来的17号",
-    "firstAppearance": "2024-02-24",
-    "totalApps": 1,
-    "teamMatches": 281,
-    "rate": 0.0035587188612099642
-  },
-  "老丁": {
-    "name": "老丁",
-    "firstAppearance": "2024-05-01",
-    "totalApps": 1,
-    "teamMatches": 261,
-    "rate": 0.0038314176245210726
-  },
-  "吉米的德国同事": {
-    "name": "吉米的德国同事",
-    "firstAppearance": "2024-05-15",
-    "totalApps": 1,
-    "teamMatches": 257,
-    "rate": 0.0038910505836575876
-  },
-  "会长叫来的广东小伙": {
-    "name": "会长叫来的广东小伙",
-    "firstAppearance": "2024-12-14",
-    "totalApps": 1,
-    "teamMatches": 196,
-    "rate": 0.00510204081632653
-  },
-  "会长的蓝色10号矮个后卫": {
-    "name": "会长的蓝色10号矮个后卫",
-    "firstAppearance": "2024-12-18",
-    "totalApps": 1,
-    "teamMatches": 195,
-    "rate": 0.005128205128205128
-  },
-  "黄浦区队9号小朋友": {
-    "name": "黄浦区队9号小朋友",
-    "firstAppearance": "2024-06-29",
-    "totalApps": 1,
-    "teamMatches": 244,
-    "rate": 0.004098360655737705
-  },
-  "黄雷的马来同事": {
-    "name": "黄雷的马来同事",
-    "firstAppearance": "2024-10-26",
-    "totalApps": 1,
-    "teamMatches": 210,
-    "rate": 0.004761904761904762
-  },
-  "皇马henny gao": {
-    "name": "皇马Henny Gao",
-    "firstAppearance": "2024-09-04",
-    "totalApps": 1,
-    "teamMatches": 226,
-    "rate": 0.004424778761061947
-  },
-  "皇马徐老": {
-    "name": "皇马徐老",
-    "firstAppearance": "2024-09-04",
-    "totalApps": 1,
-    "teamMatches": 226,
-    "rate": 0.004424778761061947
-  },
-  "皇马武丽峰": {
-    "name": "皇马武丽峰",
-    "firstAppearance": "2024-09-04",
-    "totalApps": 1,
-    "teamMatches": 226,
-    "rate": 0.004424778761061947
-  },
-  "飞云的粉色裤子朋友": {
-    "name": "飞云的粉色裤子朋友",
-    "firstAppearance": "2024-05-15",
-    "totalApps": 1,
-    "teamMatches": 257,
-    "rate": 0.0038910505836575876
-  },
-  "大厨的4号弟弟": {
-    "name": "大厨的4号弟弟",
-    "firstAppearance": "2024-06-29",
-    "totalApps": 1,
-    "teamMatches": 244,
-    "rate": 0.004098360655737705
-  },
-  "常教练": {
-    "name": "常教练",
-    "firstAppearance": "2024-05-01",
-    "totalApps": 1,
-    "teamMatches": 261,
-    "rate": 0.0038314176245210726
-  },
-  "彭彭朋友": {
-    "name": "彭彭朋友",
-    "firstAppearance": "2022-10-26",
-    "totalApps": 1,
-    "teamMatches": 408,
-    "rate": 0.0024509803921568627
-  },
-  "陈通朋友2": {
-    "name": "陈通朋友2",
-    "firstAppearance": "2023-03-25",
-    "totalApps": 1,
-    "teamMatches": 373,
-    "rate": 0.002680965147453083
-  },
-  "陈通的申花队友": {
-    "name": "陈通的申花队友",
-    "firstAppearance": "2023-03-25",
-    "totalApps": 1,
-    "teamMatches": 373,
-    "rate": 0.002680965147453083
-  },
-  "make": {
-    "name": "MAKE",
-    "firstAppearance": "2022-08-31",
-    "totalApps": 1,
-    "teamMatches": 424,
-    "rate": 0.0023584905660377358
-  },
-  "张伟朋友": {
-    "name": "张伟朋友",
-    "firstAppearance": "2022-09-24",
-    "totalApps": 1,
-    "teamMatches": 418,
-    "rate": 0.0023923444976076554
-  },
-  "路人甲": {
-    "name": "路人甲",
-    "firstAppearance": "2022-10-22",
-    "totalApps": 1,
-    "teamMatches": 409,
-    "rate": 0.0024449877750611247
-  },
-  "刘灏": {
-    "name": "刘灏",
-    "firstAppearance": "2022-10-26",
-    "totalApps": 1,
-    "teamMatches": 408,
-    "rate": 0.0024509803921568627
-  },
-  "胡教练": {
-    "name": "胡教练",
-    "firstAppearance": "2022-09-10",
-    "totalApps": 1,
-    "teamMatches": 421,
-    "rate": 0.0023752969121140144
-  },
-  "leo带眼镜26号瘦高个": {
-    "name": "LEO带眼镜26号瘦高个",
-    "firstAppearance": "2023-11-08",
-    "totalApps": 1,
-    "teamMatches": 311,
-    "rate": 0.003215434083601286
-  },
-  "kimigor": {
-    "name": "KIMIGOR",
-    "firstAppearance": "2023-04-22",
-    "totalApps": 1,
-    "teamMatches": 365,
-    "rate": 0.0027397260273972603
-  },
-  "henry wan": {
-    "name": "Henry wan",
-    "firstAppearance": "2023-06-10",
-    "totalApps": 1,
-    "teamMatches": 352,
-    "rate": 0.002840909090909091
-  },
-  "小栋的3号朋友": {
-    "name": "小栋的3号朋友",
-    "firstAppearance": "2023-04-15",
-    "totalApps": 1,
-    "teamMatches": 367,
-    "rate": 0.0027247956403269754
-  },
-  "吴玮": {
-    "name": "吴玮",
-    "firstAppearance": "2023-04-19",
-    "totalApps": 1,
-    "teamMatches": 366,
-    "rate": 0.00273224043715847
-  },
-  "王伟杰朋友": {
-    "name": "王伟杰朋友",
-    "firstAppearance": "2023-04-19",
-    "totalApps": 1,
-    "teamMatches": 366,
-    "rate": 0.00273224043715847
-  },
-  "王刚的学生": {
-    "name": "王刚的学生",
-    "firstAppearance": "2023-07-05",
-    "totalApps": 1,
-    "teamMatches": 346,
-    "rate": 0.002890173410404624
-  },
-  "万达广场6号": {
-    "name": "万达广场6号",
-    "firstAppearance": "2023-11-29",
-    "totalApps": 1,
-    "teamMatches": 305,
-    "rate": 0.003278688524590164
-  },
-  "刘文彬": {
-    "name": "刘文彬",
-    "firstAppearance": "2023-02-25",
-    "totalApps": 1,
-    "teamMatches": 381,
-    "rate": 0.0026246719160104987
-  },
-  "凌晶的矮个朋友": {
-    "name": "凌晶的矮个朋友",
-    "firstAppearance": "2023-01-18",
-    "totalApps": 1,
-    "teamMatches": 390,
-    "rate": 0.002564102564102564
-  },
-  "范佩西的朋友": {
-    "name": "范佩西的朋友",
-    "firstAppearance": "2023-04-29",
-    "totalApps": 1,
-    "teamMatches": 363,
-    "rate": 0.0027548209366391185
-  }
+  "姜珂":{name:"姜珂",firstAppearance:"2021-01-30",totalApps:441,teamMatches:539,rate:0.8181818181818182},
+  "金辉":{name:"金辉",firstAppearance:"2022-03-09",totalApps:373,teamMatches:452,rate:0.8252212389380531},
+  "张伟":{name:"张伟",firstAppearance:"2021-01-30",totalApps:252,teamMatches:539,rate:0.4675324675324675},
+  "严俊":{name:"严俊",firstAppearance:"2021-01-30",totalApps:243,teamMatches:539,rate:0.45083487940630795},
+  "杨坤":{name:"杨坤",firstAppearance:"2021-01-30",totalApps:217,teamMatches:539,rate:0.4025974025974026},
+  "罗玛尼":{name:"罗玛尼",firstAppearance:"2026-05-23",totalApps:47,teamMatches:62,rate:0.7580645161290323},
+  "强尼二世":{name:"强尼二世",firstAppearance:"2022-01-29",totalApps:62,teamMatches:463,rate:0.13390928725701945},
+  "杨坚":{name:"杨坚",firstAppearance:"2026-05-21",totalApps:19,teamMatches:63,rate:0.30158730158730157},
+  "刘立宇":{name:"刘立宇",firstAppearance:"2026-04-16",totalApps:18,teamMatches:72,rate:0.25},
+  "麦超":{name:"麦超",firstAppearance:"2021-03-27",totalApps:305,teamMatches:533,rate:0.5722326454033771},
+  "潘磊":{name:"潘磊",firstAppearance:"2023-09-13",totalApps:203,teamMatches:327,rate:0.6207951070336392},
+  "彭利平":{name:"彭利平",firstAppearance:"2021-01-30",totalApps:241,teamMatches:539,rate:0.44712430426716143},
+  "黄纲":{name:"黄纲",firstAppearance:"2021-01-30",totalApps:262,teamMatches:539,rate:0.48608534322820035},
+  "鲍梁剑":{name:"鲍梁剑",firstAppearance:"2021-10-27",totalApps:224,teamMatches:489,rate:0.45807770961145194},
+  "老徐":{name:"老徐",firstAppearance:"2021-11-03",totalApps:279,teamMatches:487,rate:0.5728952772073922},
+  "陶骏":{name:"陶骏",firstAppearance:"2021-01-30",totalApps:284,teamMatches:539,rate:0.5269016697588126},
+  "鲍澜云":{name:"鲍澜云",firstAppearance:"2021-05-28",totalApps:201,teamMatches:524,rate:0.383587786259542},
+  "朱寿卿":{name:"朱寿卿",firstAppearance:"2021-01-30",totalApps:109,teamMatches:539,rate:0.20222634508348794},
+  "鲁尼":{name:"鲁尼",firstAppearance:"2021-01-30",totalApps:193,teamMatches:539,rate:0.3580705009276438},
+  "胡磊":{name:"胡磊",firstAppearance:"2021-10-30",totalApps:119,teamMatches:488,rate:0.24385245901639344},
+  "倪海":{name:"倪海",firstAppearance:"2021-08-14",totalApps:99,teamMatches:507,rate:0.1952662721893491},
+  "姚魏":{name:"姚魏",firstAppearance:"2023-02-11",totalApps:106,teamMatches:385,rate:0.2753246753246753},
+  "夏浩":{name:"夏浩",firstAppearance:"2021-01-30",totalApps:160,teamMatches:539,rate:0.29684601113172543},
+  "邓涛":{name:"邓涛",firstAppearance:"2021-09-06",totalApps:119,teamMatches:500,rate:0.238},
+  "曹峰":{name:"曹峰",firstAppearance:"2021-01-30",totalApps:234,teamMatches:539,rate:0.43413729128014844},
+  "季贝赢":{name:"季贝赢",firstAppearance:"2021-02-06",totalApps:141,teamMatches:538,rate:0.2620817843866171},
+  "阿荣":{name:"阿荣",firstAppearance:"2023-10-11",totalApps:57,teamMatches:319,rate:0.1786833855799373},
+  "艾海提":{name:"艾海提",firstAppearance:"2023-11-29",totalApps:62,teamMatches:305,rate:0.20327868852459016},
+  "盛建中":{name:"盛建中",firstAppearance:"2021-01-30",totalApps:164,teamMatches:539,rate:0.3042671614100185},
+  "陆晓巍":{name:"陆晓巍",firstAppearance:"2021-07-27",totalApps:104,teamMatches:512,rate:0.203125},
+  "童超":{name:"童超",firstAppearance:"2021-02-06",totalApps:99,teamMatches:538,rate:0.18401486988847585},
+  "吴从宝":{name:"吴从宝",firstAppearance:"2024-06-05",totalApps:48,teamMatches:251,rate:0.19123505976095617},
+  "丁丁":{name:"丁丁",firstAppearance:"2026-04-16",totalApps:30,teamMatches:72,rate:0.4166666666666667},
+  "朱晓程":{name:"朱晓程",firstAppearance:"2021-01-30",totalApps:33,teamMatches:539,rate:0.061224489795918366},
+  "刘洋":{name:"刘洋",firstAppearance:"2021-04-03",totalApps:88,teamMatches:532,rate:0.16541353383458646},
+  "吴能":{name:"吴能",firstAppearance:"2024-05-01",totalApps:31,teamMatches:261,rate:0.11877394636015326},
+  "李浩":{name:"李浩",firstAppearance:"2023-05-31",totalApps:84,teamMatches:355,rate:0.23661971830985915},
+  "steven li":{name:"Steven Li",firstAppearance:"2023-10-21",totalApps:31,teamMatches:316,rate:0.0981012658227848},
+  "赵威":{name:"赵威",firstAppearance:"2021-01-30",totalApps:89,teamMatches:539,rate:0.16512059369202226},
+  "曹胜飞":{name:"曹胜飞",firstAppearance:"2024-05-29",totalApps:51,teamMatches:253,rate:0.2015810276679842},
+  "金建明":{name:"金建明",firstAppearance:"2021-07-17",totalApps:77,teamMatches:514,rate:0.14980544747081712},
+  "邱天乐":{name:"邱天乐",firstAppearance:"2024-09-21",totalApps:35,teamMatches:220,rate:0.1590909090909091},
+  "薛峰":{name:"薛峰",firstAppearance:"2022-07-06",totalApps:91,teamMatches:440,rate:0.20681818181818182},
+  "孙云柯":{name:"孙云柯",firstAppearance:"2025-05-24",totalApps:27,teamMatches:159,rate:0.16981132075471697},
+  "王季":{name:"王季",firstAppearance:"2021-05-01",totalApps:118,teamMatches:528,rate:0.22348484848484848},
+  "yeti":{name:"Yeti",firstAppearance:"2026-08-15",totalApps:21,teamMatches:38,rate:0.5526315789473685},
+  "彭钢":{name:"彭钢",firstAppearance:"2021-03-06",totalApps:118,teamMatches:536,rate:0.22014925373134328},
+  "李渊":{name:"李渊",firstAppearance:"2021-01-30",totalApps:108,teamMatches:539,rate:0.20037105751391465},
+  "顾嘉树":{name:"顾嘉树",firstAppearance:"2021-01-30",totalApps:117,teamMatches:539,rate:0.21706864564007422},
+  "孙鸣杰":{name:"孙鸣杰",firstAppearance:"2022-02-09",totalApps:101,teamMatches:460,rate:0.21956521739130436},
+  "闵栋":{name:"闵栋",firstAppearance:"2025-01-11",totalApps:19,teamMatches:188,rate:0.10106382978723404},
+  "王刚":{name:"王刚",firstAppearance:"2021-01-30",totalApps:74,teamMatches:539,rate:0.137291280148423},
+  "王积鹏":{name:"王积鹏",firstAppearance:"2021-02-06",totalApps:91,teamMatches:538,rate:0.1691449814126394},
+  "joe":{name:"JOE",firstAppearance:"2025-06-07",totalApps:18,teamMatches:155,rate:0.11612903225806452},
+  "张立尧":{name:"张立尧",firstAppearance:"2024-09-21",totalApps:17,teamMatches:220,rate:0.07727272727272727},
+  "jimmy":{name:"jimmy",firstAppearance:"2022-10-19",totalApps:46,teamMatches:410,rate:0.11219512195121951},
+  "夏泉":{name:"夏泉",firstAppearance:"2021-03-19",totalApps:80,teamMatches:534,rate:0.149812734082397},
+  "阳阳阳":{name:"阳阳阳",firstAppearance:"2021-09-28",totalApps:53,teamMatches:496,rate:0.10685483870967742},
+  "凌晶":{name:"凌晶",firstAppearance:"2021-01-30",totalApps:52,teamMatches:539,rate:0.09647495361781076},
+  "傅于":{name:"傅于",firstAppearance:"2021-03-19",totalApps:85,teamMatches:534,rate:0.15917602996254682},
+  "黄天翔":{name:"黄天翔",firstAppearance:"2023-09-13",totalApps:69,teamMatches:327,rate:0.21100917431192662},
+  "杨勇":{name:"杨勇",firstAppearance:"2021-01-30",totalApps:80,teamMatches:539,rate:0.14842300556586271},
+  "陈彦孚":{name:"陈彦孚",firstAppearance:"2021-03-27",totalApps:78,teamMatches:533,rate:0.14634146341463414},
+  "朱艺华":{name:"朱艺华",firstAppearance:"2021-10-27",totalApps:74,teamMatches:489,rate:0.15132924335378323},
+  "杨洪星":{name:"杨洪星",firstAppearance:"2022-10-15",totalApps:73,teamMatches:411,rate:0.17761557177615572},
+  "朱帅":{name:"朱帅",firstAppearance:"2024-09-04",totalApps:23,teamMatches:226,rate:0.10176991150442478},
+  "孔垂圣":{name:"孔垂圣",firstAppearance:"2021-01-30",totalApps:47,teamMatches:539,rate:0.08719851576994433},
+  "谷先强":{name:"谷先强",firstAppearance:"2025-04-23",totalApps:20,teamMatches:167,rate:0.11976047904191617},
+  "韩猛":{name:"韩猛",firstAppearance:"2024-09-21",totalApps:25,teamMatches:220,rate:0.11363636363636363},
+  "王鑫":{name:"王鑫",firstAppearance:"2026-09-10",totalApps:10,teamMatches:31,rate:0.3225806451612903},
+  "张毅达":{name:"张毅达",firstAppearance:"2025-08-13",totalApps:13,teamMatches:137,rate:0.0948905109489051},
+  "林遥":{name:"林遥",firstAppearance:"2024-06-22",totalApps:34,teamMatches:246,rate:0.13821138211382114},
+  "王聪":{name:"王聪",firstAppearance:"2024-03-20",totalApps:12,teamMatches:273,rate:0.04395604395604396},
+  "devil":{name:"Devil",firstAppearance:"2026-05-23",totalApps:9,teamMatches:62,rate:0.14516129032258066},
+  "陆扬":{name:"陆扬",firstAppearance:"2021-03-06",totalApps:54,teamMatches:536,rate:0.10074626865671642},
+  "陈烨":{name:"陈烨",firstAppearance:"2022-01-08",totalApps:36,teamMatches:469,rate:0.0767590618336887},
+  "希特勒":{name:"希特勒",firstAppearance:"2023-09-27",totalApps:46,teamMatches:323,rate:0.14241486068111456},
+  "邱凯奇":{name:"邱凯奇",firstAppearance:"2025-03-13",totalApps:17,teamMatches:178,rate:0.09550561797752809},
+  "虞虎杰":{name:"虞虎杰",firstAppearance:"2021-05-28",totalApps:51,teamMatches:524,rate:0.09732824427480916},
+  "tony yao":{name:"Tony Yao",firstAppearance:"2023-03-11",totalApps:48,teamMatches:377,rate:0.1273209549071618},
+  "唐铭泽":{name:"唐铭泽",firstAppearance:"2023-10-21",totalApps:45,teamMatches:316,rate:0.14240506329113925},
+  "飞云":{name:"飞云",firstAppearance:"2021-02-06",totalApps:47,teamMatches:538,rate:0.08736059479553904},
+  "崔光润":{name:"崔光润",firstAppearance:"2025-08-09",totalApps:10,teamMatches:138,rate:0.07246376811594203},
+  "赵玉明":{name:"赵玉明",firstAppearance:"2025-03-19",totalApps:14,teamMatches:176,rate:0.07954545454545454},
+  "段晓敏":{name:"段晓敏",firstAppearance:"2021-03-06",totalApps:48,teamMatches:536,rate:0.08955223880597014},
+  "金鑫":{name:"金鑫",firstAppearance:"2023-09-16",totalApps:46,teamMatches:326,rate:0.1411042944785276},
+  "周潍":{name:"周潍",firstAppearance:"2023-06-24",totalApps:9,teamMatches:349,rate:0.025787965616045846},
+  "andy":{name:"Andy",firstAppearance:"2021-01-30",totalApps:36,teamMatches:539,rate:0.06679035250463822},
+  "carlo":{name:"Carlo",firstAppearance:"2026-11-12",totalApps:7,teamMatches:13,rate:0.5384615384615384},
+  "fm的leo":{name:"FM的Leo",firstAppearance:"2026-07-23",totalApps:7,teamMatches:45,rate:0.15555555555555556},
+  "fm带球小能手":{name:"FM带球小能手",firstAppearance:"2026-06-04",totalApps:7,teamMatches:59,rate:0.11864406779661017},
+  "九牛一羊毛":{name:"九牛一羊毛",firstAppearance:"2025-11-15",totalApps:10,teamMatches:111,rate:0.09009009009009009},
+  "大宝":{name:"大宝",firstAppearance:"2021-03-13",totalApps:38,teamMatches:535,rate:0.07102803738317758},
+  "小吴":{name:"小吴",firstAppearance:"2021-03-13",totalApps:42,teamMatches:535,rate:0.07850467289719626},
+  "郁壮鸿":{name:"郁壮鸿",firstAppearance:"2021-01-30",totalApps:39,teamMatches:539,rate:0.07235621521335807},
+  "刘智强":{name:"刘智强",firstAppearance:"2022-10-15",totalApps:20,teamMatches:411,rate:0.04866180048661801},
+  "老池":{name:"老池",firstAppearance:"2024-11-02",totalApps:7,teamMatches:208,rate:0.03365384615384615},
+  "迪力":{name:"迪力",firstAppearance:"2024-11-02",totalApps:13,teamMatches:208,rate:0.0625},
+  "janus":{name:"Janus",firstAppearance:"2026-04-11",totalApps:6,teamMatches:73,rate:0.0821917808219178},
+  "红队德罗巴":{name:"红队德罗巴",firstAppearance:"2025-11-15",totalApps:9,teamMatches:111,rate:0.08108108108108109},
+  "蒋光太":{name:"蒋光太",firstAppearance:"2023-09-27",totalApps:36,teamMatches:323,rate:0.11145510835913312},
+  "尤登攀":{name:"尤登攀",firstAppearance:"2022-07-09",totalApps:30,teamMatches:439,rate:0.0683371298405467},
+  "张一君":{name:"张一君",firstAppearance:"2021-06-05",totalApps:35,teamMatches:523,rate:0.06692160611854685},
+  "宫磊":{name:"宫磊",firstAppearance:"2022-08-17",totalApps:35,teamMatches:428,rate:0.08177570093457943},
+  "王小二蛮":{name:"王小二蛮",firstAppearance:"2023-10-28",totalApps:31,teamMatches:314,rate:0.09872611464968153},
+  "ronnie":{name:"ronnie",firstAppearance:"2021-10-02",totalApps:30,teamMatches:495,rate:0.06060606060606061},
+  "徐亮":{name:"徐亮",firstAppearance:"2022-10-26",totalApps:32,teamMatches:408,rate:0.0784313725490196},
+  "陈国樑":{name:"陈国樑",firstAppearance:"2021-08-14",totalApps:21,teamMatches:507,rate:0.04142011834319527},
+  "陈之浩":{name:"陈之浩",firstAppearance:"2021-10-27",totalApps:31,teamMatches:489,rate:0.06339468302658487},
+  "小汤":{name:"小汤",firstAppearance:"2026-10-13",totalApps:5,teamMatches:22,rate:0.22727272727272727},
+  "邓楠":{name:"邓楠",firstAppearance:"2026-09-12",totalApps:5,teamMatches:30,rate:0.16666666666666666},
+  "忠宝":{name:"忠宝",firstAppearance:"2026-06-04",totalApps:5,teamMatches:59,rate:0.0847457627118644},
+  "fm小虎":{name:"FM小虎",firstAppearance:"2026-07-23",totalApps:5,teamMatches:45,rate:0.1111111111111111},
+  "风":{name:"风",firstAppearance:"2026-10-17",totalApps:5,teamMatches:20,rate:0.25},
+  "新人汤姆":{name:"新人汤姆",firstAppearance:"2026-05-21",totalApps:5,teamMatches:63,rate:0.07936507936507936},
+  "曹璟":{name:"曹璟",firstAppearance:"2022-06-05",totalApps:24,teamMatches:449,rate:0.053452115812917596},
+  "赵超雄":{name:"赵超雄",firstAppearance:"2022-11-26",totalApps:21,teamMatches:399,rate:0.05263157894736842},
+  "焦盐":{name:"焦盐",firstAppearance:"2025-08-06",totalApps:5,teamMatches:139,rate:0.03597122302158273},
+  "彭飞":{name:"彭飞",firstAppearance:"2022-07-16",totalApps:21,teamMatches:437,rate:0.04805491990846682},
+  "jimmy楚":{name:"Jimmy楚",firstAppearance:"2023-09-13",totalApps:26,teamMatches:327,rate:0.07951070336391437},
+  "薛伟":{name:"薛伟",firstAppearance:"2023-08-12",totalApps:18,teamMatches:336,rate:0.05357142857142857},
+  "老顾":{name:"老顾",firstAppearance:"2021-10-12",totalApps:9,teamMatches:492,rate:0.018292682926829267},
+  "陶陶的大金链子同学":{name:"陶陶的大金链子同学",firstAppearance:"2024-01-31",totalApps:11,teamMatches:287,rate:0.03832752613240418},
+  "fm治国":{name:"FM治国",firstAppearance:"2026-05-21",totalApps:4,teamMatches:63,rate:0.06349206349206349},
+  "fm阿虎的男友":{name:"FM阿虎的男友",firstAppearance:"2026-07-23",totalApps:4,teamMatches:45,rate:0.08888888888888889},
+  "张杰":{name:"张杰",firstAppearance:"2025-04-09",totalApps:6,teamMatches:171,rate:0.03508771929824561},
+  "6号uu":{name:"6号UU",firstAppearance:"2025-11-29",totalApps:6,teamMatches:107,rate:0.056074766355140186},
+  "江江":{name:"江江",firstAppearance:"2024-06-22",totalApps:18,teamMatches:246,rate:0.07317073170731707},
+  "赵敏":{name:"赵敏",firstAppearance:"2021-05-15",totalApps:17,teamMatches:526,rate:0.03231939163498099},
+  "孙海平":{name:"孙海平",firstAppearance:"2025-11-22",totalApps:4,teamMatches:109,rate:0.03669724770642202},
+  "王文旭":{name:"王文旭",firstAppearance:"2024-03-02",totalApps:12,teamMatches:279,rate:0.043010752688172046},
+  "张卫":{name:"张卫",firstAppearance:"2025-11-15",totalApps:7,teamMatches:111,rate:0.06306306306306306},
+  "辛巴":{name:"辛巴",firstAppearance:"2023-02-25",totalApps:5,teamMatches:381,rate:0.013123359580052493},
+  "琅琊阁":{name:"琅琊阁",firstAppearance:"2022-01-12",totalApps:20,teamMatches:468,rate:0.042735042735042736},
+  "fm的will":{name:"FM的WILL",firstAppearance:"2026-11-12",totalApps:3,teamMatches:13,rate:0.23076923076923078},
+  "carlo的韩国朋友":{name:"Carlo的韩国朋友",firstAppearance:"2026-11-19",totalApps:3,teamMatches:11,rate:0.2727272727272727},
+  "李铸澎":{name:"李铸澎",firstAppearance:"2026-10-31",totalApps:3,teamMatches:16,rate:0.1875},
+  "noot速度很快的边后卫":{name:"noot速度很快的边后卫",firstAppearance:"2026-10-10",totalApps:3,teamMatches:23,rate:0.13043478260869565},
+  "陈晋一":{name:"陈晋一",firstAppearance:"2025-11-12",totalApps:5,teamMatches:112,rate:0.044642857142857144},
+  "王俊琦":{name:"王俊琦",firstAppearance:"2022-10-19",totalApps:18,teamMatches:410,rate:0.04390243902439024},
+  "贝毅":{name:"贝毅",firstAppearance:"2023-06-10",totalApps:18,teamMatches:352,rate:0.05113636363636364},
+  "王伟杰":{name:"王伟杰",firstAppearance:"2023-04-19",totalApps:6,teamMatches:366,rate:0.01639344262295082},
+  "王新尧":{name:"王新尧",firstAppearance:"2023-10-28",totalApps:17,teamMatches:314,rate:0.054140127388535034},
+  "养乐多":{name:"养乐多",firstAppearance:"2024-06-15",totalApps:5,teamMatches:248,rate:0.020161290322580645},
+  "伊特":{name:"伊特",firstAppearance:"2025-01-11",totalApps:3,teamMatches:188,rate:0.015957446808510637},
+  "kaka":{name:"KAKA",firstAppearance:"2025-03-13",totalApps:5,teamMatches:178,rate:0.028089887640449437},
+  "艾麦提":{name:"艾麦提",firstAppearance:"2023-11-29",totalApps:7,teamMatches:305,rate:0.022950819672131147},
+  "主演":{name:"主演",firstAppearance:"2023-10-28",totalApps:13,teamMatches:314,rate:0.041401273885350316},
+  "杨华青":{name:"杨华青",firstAppearance:"2026-09-20",totalApps:2,teamMatches:27,rate:0.07407407407407407},
+  "张琦":{name:"张琦",firstAppearance:"2026-10-24",totalApps:2,teamMatches:18,rate:0.1111111111111111},
+  "闵栋的戴眼镜边后卫":{name:"闵栋的戴眼镜边后卫",firstAppearance:"2026-11-26",totalApps:2,teamMatches:9,rate:0.2222222222222222},
+  "闵栋的梳辫子胖朋友":{name:"闵栋的梳辫子胖朋友",firstAppearance:"2026-11-26",totalApps:2,teamMatches:9,rate:0.2222222222222222},
+  "闵栋的蓝色短裤壮小伙":{name:"闵栋的蓝色短裤壮小伙",firstAppearance:"2026-11-26",totalApps:2,teamMatches:9,rate:0.2222222222222222},
+  "闵栋的朋友18号卡塞米罗":{name:"闵栋的朋友18号卡塞米罗",firstAppearance:"2026-11-26",totalApps:2,teamMatches:9,rate:0.2222222222222222},
+  "俞彥":{name:"俞彥",firstAppearance:"2026-10-24",totalApps:2,teamMatches:18,rate:0.1111111111111111},
+  "王子辰":{name:"王子辰",firstAppearance:"2026-11-28",totalApps:2,teamMatches:8,rate:0.25},
+  "石晔":{name:"石晔",firstAppearance:"2026-06-18",totalApps:2,teamMatches:55,rate:0.03636363636363636},
+  "薛锦涛":{name:"薛锦涛",firstAppearance:"2026-10-22",totalApps:2,teamMatches:19,rate:0.10526315789473684},
+  "散客：梁志鹏":{name:"散客：梁志鹏",firstAppearance:"2026-04-18",totalApps:2,teamMatches:71,rate:0.028169014084507043},
+  "江帆":{name:"江帆",firstAppearance:"2026-10-15",totalApps:2,teamMatches:21,rate:0.09523809523809523},
+  "陈子涵":{name:"陈子涵",firstAppearance:"2026-10-08",totalApps:2,teamMatches:24,rate:0.08333333333333333},
+  "david":{name:"DAVID",firstAppearance:"2026-11-07",totalApps:2,teamMatches:14,rate:0.14285714285714285},
+  "追梦花花":{name:"追梦花花",firstAppearance:"2026-10-15",totalApps:2,teamMatches:21,rate:0.09523809523809523},
+  "十三信徒":{name:"十三信徒",firstAppearance:"2026-10-08",totalApps:2,teamMatches:24,rate:0.08333333333333333},
+  "郭子瑞":{name:"郭子瑞",firstAppearance:"2026-10-08",totalApps:2,teamMatches:24,rate:0.08333333333333333},
+  "门将小马达":{name:"门将小马达",firstAppearance:"2026-09-17",totalApps:2,teamMatches:29,rate:0.06896551724137931},
+  "戴胜华":{name:"戴胜华",firstAppearance:"2026-08-13",totalApps:2,teamMatches:39,rate:0.05128205128205128},
+  "forza milan":{name:"Forza Milan",firstAppearance:"2026-10-08",totalApps:2,teamMatches:24,rate:0.08333333333333333},
+  "dean":{name:"DEAN",firstAppearance:"2026-10-10",totalApps:2,teamMatches:23,rate:0.08695652173913043},
+  "梁琦":{name:"梁琦",firstAppearance:"2026-10-10",totalApps:2,teamMatches:23,rate:0.08695652173913043},
+  "张浩":{name:"张浩",firstAppearance:"2026-08-15",totalApps:2,teamMatches:38,rate:0.05263157894736842},
+  "热木":{name:"热木",firstAppearance:"2026-07-04",totalApps:2,teamMatches:50,rate:0.04},
+  "julien":{name:"Julien",firstAppearance:"2026-07-09",totalApps:2,teamMatches:49,rate:0.04081632653061224},
+  "低调也是奢华":{name:"低调也是奢华",firstAppearance:"2026-05-16",totalApps:2,teamMatches:64,rate:0.03125},
+  "薛超":{name:"薛超",firstAppearance:"2021-07-20",totalApps:12,teamMatches:513,rate:0.023391812865497075},
+  "陈云伟":{name:"陈云伟",firstAppearance:"2023-12-30",totalApps:6,teamMatches:296,rate:0.02027027027027027},
+  "gary":{name:"gary",firstAppearance:"2021-08-07",totalApps:11,teamMatches:509,rate:0.021611001964636542},
+  "冯强":{name:"冯强",firstAppearance:"2022-01-22",totalApps:11,teamMatches:465,rate:0.023655913978494623},
+  "胡亚峰":{name:"胡亚峰",firstAppearance:"2023-03-01",totalApps:6,teamMatches:380,rate:0.015789473684210527},
+  "孟亮":{name:"孟亮",firstAppearance:"2021-11-03",totalApps:8,teamMatches:487,rate:0.01642710472279261},
+  "小姜":{name:"小姜",firstAppearance:"2023-06-21",totalApps:8,teamMatches:350,rate:0.022857142857142857},
+  "tommy":{name:"Tommy",firstAppearance:"2021-08-31",totalApps:10,teamMatches:502,rate:0.0199203187250996},
+  "万佳和":{name:"万佳和",firstAppearance:"2021-10-27",totalApps:10,teamMatches:489,rate:0.02044989775051125},
+  "孙茂华":{name:"孙茂华",firstAppearance:"2024-06-01",totalApps:10,teamMatches:252,rate:0.03968253968253968},
+  "范君麟":{name:"范君麟",firstAppearance:"2025-05-24",totalApps:2,teamMatches:159,rate:0.012578616352201259},
+  "萨拉木":{name:"萨拉木",firstAppearance:"2025-05-14",totalApps:2,teamMatches:162,rate:0.012345679012345678},
+  "老刘队":{name:"老刘队",firstAppearance:"2025-05-10",totalApps:2,teamMatches:163,rate:0.012269938650306749},
+  "ablat":{name:"ablat",firstAppearance:"2025-05-07",totalApps:3,teamMatches:164,rate:0.018292682926829267},
+  "陆超":{name:"陆超",firstAppearance:"2025-11-05",totalApps:3,teamMatches:114,rate:0.02631578947368421},
+  "thirty":{name:"Thirty",firstAppearance:"2023-11-15",totalApps:7,teamMatches:309,rate:0.022653721682847898},
+  "洪斌":{name:"洪斌",firstAppearance:"2021-08-17",totalApps:9,teamMatches:506,rate:0.017786561264822136},
+  "薛峰朋友":{name:"薛峰朋友",firstAppearance:"2023-12-13",totalApps:9,teamMatches:301,rate:0.029900332225913623},
+  "蒋家平":{name:"蒋家平",firstAppearance:"2023-05-13",totalApps:9,teamMatches:359,rate:0.025069637883008356},
+  "eliot":{name:"Eliot",firstAppearance:"2023-07-01",totalApps:3,teamMatches:347,rate:0.008645533141210375},
+  "ynuo":{name:"YNUO",firstAppearance:"2024-12-14",totalApps:4,teamMatches:196,rate:0.02040816326530612},
+  "ray":{name:"Ray",firstAppearance:"2021-03-19",totalApps:8,teamMatches:534,rate:0.0149812734082397},
+  "李伟":{name:"李伟",firstAppearance:"2021-03-19",totalApps:8,teamMatches:534,rate:0.0149812734082397},
+  "林蔚":{name:"林蔚",firstAppearance:"2023-10-28",totalApps:8,teamMatches:314,rate:0.025477707006369428},
+  "林君瑞":{name:"林君瑞",firstAppearance:"2024-09-21",totalApps:2,teamMatches:220,rate:0.00909090909090909},
+  "秦大夫":{name:"秦大夫",firstAppearance:"2024-09-21",totalApps:7,teamMatches:220,rate:0.031818181818181815},
+  "李俊":{name:"李俊",firstAppearance:"2021-03-06",totalApps:7,teamMatches:536,rate:0.013059701492537313},
+  "王琪":{name:"王琪",firstAppearance:"2021-10-27",totalApps:7,teamMatches:489,rate:0.014314928425357873},
+  "sky":{name:"sky",firstAppearance:"2021-11-10",totalApps:7,teamMatches:485,rate:0.01443298969072165},
+  "董佳豪":{name:"董佳豪",firstAppearance:"2026-09-20",totalApps:1,teamMatches:27,rate:0.037037037037037035},
+  "老吴队的个子高的边后卫":{name:"老吴队的个子高的边后卫",firstAppearance:"2026-09-20",totalApps:1,teamMatches:27,rate:0.037037037037037035},
+  "老吴队的长发边后卫":{name:"老吴队的长发边后卫",firstAppearance:"2026-09-20",totalApps:1,teamMatches:27,rate:0.037037037037037035},
+  "老吴队的矮个子边后卫":{name:"老吴队的矮个子边后卫",firstAppearance:"2026-12-27",totalApps:1,teamMatches:1,rate:1.0},
+  "散客tony":{name:"散客TONY",firstAppearance:"2026-12-17",totalApps:1,teamMatches:3,rate:0.3333333333333333},
+  "闵栋的白色队中锋":{name:"闵栋的白色队中锋",firstAppearance:"2026-12-10",totalApps:1,teamMatches:5,rate:0.2},
+  "闵栋的白色队米色衣服":{name:"闵栋的白色队米色衣服",firstAppearance:"2026-12-10",totalApps:1,teamMatches:5,rate:0.2},
+  "闵栋的白色队41号rice":{name:"闵栋的白色队41号rice",firstAppearance:"2026-12-10",totalApps:1,teamMatches:5,rate:0.2},
+  "yeti的朋友":{name:"Yeti的朋友",firstAppearance:"2026-12-12",totalApps:1,teamMatches:4,rate:0.25},
+  "朱懿":{name:"朱懿",firstAppearance:"2026-12-12",totalApps:1,teamMatches:4,rate:0.25},
+  "noot的朋友hang":{name:"noot的朋友hang",firstAppearance:"2026-10-24",totalApps:1,teamMatches:18,rate:0.05555555555555555},
+  "滕若晖":{name:"滕若晖",firstAppearance:"2026-10-24",totalApps:1,teamMatches:18,rate:0.05555555555555555},
+  "薛锦涛的游泳教练朋友":{name:"薛锦涛的游泳教练朋友",firstAppearance:"2026-12-03",totalApps:1,teamMatches:7,rate:0.14285714285714285},
+  "joe的朋友":{name:"JOE的朋友",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "鹏鹏朋友：瘦瘦边后卫":{name:"鹏鹏朋友：瘦瘦边后卫",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "鹏鹏朋友：非常好的中卫":{name:"鹏鹏朋友：非常好的中卫",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "鹏鹏朋友：10号胖嘟嘟的中锋":{name:"鹏鹏朋友：10号胖嘟嘟的中锋",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "鹏鹏朋友：黄色边后卫":{name:"鹏鹏朋友：黄色边后卫",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "鹏鹏朋友：紫色边后卫":{name:"鹏鹏朋友：紫色边后卫",firstAppearance:"2026-11-28",totalApps:1,teamMatches:8,rate:0.125},
+  "散客摔断胳膊的徐":{name:"散客摔断胳膊的徐",firstAppearance:"2026-11-07",totalApps:1,teamMatches:14,rate:0.07142857142857142},
+  "孙冬":{name:"孙冬",firstAppearance:"2026-11-19",totalApps:1,teamMatches:11,rate:0.09090909090909091},
+  "罗旭":{name:"罗旭",firstAppearance:"2026-11-19",totalApps:1,teamMatches:11,rate:0.09090909090909091},
+  "richard沈":{name:"Richard沈",firstAppearance:"2026-11-19",totalApps:1,teamMatches:11,rate:0.09090909090909091},
+  "fm的蓝色3号":{name:"FM的蓝色3号",firstAppearance:"2026-11-19",totalApps:1,teamMatches:11,rate:0.09090909090909091},
+  "ace队伍的高个眼睛中卫":{name:"ACE队伍的高个眼睛中卫",firstAppearance:"2026-11-14",totalApps:1,teamMatches:12,rate:0.08333333333333333},
+  "ace本尊":{name:"ACE本尊",firstAppearance:"2026-11-14",totalApps:1,teamMatches:12,rate:0.08333333333333333},
+  "ace队伍的门将":{name:"ACE队伍的门将",firstAppearance:"2026-11-14",totalApps:1,teamMatches:12,rate:0.08333333333333333},
+  "fm的胖嘟嘟边后卫":{name:"FM的胖嘟嘟边后卫",firstAppearance:"2026-10-29",totalApps:1,teamMatches:17,rate:0.058823529411764705},
+  "fm的在吃减肥药的小伙":{name:"FM的在吃减肥药的小伙",firstAppearance:"2026-10-29",totalApps:1,teamMatches:17,rate:0.058823529411764705},
+  "fm瘦瘦的斯文小伙":{name:"FM瘦瘦的斯文小伙",firstAppearance:"2026-10-29",totalApps:1,teamMatches:17,rate:0.058823529411764705},
+  "散客sam":{name:"散客sam",firstAppearance:"2026-10-31",totalApps:1,teamMatches:16,rate:0.0625},
+  "姆巴佩的朋友莫德里奇":{name:"姆巴佩的朋友莫德里奇",firstAppearance:"2026-10-31",totalApps:1,teamMatches:16,rate:0.0625},
+  "王书哲":{name:"王书哲",firstAppearance:"2026-10-22",totalApps:1,teamMatches:19,rate:0.05263157894736842},
+  "戴眼镜的杨队队友":{name:"戴眼镜的杨队队友",firstAppearance:"2026-06-18",totalApps:1,teamMatches:55,rate:0.01818181818181818},
+  "戴帽子的杨队队友":{name:"戴帽子的杨队队友",firstAppearance:"2026-06-18",totalApps:1,teamMatches:55,rate:0.01818181818181818},
+  "叫国庆的杨队队友":{name:"叫国庆的杨队队友",firstAppearance:"2026-06-18",totalApps:1,teamMatches:55,rate:0.01818181818181818},
+  "陈汉武":{name:"陈汉武",firstAppearance:"2026-09-19",totalApps:1,teamMatches:28,rate:0.03571428571428571},
+  "王欣":{name:"王欣",firstAppearance:"2026-09-19",totalApps:1,teamMatches:28,rate:0.03571428571428571},
+  "新人：昂":{name:"新人：昂",firstAppearance:"2026-09-19",totalApps:1,teamMatches:28,rate:0.03571428571428571},
+  "正能量jack":{name:"正能量JACK",firstAppearance:"2026-09-26",totalApps:1,teamMatches:25,rate:0.04},
+  "王春":{name:"王春",firstAppearance:"2026-09-26",totalApps:1,teamMatches:25,rate:0.04},
+  "王琦":{name:"王琦",firstAppearance:"2026-10-17",totalApps:1,teamMatches:20,rate:0.05},
+  "lucas球棍":{name:"Lucas球棍",firstAppearance:"2026-10-13",totalApps:1,teamMatches:22,rate:0.045454545454545456},
+  "桃桃":{name:"桃桃",firstAppearance:"2026-10-13",totalApps:1,teamMatches:22,rate:0.045454545454545456},
+  "尤文7号":{name:"尤文7号",firstAppearance:"2026-10-13",totalApps:1,teamMatches:22,rate:0.045454545454545456},
+  "paul球棍":{name:"Paul球棍",firstAppearance:"2026-10-13",totalApps:1,teamMatches:22,rate:0.045454545454545456},
+  "st":{name:"ST",firstAppearance:"2026-10-08",totalApps:1,teamMatches:24,rate:0.041666666666666664},
+  "豌豆":{name:"豌豆",firstAppearance:"2026-10-08",totalApps:1,teamMatches:24,rate:0.041666666666666664},
+  "老朱的10号朋友":{name:"老朱的10号朋友",firstAppearance:"2026-10-10",totalApps:1,teamMatches:23,rate:0.043478260869565216},
+  "丁丁的胖嘟嘟的朋友":{name:"丁丁的胖嘟嘟的朋友",firstAppearance:"2026-10-10",totalApps:1,teamMatches:23,rate:0.043478260869565216},
+  "刘洋的边锋朋友":{name:"刘洋的边锋朋友",firstAppearance:"2026-08-20",totalApps:1,teamMatches:37,rate:0.02702702702702703},
+  "王会长推荐的吴姓留辫子的":{name:"王会长推荐的吴姓留辫子的",firstAppearance:"2026-08-20",totalApps:1,teamMatches:37,rate:0.02702702702702703},
+  "fm门将小能手":{name:"FM门将小能手",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "散客：小李1":{name:"散客：小李1",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "散客：小李2":{name:"散客：小李2",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "散客：小李3":{name:"散客：小李3",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "东北大高个":{name:"东北大高个",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "散客：小李11":{name:"散客：小李11",firstAppearance:"2026-08-27",totalApps:1,teamMatches:35,rate:0.02857142857142857},
+  "宋很劳累":{name:"宋很劳累",firstAppearance:"2026-09-05",totalApps:1,teamMatches:32,rate:0.03125},
+  "孙云柯的中行后卫":{name:"孙云柯的中行后卫",firstAppearance:"2026-08-29",totalApps:1,teamMatches:34,rate:0.029411764705882353},
+  "旅游的老外":{name:"旅游的老外",firstAppearance:"2026-04-09",totalApps:1,teamMatches:74,rate:0.013513513513513514},
+  "西1-后腰":{name:"西1-后腰",firstAppearance:"2026-07-30",totalApps:1,teamMatches:43,rate:0.023255813953488372},
+  "女足":{name:"女足",firstAppearance:"2026-06-06",totalApps:1,teamMatches:58,rate:0.017241379310344827},
+  "胖伊朗人":{name:"胖伊朗人",firstAppearance:"2026-02-28",totalApps:1,teamMatches:84,rate:0.011904761904761904},
+  "散客很壮的矮小伙":{name:"散客很壮的矮小伙",firstAppearance:"2026-04-25",totalApps:1,teamMatches:70,rate:0.014285714285714285},
+  "瘦伊朗人":{name:"瘦伊朗人",firstAppearance:"2026-02-28",totalApps:1,teamMatches:84,rate:0.011904761904761904},
+  "王会长介绍的矮个眼镜":{name:"王会长介绍的矮个眼镜",firstAppearance:"2026-01-31",totalApps:1,teamMatches:89,rate:0.011235955056179775},
+  "hank":{name:"hank",firstAppearance:"2026-03-14",totalApps:1,teamMatches:81,rate:0.012345679012345678},
+  "个子高的中行13号":{name:"个子高的中行13号",firstAppearance:"2026-08-08",totalApps:1,teamMatches:40,rate:0.025},
+  "fm很瘦的边锋":{name:"FM很瘦的边锋",firstAppearance:"2026-07-23",totalApps:1,teamMatches:45,rate:0.022222222222222223},
+  "age左边后卫":{name:"AGE左边后卫",firstAppearance:"2026-07-16",totalApps:1,teamMatches:47,rate:0.02127659574468085},
+  "德保罗":{name:"德保罗",firstAppearance:"2026-07-11",totalApps:1,teamMatches:48,rate:0.020833333333333332},
+  "孙浩宇":{name:"孙浩宇",firstAppearance:"2026-05-28",totalApps:1,teamMatches:61,rate:0.01639344262295082},
+  "kk的朋友：洋葱头":{name:"Kk的朋友：洋葱头",firstAppearance:"2026-03-28",totalApps:1,teamMatches:77,rate:0.012987012987012988},
+  "kk的朋友：刚刚":{name:"Kk的朋友：刚刚",firstAppearance:"2026-03-28",totalApps:1,teamMatches:77,rate:0.012987012987012988},
+  "强仔":{name:"强仔",firstAppearance:"2026-03-19",totalApps:1,teamMatches:80,rate:0.0125},
+  "散客中卫28号":{name:"散客中卫28号",firstAppearance:"2026-02-28",totalApps:1,teamMatches:84,rate:0.011904761904761904},
+  "吴能的中卫朋友":{name:"吴能的中卫朋友",firstAppearance:"2026-02-07",totalApps:1,teamMatches:87,rate:0.011494252873563218},
+  "吴能儿子的同学":{name:"吴能儿子的同学",firstAppearance:"2026-01-24",totalApps:1,teamMatches:91,rate:0.01098901098901099},
+  "散客个子不高的边路球员":{name:"散客个子不高的边路球员",firstAppearance:"2026-01-24",totalApps:1,teamMatches:91,rate:0.01098901098901099},
+  "个子高一点的散客":{name:"个子高一点的散客",firstAppearance:"2026-01-24",totalApps:1,teamMatches:91,rate:0.01098901098901099},
+  "花蝴蝶":{name:"花蝴蝶",firstAppearance:"2026-02-07",totalApps:1,teamMatches:87,rate:0.011494252873563218},
+  "snake的新疆同事":{name:"snake的新疆同事",firstAppearance:"2026-02-28",totalApps:1,teamMatches:84,rate:0.011904761904761904},
+  "散客灰机":{name:"散客灰机",firstAppearance:"2026-03-07",totalApps:1,teamMatches:83,rate:0.012048192771084338},
+  "冯妇队的很闷的申花":{name:"冯妇队的很闷的申花",firstAppearance:"2026-04-09",totalApps:1,teamMatches:74,rate:0.013513513513513514},
+  "老吴儿子的大学同学":{name:"老吴儿子的大学同学",firstAppearance:"2026-08-15",totalApps:1,teamMatches:38,rate:0.02631578947368421},
+  "bob-w":{name:"BOB-W",firstAppearance:"2026-08-08",totalApps:1,teamMatches:40,rate:0.025},
+  "散客：鲍东明":{name:"散客：鲍东明",firstAppearance:"2026-07-04",totalApps:1,teamMatches:50,rate:0.02},
+  "fm很壮的后腰":{name:"FM很壮的后腰",firstAppearance:"2026-07-30",totalApps:1,teamMatches:43,rate:0.023255813953488372},
+  "西2-边锋":{name:"西2-边锋",firstAppearance:"2026-07-30",totalApps:1,teamMatches:43,rate:0.023255813953488372},
+  "陈白露":{name:"陈白露",firstAppearance:"2026-08-01",totalApps:1,teamMatches:42,rate:0.023809523809523808},
+  "王会长介绍来的不会踢的胖子":{name:"王会长介绍来的不会踢的胖子",firstAppearance:"2026-08-01",totalApps:1,teamMatches:42,rate:0.023809523809523808},
+  "ace队的小个子中场":{name:"ACE队的小个子中场",firstAppearance:"2026-08-01",totalApps:1,teamMatches:42,rate:0.023809523809523808},
+  "天乐的朋友":{name:"天乐的朋友",firstAppearance:"2026-08-01",totalApps:1,teamMatches:42,rate:0.023809523809523808},
+  "vasilii":{name:"vasilii",firstAppearance:"2026-07-25",totalApps:1,teamMatches:44,rate:0.022727272727272728},
+  "樊行长":{name:"樊行长",firstAppearance:"2026-07-25",totalApps:1,teamMatches:44,rate:0.022727272727272728},
+  "林与森":{name:"林与森",firstAppearance:"2026-07-25",totalApps:1,teamMatches:44,rate:0.022727272727272728},
+  "age小个子眼镜边锋":{name:"AGE小个子眼镜边锋",firstAppearance:"2026-07-16",totalApps:1,teamMatches:47,rate:0.02127659574468085},
+  "age高个子后腰":{name:"AGE高个子后腰",firstAppearance:"2026-07-16",totalApps:1,teamMatches:47,rate:0.02127659574468085},
+  "age黄毛":{name:"AGE黄毛",firstAppearance:"2026-07-16",totalApps:1,teamMatches:47,rate:0.02127659574468085},
+  "个子高踢边后卫的山河":{name:"个子高踢边后卫的山河",firstAppearance:"2026-07-11",totalApps:1,teamMatches:48,rate:0.020833333333333332},
+  "devil的朋友7号老哥":{name:"Devil的朋友7号老哥",firstAppearance:"2026-07-11",totalApps:1,teamMatches:48,rate:0.020833333333333332},
+  "花猫":{name:"花猫",firstAppearance:"2026-07-11",totalApps:1,teamMatches:48,rate:0.020833333333333332},
+  "外地小刘":{name:"外地小刘",firstAppearance:"2026-07-09",totalApps:1,teamMatches:49,rate:0.02040816326530612},
+  "刘洋带来的0606的新人":{name:"刘洋带来的0606的新人",firstAppearance:"2026-06-06",totalApps:1,teamMatches:58,rate:0.017241379310344827},
+  "金辉的干儿子":{name:"金辉的干儿子",firstAppearance:"2026-05-02",totalApps:1,teamMatches:68,rate:0.014705882352941176},
+  "刘队的有钱队友":{name:"刘队的有钱队友",firstAppearance:"2026-01-31",totalApps:1,teamMatches:89,rate:0.011235955056179775},
+  "支持菲戈":{name:"支持菲戈",firstAppearance:"2026-05-30",totalApps:1,teamMatches:60,rate:0.016666666666666666},
+  "润润":{name:"润润",firstAppearance:"2026-05-16",totalApps:1,teamMatches:64,rate:0.015625},
+  "汪博文":{name:"汪博文",firstAppearance:"2026-05-16",totalApps:1,teamMatches:64,rate:0.015625},
+  "dollar":{name:"Dollar",firstAppearance:"2026-05-07",totalApps:1,teamMatches:67,rate:0.014925373134328358},
+  "老朱的朋友矮个老头":{name:"老朱的朋友矮个老头",firstAppearance:"2026-05-02",totalApps:1,teamMatches:68,rate:0.014705882352941176},
+  "新疆丹吉尔1":{name:"新疆丹吉尔1",firstAppearance:"2026-04-25",totalApps:1,teamMatches:70,rate:0.014285714285714285},
+  "新疆丹吉尔2个人矮的":{name:"新疆丹吉尔2个人矮的",firstAppearance:"2026-04-25",totalApps:1,teamMatches:70,rate:0.014285714285714285},
+  "张杰的前锋朋友":{name:"张杰的前锋朋友",firstAppearance:"2026-04-25",totalApps:1,teamMatches:70,rate:0.014285714285714285},
+  "朱喆":{name:"朱喆",firstAppearance:"2026-04-04",totalApps:1,teamMatches:75,rate:0.013333333333333334},
+  "老刘队的朋友":{name:"老刘队的朋友",firstAppearance:"2026-04-02",totalApps:1,teamMatches:76,rate:0.013157894736842105},
+  "冯妇队的19号":{name:"冯妇队的19号",firstAppearance:"2026-04-09",totalApps:1,teamMatches:74,rate:0.013513513513513514},
+  "冯妇队的不会守门的门将":{name:"冯妇队的不会守门的门将",firstAppearance:"2026-04-09",totalApps:1,teamMatches:74,rate:0.013513513513513514},
+  "冯妇队客串的小年轻边锋":{name:"冯妇队客串的小年轻边锋",firstAppearance:"2026-03-19",totalApps:1,teamMatches:80,rate:0.0125},
+  "冯妇队客串的小年轻后卫":{name:"冯妇队客串的小年轻后卫",firstAppearance:"2026-03-19",totalApps:1,teamMatches:80,rate:0.0125},
+  "散客戴帽子的":{name:"散客戴帽子的",firstAppearance:"2026-02-28",totalApps:1,teamMatches:84,rate:0.011904761904761904},
+  "万东明":{name:"万东明",firstAppearance:"2026-02-05",totalApps:1,teamMatches:88,rate:0.011363636363636364},
+  "蓝精灵老何":{name:"蓝精灵老何",firstAppearance:"2026-02-22",totalApps:1,teamMatches:86,rate:0.011627906976744186},
+  "吴能的文雅队友":{name:"吴能的文雅队友",firstAppearance:"2026-03-14",totalApps:1,teamMatches:81,rate:0.012345679012345678},
+  "老卢":{name:"老卢",firstAppearance:"2026-02-22",totalApps:1,teamMatches:86,rate:0.011627906976744186},
+  "蒋柳青":{name:"蒋柳青",firstAppearance:"2026-01-10",totalApps:1,teamMatches:95,rate:0.010526315789473684},
+  "周四6-8点的99号":{name:"周四6-8点的99号",firstAppearance:"2026-01-15",totalApps:1,teamMatches:94,rate:0.010638297872340425},
+  "王伟杰队的白色头发后卫":{name:"王伟杰队的白色头发后卫",firstAppearance:"2026-01-15",totalApps:1,teamMatches:94,rate:0.010638297872340425},
+  "艾教练的新疆散客0122":{name:"艾教练的新疆散客0122",firstAppearance:"2026-01-22",totalApps:1,teamMatches:92,rate:0.010869565217391304},
+  "伊特的9号中卫队友":{name:"伊特的9号中卫队友",firstAppearance:"2026-01-22",totalApps:1,teamMatches:92,rate:0.010869565217391304},
+  "个子高的道士散客":{name:"个子高的道士散客",firstAppearance:"2026-01-24",totalApps:1,teamMatches:91,rate:0.01098901098901099},
+  "刘队的14号":{name:"刘队的14号",firstAppearance:"2026-01-31",totalApps:1,teamMatches:89,rate:0.011235955056179775},
+  "王会长介绍的高个眼镜":{name:"王会长介绍的高个眼镜",firstAppearance:"2026-01-31",totalApps:1,teamMatches:89,rate:0.011235955056179775},
+  "新人中卫潘":{name:"新人中卫潘",firstAppearance:"2026-03-12",totalApps:1,teamMatches:82,rate:0.012195121951219513},
+  "会长介绍来的研究生小个子":{name:"会长介绍来的研究生小个子",firstAppearance:"2026-06-28",totalApps:1,teamMatches:52,rate:0.019230769230769232},
+  "李志虹":{name:"李志虹",firstAppearance:"2025-08-13",totalApps:2,teamMatches:137,rate:0.014598540145985401},
+  "会长叫来的中场踢得很好的高个后腰":{name:"会长叫来的中场踢得很好的高个后腰",firstAppearance:"2025-08-13",totalApps:2,teamMatches:137,rate:0.014598540145985401},
+  "艾海提青训教练玛尔":{name:"艾海提青训教练玛尔",firstAppearance:"2025-03-19",totalApps:2,teamMatches:176,rate:0.011363636363636364},
+  "张卫队的黄色后卫":{name:"张卫队的黄色后卫",firstAppearance:"2025-11-15",totalApps:2,teamMatches:111,rate:0.018018018018018018},
+  "张倩仑":{name:"张倩仑",firstAppearance:"2021-10-02",totalApps:4,teamMatches:495,rate:0.00808080808080808},
+  "赵姜":{name:"赵姜",firstAppearance:"2021-01-30",totalApps:6,teamMatches:539,rate:0.011131725417439703},
+  "杨乐":{name:"杨乐",firstAppearance:"2021-07-17",totalApps:6,teamMatches:514,rate:0.011673151750972763},
+  "江江朋友宋":{name:"江江朋友宋",firstAppearance:"2024-06-08",totalApps:6,teamMatches:250,rate:0.024},
+  "周钰程":{name:"周钰程",firstAppearance:"2022-08-17",totalApps:6,teamMatches:428,rate:0.014018691588785047},
+  "新人j":{name:"新人J",firstAppearance:"2024-08-10",totalApps:3,teamMatches:233,rate:0.012875536480686695},
+  "苏比":{name:"苏比",firstAppearance:"2024-01-27",totalApps:3,teamMatches:288,rate:0.010416666666666666},
+  "李成杰":{name:"李成杰",firstAppearance:"2021-06-29",totalApps:5,teamMatches:519,rate:0.009633911368015413},
+  "潘帕斯":{name:"潘帕斯",firstAppearance:"2021-02-06",totalApps:5,teamMatches:538,rate:0.00929368029739777},
+  "张月华":{name:"张月华",firstAppearance:"2021-02-06",totalApps:5,teamMatches:538,rate:0.00929368029739777},
+  "李蒙簃":{name:"李蒙簃",firstAppearance:"2022-02-05",totalApps:5,teamMatches:461,rate:0.010845986984815618},
+  "14号小邓":{name:"14号小邓",firstAppearance:"2023-09-27",totalApps:5,teamMatches:323,rate:0.015479876160990712},
+  "潘一":{name:"潘一",firstAppearance:"2022-10-15",totalApps:5,teamMatches:411,rate:0.012165450121654502},
+  "barry":{name:"BARRY",firstAppearance:"2022-08-31",totalApps:5,teamMatches:424,rate:0.01179245283018868},
+  "白队的10号小个子中卫":{name:"白队的10号小个子中卫",firstAppearance:"2023-10-18",totalApps:5,teamMatches:317,rate:0.015772870662460567},
+  "小罗":{name:"小罗",firstAppearance:"2024-03-20",totalApps:5,teamMatches:273,rate:0.018315018315018316},
+  "王珺":{name:"王珺",firstAppearance:"2024-02-03",totalApps:5,teamMatches:286,rate:0.017482517482517484},
+  "薛总朋友鹿倪":{name:"薛总朋友鹿倪",firstAppearance:"2024-11-09",totalApps:2,teamMatches:206,rate:0.009708737864077669},
+  "ben":{name:"Ben",firstAppearance:"2021-07-03",totalApps:4,teamMatches:518,rate:0.007722007722007722},
+  "陈文博":{name:"陈文博",firstAppearance:"2021-02-06",totalApps:4,teamMatches:538,rate:0.007434944237918215},
+  "体坛":{name:"体坛",firstAppearance:"2021-01-30",totalApps:4,teamMatches:539,rate:0.0074211502782931356},
+  "kimi":{name:"Kimi",firstAppearance:"2021-07-20",totalApps:4,teamMatches:513,rate:0.007797270955165692},
+  "张磊":{name:"张磊",firstAppearance:"2021-11-10",totalApps:4,teamMatches:485,rate:0.008247422680412371},
+  "大何":{name:"大何",firstAppearance:"2021-11-10",totalApps:4,teamMatches:485,rate:0.008247422680412371},
+  "李自然":{name:"李自然",firstAppearance:"2024-05-29",totalApps:4,teamMatches:253,rate:0.015810276679841896},
+  "张勇":{name:"张勇",firstAppearance:"2023-07-12",totalApps:4,teamMatches:344,rate:0.011627906976744186},
+  "shawn":{name:"Shawn",firstAppearance:"2023-04-08",totalApps:4,teamMatches:369,rate:0.01084010840108401},
+  "贝嫂":{name:"贝嫂",firstAppearance:"2023-09-09",totalApps:4,teamMatches:328,rate:0.012195121951219513},
+  "白队的28号后卫":{name:"白队的28号后卫",firstAppearance:"2023-10-18",totalApps:4,teamMatches:317,rate:0.012618296529968454},
+  "祝成邦":{name:"祝成邦",firstAppearance:"2025-05-21",totalApps:1,teamMatches:160,rate:0.00625},
+  "王伟杰带来的世博管理局10号":{name:"王伟杰带来的世博管理局10号",firstAppearance:"2025-04-23",totalApps:1,teamMatches:167,rate:0.005988023952095809},
+  "新疆艾米":{name:"新疆艾米",firstAppearance:"2025-02-08",totalApps:1,teamMatches:184,rate:0.005434782608695652},
+  "招商银行叛变来的高个前锋":{name:"招商银行叛变来的高个前锋",firstAppearance:"2025-09-03",totalApps:1,teamMatches:131,rate:0.007633587786259542},
+  "艾教练带来的短发姑娘":{name:"艾教练带来的短发姑娘",firstAppearance:"2025-01-11",totalApps:1,teamMatches:188,rate:0.005319148936170213},
+  "ricky带来的光头朋友":{name:"Ricky带来的光头朋友",firstAppearance:"2025-01-15",totalApps:1,teamMatches:187,rate:0.0053475935828877},
+  "leo的高胖我爱我家":{name:"Leo的高胖我爱我家",firstAppearance:"2025-01-25",totalApps:1,teamMatches:185,rate:0.005405405405405406},
+  "张三带来的生猛边后卫":{name:"张三带来的生猛边后卫",firstAppearance:"2025-08-20",totalApps:1,teamMatches:135,rate:0.007407407407407408},
+  "张三":{name:"张三",firstAppearance:"2025-08-20",totalApps:1,teamMatches:135,rate:0.007407407407407408},
+  "散客葡萄牙6号":{name:"散客葡萄牙6号",firstAppearance:"2025-06-04",totalApps:1,teamMatches:156,rate:0.00641025641025641},
+  "散客250618的黑色队服":{name:"散客250618的黑色队服",firstAppearance:"2025-06-18",totalApps:1,teamMatches:152,rate:0.006578947368421052},
+  "散客250618的17号队服":{name:"散客250618的17号队服",firstAppearance:"2025-06-18",totalApps:1,teamMatches:152,rate:0.006578947368421052},
+  "李安":{name:"李安",firstAppearance:"2025-04-05",totalApps:1,teamMatches:172,rate:0.005813953488372093},
+  "老刘队的8号":{name:"老刘队的8号",firstAppearance:"2025-05-10",totalApps:1,teamMatches:163,rate:0.006134969325153374},
+  "国泰君安68号":{name:"国泰君安68号",firstAppearance:"2025-08-20",totalApps:1,teamMatches:135,rate:0.007407407407407408},
+  "会长叫来的速度很快的边后卫":{name:"会长叫来的速度很快的边后卫",firstAppearance:"2025-09-03",totalApps:1,teamMatches:131,rate:0.007633587786259542},
+  "艾教练带来的长发姑娘":{name:"艾教练带来的长发姑娘",firstAppearance:"2025-01-11",totalApps:1,teamMatches:188,rate:0.005319148936170213},
+  "姚魏带来的耳钉小伙":{name:"姚魏带来的耳钉小伙",firstAppearance:"2025-04-26",totalApps:1,teamMatches:166,rate:0.006024096385542169},
+  "姚魏带来的穿黄马甲的小伙":{name:"姚魏带来的穿黄马甲的小伙",firstAppearance:"2025-04-26",totalApps:1,teamMatches:166,rate:0.006024096385542169},
+  "吵架的黄毛":{name:"吵架的黄毛",firstAppearance:"2025-04-26",totalApps:1,teamMatches:166,rate:0.006024096385542169},
+  "会长介绍来的98年小申花":{name:"会长介绍来的98年小申花",firstAppearance:"2025-04-23",totalApps:1,teamMatches:167,rate:0.005988023952095809},
+  "新人inn":{name:"新人inn",firstAppearance:"2025-11-01",totalApps:1,teamMatches:115,rate:0.008695652173913044},
+  "张卫队的1220散客":{name:"张卫队的1220散客",firstAppearance:"2025-12-20",totalApps:1,teamMatches:101,rate:0.009900990099009901},
+  "红队新来的技术很好的左边前":{name:"红队新来的技术很好的左边前",firstAppearance:"2025-12-06",totalApps:1,teamMatches:105,rate:0.009523809523809525},
+  "zhu的队员":{name:"Zhu的队员",firstAppearance:"2025-02-08",totalApps:1,teamMatches:184,rate:0.005434782608695652},
+  "ynuo带来的阿根廷":{name:"YNUO带来的阿根廷",firstAppearance:"2025-08-23",totalApps:1,teamMatches:134,rate:0.007462686567164179},
+  "ynuo带来的7号皇马":{name:"YNUO带来的7号皇马",firstAppearance:"2025-08-23",totalApps:1,teamMatches:134,rate:0.007462686567164179},
+  "leo0712朋友":{name:"LEO0712朋友",firstAppearance:"2025-07-12",totalApps:1,teamMatches:145,rate:0.006896551724137931},
+  "ccccc-粉色":{name:"CCCCC-粉色",firstAppearance:"2025-08-09",totalApps:1,teamMatches:138,rate:0.007246376811594203},
+  "ccccc-27号":{name:"CCCCC-27号",firstAppearance:"2025-08-09",totalApps:1,teamMatches:138,rate:0.007246376811594203},
+  "cage的朋友will":{name:"cage的朋友will",firstAppearance:"2025-04-16",totalApps:1,teamMatches:169,rate:0.005917159763313609},
+  "cage的朋友大伟":{name:"cage的朋友大伟",firstAppearance:"2025-04-16",totalApps:1,teamMatches:169,rate:0.005917159763313609},
+  "招商银行老哥":{name:"招商银行老哥",firstAppearance:"2025-08-06",totalApps:1,teamMatches:139,rate:0.007194244604316547},
+  "张三带来的大巴黎7号":{name:"张三带来的大巴黎7号",firstAppearance:"2025-08-20",totalApps:1,teamMatches:135,rate:0.007407407407407408},
+  "欣":{name:"欣",firstAppearance:"2025-06-07",totalApps:1,teamMatches:155,rate:0.0064516129032258064},
+  "王博":{name:"王博",firstAppearance:"2025-05-10",totalApps:1,teamMatches:163,rate:0.006134969325153374},
+  "陶骏0709朋友b":{name:"陶骏0709朋友B",firstAppearance:"2025-07-09",totalApps:1,teamMatches:146,rate:0.00684931506849315},
+  "陶骏0709朋友a":{name:"陶骏0709朋友A",firstAppearance:"2025-07-09",totalApps:1,teamMatches:146,rate:0.00684931506849315},
+  "苏比女友":{name:"苏比女友",firstAppearance:"2025-08-02",totalApps:1,teamMatches:140,rate:0.007142857142857143},
+  "潘磊的瘦男友":{name:"潘磊的瘦男友",firstAppearance:"2025-04-19",totalApps:1,teamMatches:168,rate:0.005952380952380952},
+  "潘磊的胖男友":{name:"潘磊的胖男友",firstAppearance:"2025-04-19",totalApps:1,teamMatches:168,rate:0.005952380952380952},
+  "魔兜兜朋友潘":{name:"魔兜兜朋友潘",firstAppearance:"2025-01-25",totalApps:1,teamMatches:185,rate:0.005405405405405406},
+  "闵栋带来的瘦小新疆小伙":{name:"闵栋带来的瘦小新疆小伙",firstAppearance:"2025-05-14",totalApps:1,teamMatches:162,rate:0.006172839506172839},
+  "洛克踢过的大连前锋":{name:"洛克踢过的大连前锋",firstAppearance:"2025-01-01",totalApps:1,teamMatches:191,rate:0.005235602094240838},
+  "刘智强朋友":{name:"刘智强朋友",firstAppearance:"2025-03-15",totalApps:1,teamMatches:177,rate:0.005649717514124294},
+  "刘洋朋友6":{name:"刘洋朋友6",firstAppearance:"2025-01-25",totalApps:1,teamMatches:185,rate:0.005405405405405406},
+  "老刘队的瘦小哥们":{name:"老刘队的瘦小哥们",firstAppearance:"2025-06-07",totalApps:1,teamMatches:155,rate:0.0064516129032258064},
+  "老顾认识的胖嘟嘟的不会踢的":{name:"老顾认识的胖嘟嘟的不会踢的",firstAppearance:"2025-08-13",totalApps:1,teamMatches:137,rate:0.0072992700729927005},
+  "会长介绍来的速度很慢的边锋":{name:"会长介绍来的速度很慢的边锋",firstAppearance:"2025-08-30",totalApps:1,teamMatches:132,rate:0.007575757575757576},
+  "会长介绍的拉伤的7号":{name:"会长介绍的拉伤的7号",firstAppearance:"2025-08-30",totalApps:1,teamMatches:132,rate:0.007575757575757576},
+  "会长介绍的技术一般的年轻前场":{name:"会长介绍的技术一般的年轻前场",firstAppearance:"2025-08-30",totalApps:1,teamMatches:132,rate:0.007575757575757576},
+  "会长叫来的4号老哥":{name:"会长叫来的4号老哥",firstAppearance:"2025-08-13",totalApps:1,teamMatches:137,rate:0.0072992700729927005},
+  "艾教练251018来的朋友":{name:"艾教练251018来的朋友",firstAppearance:"2025-10-18",totalApps:1,teamMatches:119,rate:0.008403361344537815},
+  "0726散客王磊":{name:"0726散客王磊",firstAppearance:"2025-07-26",totalApps:1,teamMatches:141,rate:0.0070921985815602835},
+  "0723新人一辉":{name:"0723新人一辉",firstAppearance:"2025-07-23",totalApps:1,teamMatches:142,rate:0.007042253521126761},
+  "0723新人小陈":{name:"0723新人小陈",firstAppearance:"2025-07-23",totalApps:1,teamMatches:142,rate:0.007042253521126761},
+  "0716尤文10号散客":{name:"0716尤文10号散客",firstAppearance:"2025-07-16",totalApps:1,teamMatches:144,rate:0.006944444444444444},
+  "0716黑衣散客":{name:"0716黑衣散客",firstAppearance:"2025-07-16",totalApps:1,teamMatches:144,rate:0.006944444444444444},
+  "幻寒":{name:"幻寒",firstAppearance:"2021-04-17",totalApps:3,teamMatches:530,rate:0.005660377358490566},
+  "魏坤基":{name:"魏坤基",firstAppearance:"2021-02-16",totalApps:3,teamMatches:537,rate:0.00558659217877095},
+  "张效竟":{name:"张效竟",firstAppearance:"2021-10-05",totalApps:3,teamMatches:494,rate:0.006072874493927126},
+  "eason zhang":{name:"Eason Zhang",firstAppearance:"2021-12-22",totalApps:3,teamMatches:474,rate:0.006329113924050633},
+  "snake":{name:"snake",firstAppearance:"2021-12-29",totalApps:3,teamMatches:472,rate:0.006355932203389831},
+  "小妹":{name:"小妹",firstAppearance:"2023-09-27",totalApps:3,teamMatches:323,rate:0.009287925696594427},
+  "凌晶的justin":{name:"凌晶的Justin",firstAppearance:"2022-12-17",totalApps:3,teamMatches:393,rate:0.007633587786259542},
+  "天成":{name:"天成",firstAppearance:"2023-08-12",totalApps:3,teamMatches:336,rate:0.008928571428571428},
+  "菜队":{name:"菜队",firstAppearance:"2024-08-17",totalApps:3,teamMatches:231,rate:0.012987012987012988},
+  "eric10":{name:"Eric10",firstAppearance:"2023-05-06",totalApps:3,teamMatches:361,rate:0.008310249307479225},
+  "赵威朋友":{name:"赵威朋友",firstAppearance:"2022-09-03",totalApps:3,teamMatches:423,rate:0.0070921985815602835},
+  "eric10的儿子":{name:"Eric10的儿子",firstAppearance:"2023-05-06",totalApps:3,teamMatches:361,rate:0.008310249307479225},
+  "李铁":{name:"李铁",firstAppearance:"2023-11-18",totalApps:3,teamMatches:308,rate:0.00974025974025974},
+  "行者无疆":{name:"行者无疆",firstAppearance:"2023-06-03",totalApps:3,teamMatches:354,rate:0.00847457627118644},
+  "lsz":{name:"LSZ",firstAppearance:"2023-05-06",totalApps:3,teamMatches:361,rate:0.008310249307479225},
+  "李德胜":{name:"李德胜",firstAppearance:"2023-12-13",totalApps:2,teamMatches:301,rate:0.006644518272425249},
+  "chao z":{name:"Chao Z",firstAppearance:"2021-10-27",totalApps:2,teamMatches:489,rate:0.00408997955010225},
+  "杨帆":{name:"杨帆",firstAppearance:"2021-03-27",totalApps:2,teamMatches:533,rate:0.00375234521575985},
+  "张一君朋友":{name:"张一君朋友",firstAppearance:"2021-11-24",totalApps:2,teamMatches:481,rate:0.004158004158004158},
+  "万科老朱":{name:"万科老朱",firstAppearance:"2021-11-03",totalApps:2,teamMatches:487,rate:0.004106776180698152},
+  "托雷斯":{name:"托雷斯",firstAppearance:"2021-11-20",totalApps:2,teamMatches:482,rate:0.004149377593360996},
+  "bunny":{name:"bunny",firstAppearance:"2021-10-12",totalApps:2,teamMatches:492,rate:0.0040650406504065045},
+  "钱建标":{name:"钱建标",firstAppearance:"2021-10-27",totalApps:2,teamMatches:489,rate:0.00408997955010225},
+  "梁同福":{name:"梁同福",firstAppearance:"2021-02-16",totalApps:2,teamMatches:537,rate:0.0037243947858473},
+  "老万":{name:"老万",firstAppearance:"2021-10-02",totalApps:2,teamMatches:495,rate:0.00404040404040404},
+  "黄杰":{name:"黄杰",firstAppearance:"2021-10-02",totalApps:2,teamMatches:495,rate:0.00404040404040404},
+  "刘凯":{name:"刘凯",firstAppearance:"2023-01-14",totalApps:2,teamMatches:391,rate:0.005115089514066497},
+  "维维豆奶":{name:"维维豆奶",firstAppearance:"2023-07-22",totalApps:2,teamMatches:342,rate:0.005847953216374269},
+  "howard":{name:"Howard",firstAppearance:"2024-09-28",totalApps:2,teamMatches:218,rate:0.009174311926605505},
+  "孟令晟":{name:"孟令晟",firstAppearance:"2024-01-31",totalApps:2,teamMatches:287,rate:0.006968641114982578},
+  "kk":{name:"KK",firstAppearance:"2023-08-15",totalApps:2,teamMatches:335,rate:0.005970149253731343},
+  "王迪菲":{name:"王迪菲",firstAppearance:"2022-08-06",totalApps:2,teamMatches:431,rate:0.004640371229698376},
+  "白队中场穿蓝白菱形队服":{name:"白队中场穿蓝白菱形队服",firstAppearance:"2023-10-25",totalApps:2,teamMatches:315,rate:0.006349206349206349},
+  "chris7":{name:"Chris7",firstAppearance:"2022-09-10",totalApps:2,teamMatches:421,rate:0.004750593824228029},
+  "姜珂新招的torres":{name:"姜珂新招的torres",firstAppearance:"2023-11-18",totalApps:2,teamMatches:308,rate:0.006493506493506494},
+  "倪海的甘肃队友":{name:"倪海的甘肃队友",firstAppearance:"2024-10-09",totalApps:2,teamMatches:215,rate:0.009302325581395349},
+  "陶骏的瘦朋友":{name:"陶骏的瘦朋友",firstAppearance:"2022-02-05",totalApps:2,teamMatches:461,rate:0.004338394793926247},
+  "ten":{name:"ten",firstAppearance:"2022-02-09",totalApps:2,teamMatches:460,rate:0.004347826086956522},
+  "呼噜噜":{name:"呼噜噜",firstAppearance:"2023-03-11",totalApps:2,teamMatches:377,rate:0.005305039787798408},
+  "小冷":{name:"小冷",firstAppearance:"2022-12-17",totalApps:2,teamMatches:393,rate:0.005089058524173028},
+  "猪肉":{name:"猪肉",firstAppearance:"2023-05-20",totalApps:2,teamMatches:358,rate:0.00558659217877095},
+  "周志威":{name:"周志威",firstAppearance:"2023-06-10",totalApps:2,teamMatches:352,rate:0.005681818181818182},
+  "袁玮":{name:"袁玮",firstAppearance:"2023-06-10",totalApps:2,teamMatches:352,rate:0.005681818181818182},
+  "余先生":{name:"余先生",firstAppearance:"2023-03-25",totalApps:2,teamMatches:373,rate:0.005361930294906166},
+  "耀江推荐来的17号":{name:"耀江推荐来的17号",firstAppearance:"2024-02-14",totalApps:2,teamMatches:283,rate:0.007067137809187279},
+  "小罗门将朋友赵明":{name:"小罗门将朋友赵明",firstAppearance:"2024-04-10",totalApps:2,teamMatches:267,rate:0.00749063670411985},
+  "孙总北蔡的小个朋友":{name:"孙总北蔡的小个朋友",firstAppearance:"2024-02-03",totalApps:2,teamMatches:286,rate:0.006993006993006993},
+  "陆宇杰":{name:"陆宇杰",firstAppearance:"2024-01-31",totalApps:2,teamMatches:287,rate:0.006968641114982578},
+  "兽腰":{name:"兽腰",firstAppearance:"2023-04-12",totalApps:2,teamMatches:368,rate:0.005434782608695652},
+  "徐维勇":{name:"徐维勇",firstAppearance:"2021-10-12",totalApps:1,teamMatches:492,rate:0.0020325203252032522},
+  "马继海":{name:"马继海",firstAppearance:"2021-07-31",totalApps:1,teamMatches:511,rate:0.0019569471624266144},
+  "韦宝":{name:"韦宝",firstAppearance:"2021-04-17",totalApps:1,teamMatches:530,rate:0.0018867924528301887},
+  "力哥":{name:"力哥",firstAppearance:"2021-07-10",totalApps:1,teamMatches:516,rate:0.001937984496124031},
+  "马敏":{name:"马敏",firstAppearance:"2021-11-27",totalApps:1,teamMatches:480,rate:0.0020833333333333333},
+  "叶锐":{name:"叶锐",firstAppearance:"2021-11-13",totalApps:1,teamMatches:484,rate:0.002066115702479339},
+  "老钟":{name:"老钟",firstAppearance:"2021-03-06",totalApps:1,teamMatches:536,rate:0.0018656716417910447},
+  "樊口口":{name:"樊口口",firstAppearance:"2021-04-03",totalApps:1,teamMatches:532,rate:0.0018796992481203006},
+  "陈琪":{name:"陈琪",firstAppearance:"2021-09-06",totalApps:1,teamMatches:500,rate:0.002},
+  "ryan":{name:"Ryan",firstAppearance:"2021-10-16",totalApps:1,teamMatches:491,rate:0.002036659877800407},
+  "日升月恒":{name:"日升月恒",firstAppearance:"2021-10-27",totalApps:1,teamMatches:489,rate:0.002044989775051125},
+  "王卓":{name:"王卓",firstAppearance:"2021-10-27",totalApps:1,teamMatches:489,rate:0.002044989775051125},
+  "袁航":{name:"袁航",firstAppearance:"2021-10-27",totalApps:1,teamMatches:489,rate:0.002044989775051125},
+  "穆贤":{name:"穆贤",firstAppearance:"2021-11-06",totalApps:1,teamMatches:486,rate:0.00205761316872428},
+  "刘阳河":{name:"刘阳河",firstAppearance:"2021-09-28",totalApps:1,teamMatches:496,rate:0.0020161290322580645},
+  "喀麦隆olly":{name:"喀麦隆OLLY",firstAppearance:"2024-04-13",totalApps:1,teamMatches:266,rate:0.0037593984962406013},
+  "陈通":{name:"陈通",firstAppearance:"2023-03-25",totalApps:1,teamMatches:373,rate:0.002680965147453083},
+  "段晓敏朋友":{name:"段晓敏朋友",firstAppearance:"2022-08-31",totalApps:1,teamMatches:424,rate:0.0023584905660377358},
+  "陶骏的朋友小吕":{name:"陶骏的朋友小吕",firstAppearance:"2023-11-01",totalApps:1,teamMatches:313,rate:0.003194888178913738},
+  "刘凯的矮个朋友":{name:"刘凯的矮个朋友",firstAppearance:"2023-01-14",totalApps:1,teamMatches:391,rate:0.0025575447570332483},
+  "胥京坤":{name:"胥京坤",firstAppearance:"2023-05-31",totalApps:1,teamMatches:355,rate:0.0028169014084507044},
+  "龙少":{name:"龙少",firstAppearance:"2022-01-08",totalApps:1,teamMatches:469,rate:0.0021321961620469083},
+  "李以仓":{name:"李以仓",firstAppearance:"2023-06-03",totalApps:1,teamMatches:354,rate:0.002824858757062147},
+  "leo带来的小胖子":{name:"Leo带来的小胖子",firstAppearance:"2024-11-13",totalApps:1,teamMatches:205,rate:0.004878048780487805},
+  "herry":{name:"Herry",firstAppearance:"2024-06-05",totalApps:1,teamMatches:251,rate:0.00398406374501992},
+  "周宏":{name:"周宏",firstAppearance:"2024-06-15",totalApps:1,teamMatches:248,rate:0.004032258064516129},
+  "孙总的36号朋友":{name:"孙总的36号朋友",firstAppearance:"2024-01-20",totalApps:1,teamMatches:290,rate:0.0034482758620689655},
+  "凌晶的长发队友":{name:"凌晶的长发队友",firstAppearance:"2024-10-05",totalApps:1,teamMatches:216,rate:0.004629629629629629},
+  "江江朋友海斌":{name:"江江朋友海斌",firstAppearance:"2024-09-07",totalApps:1,teamMatches:224,rate:0.004464285714285714},
+  "吉米的中国同事":{name:"吉米的中国同事",firstAppearance:"2024-05-15",totalApps:1,teamMatches:257,rate:0.0038910505836575876},
+  "会长叫来的东北小伙":{name:"会长叫来的东北小伙",firstAppearance:"2024-12-14",totalApps:1,teamMatches:196,rate:0.00510204081632653},
+  "黄雷的中国同事":{name:"黄雷的中国同事",firstAppearance:"2024-10-26",totalApps:1,teamMatches:210,rate:0.004761904761904762},
+  "黄雷":{name:"黄雷",firstAppearance:"2024-10-26",totalApps:1,teamMatches:210,rate:0.004761904761904762},
+  "大厨的18号弟弟":{name:"大厨的18号弟弟",firstAppearance:"2024-06-29",totalApps:1,teamMatches:244,rate:0.004098360655737705},
+  "艾教练学弟":{name:"艾教练学弟",firstAppearance:"2024-10-05",totalApps:1,teamMatches:216,rate:0.004629629629629629},
+  "刘刚":{name:"刘刚",firstAppearance:"2022-09-21",totalApps:1,teamMatches:419,rate:0.002386634844868735},
+  "eric10的儿子的同学":{name:"Eric10的儿子的同学",firstAppearance:"2023-05-06",totalApps:1,teamMatches:361,rate:0.002770083102493075},
+  "新人19号":{name:"新人19号",firstAppearance:"2022-11-16",totalApps:1,teamMatches:402,rate:0.0024875621890547263},
+  "踢法像李渊的教练":{name:"踢法像李渊的教练",firstAppearance:"2022-09-10",totalApps:1,teamMatches:421,rate:0.0023752969121140144},
+  "宋宋":{name:"宋宋",firstAppearance:"2022-09-03",totalApps:1,teamMatches:423,rate:0.002364066193853428},
+  "黄马甲教练":{name:"黄马甲教练",firstAppearance:"2022-09-10",totalApps:1,teamMatches:421,rate:0.0023752969121140144},
+  "杨老师":{name:"杨老师",firstAppearance:"2023-09-13",totalApps:1,teamMatches:327,rate:0.0030581039755351682},
+  "小栋的胖朋友":{name:"小栋的胖朋友",firstAppearance:"2023-04-15",totalApps:1,teamMatches:367,rate:0.0027247956403269754},
+  "陶骏罗圈腿朋友":{name:"陶骏罗圈腿朋友",firstAppearance:"2023-03-11",totalApps:1,teamMatches:377,rate:0.002652519893899204},
+  "琅琊阁的朋友":{name:"琅琊阁的朋友",firstAppearance:"2022-07-13",totalApps:1,teamMatches:438,rate:0.00228310502283105},
+  "taribo":{name:"taribo",firstAppearance:"2022-01-08",totalApps:1,teamMatches:469,rate:0.0021321961620469083},
+  "vagas的朋友":{name:"vagas的朋友",firstAppearance:"2022-07-20",totalApps:1,teamMatches:436,rate:0.0022935779816513763},
+  "梁老师同事":{name:"梁老师同事",firstAppearance:"2022-07-09",totalApps:1,teamMatches:439,rate:0.002277904328018223},
+  "姚敏":{name:"姚敏",firstAppearance:"2024-07-21",totalApps:1,teamMatches:238,rate:0.004201680672268907},
+  "江江的后腰朋友":{name:"江江的后腰朋友",firstAppearance:"2024-06-29",totalApps:1,teamMatches:244,rate:0.004098360655737705},
+  "sky王":{name:"sky王",firstAppearance:"2022-09-21",totalApps:1,teamMatches:419,rate:0.002386634844868735},
+  "李渊他哥":{name:"李渊他哥",firstAppearance:"2022-12-17",totalApps:1,teamMatches:393,rate:0.002544529262086514},
+  "刺青教练":{name:"刺青教练",firstAppearance:"2022-09-10",totalApps:1,teamMatches:421,rate:0.0023752969121140144},
+  "quaresma":{name:"Quaresma",firstAppearance:"2022-06-22",totalApps:1,teamMatches:444,rate:0.0022522522522522522},
+  "季巴巴":{name:"季巴巴",firstAppearance:"2022-07-09",totalApps:1,teamMatches:439,rate:0.002277904328018223},
+  "万科业主9号":{name:"万科业主9号",firstAppearance:"2022-07-13",totalApps:1,teamMatches:438,rate:0.00228310502283105},
+  "吕超":{name:"吕超",firstAppearance:"2022-07-09",totalApps:1,teamMatches:439,rate:0.002277904328018223},
+  "小栋":{name:"小栋",firstAppearance:"2023-04-15",totalApps:1,teamMatches:367,rate:0.0027247956403269754},
+  "唐志琦":{name:"唐志琦",firstAppearance:"2023-06-17",totalApps:1,teamMatches:351,rate:0.002849002849002849},
+  "小唐":{name:"小唐",firstAppearance:"2022-01-12",totalApps:1,teamMatches:468,rate:0.002136752136752137},
+  "vagas":{name:"vagas",firstAppearance:"2022-07-20",totalApps:1,teamMatches:436,rate:0.0022935779816513763},
+  "王伟杰弟弟":{name:"王伟杰弟弟",firstAppearance:"2023-12-23",totalApps:1,teamMatches:298,rate:0.003355704697986577},
+  "edwin":{name:"Edwin",firstAppearance:"2022-01-08",totalApps:1,teamMatches:469,rate:0.0021321961620469083},
+  "张波":{name:"张波",firstAppearance:"2022-07-09",totalApps:1,teamMatches:439,rate:0.002277904328018223},
+  "万科业主16号":{name:"万科业主16号",firstAppearance:"2022-07-13",totalApps:1,teamMatches:438,rate:0.00228310502283105},
+  "万达广场6号的朋友":{name:"万达广场6号的朋友",firstAppearance:"2023-11-29",totalApps:1,teamMatches:305,rate:0.003278688524590164},
+  "许军":{name:"许军",firstAppearance:"2023-02-25",totalApps:1,teamMatches:381,rate:0.0026246719160104987},
+  "just because":{name:"just because",firstAppearance:"2024-01-31",totalApps:1,teamMatches:287,rate:0.003484320557491289},
+  "张鹤":{name:"张鹤",firstAppearance:"2024-05-29",totalApps:1,teamMatches:253,rate:0.003952569169960474},
+  "小潘带来的大号杨坤":{name:"小潘带来的大号杨坤",firstAppearance:"2024-08-17",totalApps:1,teamMatches:231,rate:0.004329004329004329},
+  "希特勒的夜店老板朋友":{name:"希特勒的夜店老板朋友",firstAppearance:"2024-05-29",totalApps:1,teamMatches:253,rate:0.003952569169960474},
+  "武文斌踢中场的朋友":{name:"武文斌踢中场的朋友",firstAppearance:"2024-12-11",totalApps:1,teamMatches:197,rate:0.005076142131979695},
+  "王伟杰的朋友田":{name:"王伟杰的朋友田",firstAppearance:"2024-10-12",totalApps:1,teamMatches:214,rate:0.004672897196261682},
+  "王腾":{name:"王腾",firstAppearance:"2024-10-26",totalApps:1,teamMatches:210,rate:0.004761904761904762},
+  "陶骏的踢后腰朋友":{name:"陶骏的踢后腰朋友",firstAppearance:"2024-05-22",totalApps:1,teamMatches:255,rate:0.00392156862745098},
+  "前滩eric的黄毛队友":{name:"前滩Eric的黄毛队友",firstAppearance:"2024-12-18",totalApps:1,teamMatches:195,rate:0.005128205128205128},
+  "前滩eric的37号队友":{name:"前滩Eric的37号队友",firstAppearance:"2024-12-18",totalApps:1,teamMatches:195,rate:0.005128205128205128},
+  "前滩eric":{name:"前滩Eric",firstAppearance:"2024-12-18",totalApps:1,teamMatches:195,rate:0.005128205128205128},
+  "汽车人20号":{name:"汽车人20号",firstAppearance:"2024-07-21",totalApps:1,teamMatches:238,rate:0.004201680672268907},
+  "刘洋的朋友":{name:"刘洋的朋友",firstAppearance:"2024-06-01",totalApps:1,teamMatches:252,rate:0.003968253968253968},
+  "林遥的朋友":{name:"林遥的朋友",firstAppearance:"2024-07-17",totalApps:1,teamMatches:239,rate:0.0041841004184100415},
+  "老朱带来的17号":{name:"老朱带来的17号",firstAppearance:"2024-02-24",totalApps:1,teamMatches:281,rate:0.0035587188612099642},
+  "老丁":{name:"老丁",firstAppearance:"2024-05-01",totalApps:1,teamMatches:261,rate:0.0038314176245210726},
+  "吉米的德国同事":{name:"吉米的德国同事",firstAppearance:"2024-05-15",totalApps:1,teamMatches:257,rate:0.0038910505836575876},
+  "会长叫来的广东小伙":{name:"会长叫来的广东小伙",firstAppearance:"2024-12-14",totalApps:1,teamMatches:196,rate:0.00510204081632653},
+  "会长的蓝色10号矮个后卫":{name:"会长的蓝色10号矮个后卫",firstAppearance:"2024-12-18",totalApps:1,teamMatches:195,rate:0.005128205128205128},
+  "黄浦区队9号小朋友":{name:"黄浦区队9号小朋友",firstAppearance:"2024-06-29",totalApps:1,teamMatches:244,rate:0.004098360655737705},
+  "黄雷的马来同事":{name:"黄雷的马来同事",firstAppearance:"2024-10-26",totalApps:1,teamMatches:210,rate:0.004761904761904762},
+  "皇马henny gao":{name:"皇马Henny Gao",firstAppearance:"2024-09-04",totalApps:1,teamMatches:226,rate:0.004424778761061947},
+  "皇马徐老":{name:"皇马徐老",firstAppearance:"2024-09-04",totalApps:1,teamMatches:226,rate:0.004424778761061947},
+  "皇马武丽峰":{name:"皇马武丽峰",firstAppearance:"2024-09-04",totalApps:1,teamMatches:226,rate:0.004424778761061947},
+  "飞云的粉色裤子朋友":{name:"飞云的粉色裤子朋友",firstAppearance:"2024-05-15",totalApps:1,teamMatches:257,rate:0.0038910505836575876},
+  "大厨的4号弟弟":{name:"大厨的4号弟弟",firstAppearance:"2024-06-29",totalApps:1,teamMatches:244,rate:0.004098360655737705},
+  "常教练":{name:"常教练",firstAppearance:"2024-05-01",totalApps:1,teamMatches:261,rate:0.0038314176245210726},
+  "彭彭朋友":{name:"彭彭朋友",firstAppearance:"2022-10-26",totalApps:1,teamMatches:408,rate:0.0024509803921568627},
+  "陈通朋友2":{name:"陈通朋友2",firstAppearance:"2023-03-25",totalApps:1,teamMatches:373,rate:0.002680965147453083},
+  "陈通的申花队友":{name:"陈通的申花队友",firstAppearance:"2023-03-25",totalApps:1,teamMatches:373,rate:0.002680965147453083},
+  "make":{name:"MAKE",firstAppearance:"2022-08-31",totalApps:1,teamMatches:424,rate:0.0023584905660377358},
+  "张伟朋友":{name:"张伟朋友",firstAppearance:"2022-09-24",totalApps:1,teamMatches:418,rate:0.0023923444976076554},
+  "路人甲":{name:"路人甲",firstAppearance:"2022-10-22",totalApps:1,teamMatches:409,rate:0.0024449877750611247},
+  "刘灏":{name:"刘灏",firstAppearance:"2022-10-26",totalApps:1,teamMatches:408,rate:0.0024509803921568627},
+  "胡教练":{name:"胡教练",firstAppearance:"2022-09-10",totalApps:1,teamMatches:421,rate:0.0023752969121140144},
+  "leo带眼镜26号瘦高个":{name:"LEO带眼镜26号瘦高个",firstAppearance:"2023-11-08",totalApps:1,teamMatches:311,rate:0.003215434083601286},
+  "kimigor":{name:"KIMIGOR",firstAppearance:"2023-04-22",totalApps:1,teamMatches:365,rate:0.0027397260273972603},
+  "henry wan":{name:"Henry wan",firstAppearance:"2023-06-10",totalApps:1,teamMatches:352,rate:0.002840909090909091},
+  "小栋的3号朋友":{name:"小栋的3号朋友",firstAppearance:"2023-04-15",totalApps:1,teamMatches:367,rate:0.0027247956403269754},
+  "吴玮":{name:"吴玮",firstAppearance:"2023-04-19",totalApps:1,teamMatches:366,rate:0.00273224043715847},
+  "王伟杰朋友":{name:"王伟杰朋友",firstAppearance:"2023-04-19",totalApps:1,teamMatches:366,rate:0.00273224043715847},
+  "王刚的学生":{name:"王刚的学生",firstAppearance:"2023-07-05",totalApps:1,teamMatches:346,rate:0.002890173410404624},
+  "万达广场6号":{name:"万达广场6号",firstAppearance:"2023-11-29",totalApps:1,teamMatches:305,rate:0.003278688524590164},
+  "刘文彬":{name:"刘文彬",firstAppearance:"2023-02-25",totalApps:1,teamMatches:381,rate:0.0026246719160104987},
+  "凌晶的矮个朋友":{name:"凌晶的矮个朋友",firstAppearance:"2023-01-18",totalApps:1,teamMatches:390,rate:0.002564102564102564},
+  "范佩西的朋友":{name:"范佩西的朋友",firstAppearance:"2023-04-29",totalApps:1,teamMatches:363,rate:0.0027548209366391185},
 };
 
 const STATS_META = {
-  "asOf":"20261229",
+  "asOf":"20261230",
   "lastMatchDay":"20261227",
   "seasonMatchDays":{"2021":68,"2022":79,"2023":97,"2024":104,"2025":94,"2026":97},
   "ratingThreshold":0.25,
   "rateThreshold":0.4,
   "archivedPlayers":0,
-  "sourceDifferences":[{name:"吴能",apps:1,goals:0,assists:0},{name:"老池",apps:0,goals:-1,assists:-1}],
+  "sourceDifferences":[{name:"鲍梁剑",apps:-11,goals:0,assists:0},{name:"吴能",apps:1,goals:0,assists:0},{name:"老池",apps:0,goals:-1,assists:-1}],
   "milestoneRuleVersion":"2026-11-13.verified-away-columns-v2",
 };
 
@@ -12421,7 +8869,7 @@ const DATA_QUALITY = {
   "invalidMatchDates":[],
   "unknownScores":11,
   "matchIssues":334,
-  "rawTotalDifferences":[{name:"吴能",apps:1,goals:0,assists:0},{name:"老池",apps:0,goals:-1,assists:-1}],
+  "rawTotalDifferences":[{name:"鲍梁剑",apps:-11,goals:0,assists:0},{name:"吴能",apps:1,goals:0,assists:0},{name:"老池",apps:0,goals:-1,assists:-1}],
   "sourceColumnCorrections":[],
 };
 
