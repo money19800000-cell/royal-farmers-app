@@ -76,3 +76,35 @@ test('shortlists exclude archived players and keep the probabilities of the enti
   }
   assert.deepEqual(forecast([]).boards, { rating: [], goals: [], assists: [], apps: [] })
 })
+
+test('the default field excludes Jiang Ke before team averages and all four shortlists', () => {
+  const others = Array.from({ length: 10 }, (_, i) => player('队员' + i, 50, 25, 1))
+  others[0].num = '10'
+  const star = { ...player('姜珂', 100, 50, 3), num: '10' }
+  star.seasons[0].goals = 500
+  star.seasons[0].assists = 500
+  const roster = [star, ...others]
+  const schedule = forecastSeasons(snapshot)[0]
+  const without = forecast(roster)
+  assert.deepEqual(without, forecast(others))
+  const withStar = forecastOdds(roster, snapshot, schedule, true)
+  for (const key of Object.keys(without.boards)) {
+    const base = without.boards[key]
+    const full = withStar.boards[key]
+    assert.equal(base.length, 10)
+    assert.equal(full.length, 10)
+    assert.equal(full[0].name, '姜珂')
+    assert.ok(base.every(p => p.name !== '姜珂' && p.probability === 0.1))
+    assert.ok(full[1].probability < base[0].probability)
+  }
+  assert.deepEqual(forecast(roster), without)
+})
+
+test('a leading Jiang Ke cannot eliminate other attendance candidates in default mode', () => {
+  const meta = { ...snapshot, asOf: '20261215', seasonMatchDays: { ...snapshot.seasonMatchDays, 2026: 96 } }
+  const roster = [player('姜珂', 88, 46), player('甲', 60, 35), player('乙', 59, 33)]
+  const { apps } = forecast(roster, meta, 1).boards
+  assert.equal(apps.length, 2)
+  assert.ok(apps.every(p => p.probability > 0))
+  assert.ok(Math.abs(apps[0].probability + apps[1].probability - 1) < 1e-10)
+})

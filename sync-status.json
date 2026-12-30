@@ -541,9 +541,9 @@
     }
   ],
   "files": {
-    "SeasonOddsPanel.jsx": "48f3d8ce646d96cc87c7730aa0a63acbf8da7e97b22cd5789c61e3df0b67cacf",
+    "SeasonOddsPanel.jsx": "5dcd2739b79d716c1c579b0ce3bab95e7ceb342f165c4e2e1b751d75419fac43",
     "app.jsx": "2fa3d48ff4857e2e42c54c9f2f401d1873675908a622a883bc6e702234490879",
-    "app.min.js": "9676f7be022fdabb63fbad6c816b3ba7eedd21dfc28432b6fac34a7197e0836c",
+    "app.min.js": "38ad56ffb9bf587331669216cbe85b1367e4738f3d43cc95fab559bb94519cc0",
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
     "components.jsx": "f9b7e758e46aba58aa92d787631fc19e748ad6f3952ef867cf6cdf7dd203e271",
     "components.min.js": "8d1e33f05ab4964dbd5201372ee7a8b129db2b758b27a465a3e8ed4ab40e0b02",
@@ -554,7 +554,7 @@
     "docs/statistics-consistency.md": "41e2892e39b87d3d36565a7b67ec8f3f504cbd89ac5c86cd66f3dbc39c4f07cb",
     "docs/sync-workflow.md": "82bfaf27cc1acd1a89c12de162e3f9115af8da90e8f6f495c968379a7c519107",
     "ib-fund-data.js": "05e257cb9f0075f62fbc0532517d034e2eb19cc8aeb6f3d741fa82af7e24102b",
-    "index.html": "8aa98f93bad671ae8d797218a858a615914c4e3822ad7caebcd75c1c083fcdef",
+    "index.html": "0584f27b51c8f0bf25e77a2b16dfdebfa6b1080d582e16fcea2ee806b02d5959",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "6c67a63ab9fbfe2e1c8962f2ceb853362e7b8d4b558047db1a1ffd6c122e3e99",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
@@ -585,7 +585,7 @@
     "scripts/test_monthly_calendar.py": "2a7cded2e8b69bc4ec26cdbcbb1631a640d78cbbbd150ca1b1673dd15b348736",
     "scripts/test_player_identity.py": "b7b2f5aa62290f893cb3654c077e487f5eb0c0566ac3598fa5cc796bc67bdc44",
     "scripts/test_relationship_stats.py": "2c569b46b6441fbdac556e6ca8913d13f003fb5c44fd02f88c728040bed4c278",
-    "scripts/test_season_odds.mjs": "18d7b774e1bec4f65b95dd23513dbfe2b57be665af6d47f21162f60941c1ee1a",
+    "scripts/test_season_odds.mjs": "755e9c45eaab10c781319be539d5714d8a92ad2a115e8e508d733f065e235cb1",
     "scripts/test_source_columns.py": "5104b7df14cd9edad802ca63d83c5f029b11b4827e4d35de4f9a5b7322cf9679",
     "scripts/test_stats_model.py": "a518ea48fdfca7beff641467c8edd1715fcd8d1e678fe880659228e1de2efdd7",
     "scripts/test_streak_records.py": "e7cf756e3147f98557706ce31f02f8ee500c0738e6882aa16f26bbe7e3093d44",
@@ -597,7 +597,7 @@
     "scripts/update_roster_log.py": "bfb63ff2c6c934789d41c624f2be5d5147b039dc4652ab7e6cf13a24262b8899",
     "scripts/update_season_stats.py": "360c5e51cb0d952bdecb0f50b3ca8b75e5093841b2180cf11a33511ac554d914",
     "scripts/update_streaks.py": "6073999730428dc61abb0a9795db98dccc52b02d21cfee3b80851524da23f5ea",
-    "seasonOdds.ts": "82f4dc73ff83e7045411bfa0a3154bede6892bb63f6566f75e63207d2a498815",
-    "site.css": "4d021ad575094ca92cff6a56026d4f6d6a113359184ba4bbbda27839a5773c7f"
+    "seasonOdds.ts": "7d76e0efc71829cc2ba1206d74274ed39b1bbba6a752850e309443529cfd9c93",
+    "site.css": "86328a5c378f89317c65ddcde68e146636aa5cb4fa2216360e8816ee65e3a2e3"
   }
 }

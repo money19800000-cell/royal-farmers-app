@@ -1389,6 +1389,18 @@ button { font: inherit; }
 .odds-meta strong { color: var(--rf-gold-light); }
 .odds-meta span:last-child { margin-left: auto; }
 .odds button { color: inherit; background: transparent; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.odds-field {
+  display: flex; gap: 4px; margin-left: auto; padding: 4px;
+  border: 1px solid var(--rf-line-strong); border-radius: 10px; background: #1a1b1e;
+}
+.odds-field button {
+  flex: 1; padding: 0 16px; min-height: 38px; border-radius: 6px; white-space: nowrap;
+  color: #c0bcb4; font-size: 13px; font-weight: 700; text-align: center;
+}
+.odds-field button:hover { background: #ffffff0c; color: var(--rf-fg); }
+.odds-field [aria-pressed="true"], .odds-field [aria-pressed="true"]:hover {
+  background: var(--rf-gold-light); color: #19150d;
+}
 .odds-awards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
 .odds-awards button {
   padding: 16px 20px; border: 1px solid var(--rf-line-strong); border-radius: 10px;
@@ -1439,6 +1451,8 @@ button { font: inherit; }
   .odds-chance > span { display: none; }
 }
 @media (max-width: 740px) {
+  .odds-field { width: 100%; }
+  .odds-field button { min-height: 42px; padding: 0 6px; }
   .odds-meta { gap: 6px 10px; font-size: 11px; margin-bottom: 16px; }
   .odds-meta span:last-child { margin-left: 0; }
   .odds-awards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }

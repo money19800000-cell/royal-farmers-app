@@ -22,10 +22,12 @@ export function SeasonOddsPanel({ players, meta, onPlayerClick }) {
   const schedules = React.useMemo(() => forecastSeasons(meta), [meta])
   const [target, setTarget] = React.useState(schedules[0].year)
   const [metric, setMetric] = React.useState('rating')
+  const [includeJiangKe, setIncludeJiangKe] = React.useState(false)
   const schedule = schedules.find(s => s.year === target)
   const { year, played, total } = schedule
   const { boards, threshold, windowDays } = React.useMemo(
-    () => forecastOdds(players, meta, schedule), [players, meta, schedule]
+    () => forecastOdds(players, meta, schedule, includeJiangKe),
+    [players, meta, schedule, includeJiangKe]
   )
   const rows = boards[metric]
   const award = AWARDS[metric]
@@ -39,6 +41,14 @@ export function SeasonOddsPanel({ players, meta, onPlayerClick }) {
           <span className="section__eyebrow">SEASON ODDS</span>
           <h2 className="section__title" id="odds-title">{year} 赛季赔率预测</h2>
         </div>
+        <div className="odds-field" role="group" aria-label="预测范围">
+          {[false, true].map(include => (
+            <button key={String(include)} type="button" aria-pressed={includeJiangKe === include}
+              aria-controls="odds-awards odds-board" onClick={() => setIncludeJiangKe(include)}>
+              {include ? '含' : '不含'} 10 号姜珂
+            </button>
+          ))}
+        </div>
         {schedules.length > 1 && <label className="ui-season">预测赛季
           <select value={year} onChange={e => setTarget(Number(e.target.value))}>
             {schedules.map(s => <option key={s.year} value={s.year}>{seasonName(s)}</option>)}
@@ -50,7 +60,7 @@ export function SeasonOddsPanel({ players, meta, onPlayerClick }) {
         <span>{played > 0 && '已赛 ' + played + ' 天 / '}预计全年 {total} 个比赛日</span>
         <span>数据截至 {asOf}</span>
       </div>
-      <div className="odds-awards" role="group" aria-label="选择预测奖项">
+      <div id="odds-awards" className="odds-awards" role="group" aria-label="选择预测奖项">
         {Object.entries(AWARDS).map(([key, item]) => {
           const favorite = boards[key][0]
           return <button type="button" key={key} aria-pressed={metric === key}
@@ -98,6 +108,7 @@ export function SeasonOddsPanel({ players, meta, onPlayerClick }) {
       </div>
       <details className="odds-method">
         <summary>赔率怎么算？<span>赔率越低，夺冠概率越高</span></summary>
+        <p>默认不含 10 号姜珂。切换预测范围后，四个奖项的球队平均水平、入围名单和赔率都会重新计算，正式榜单不受影响。</p>
         <p>球队近三个赛季的比赛日数用于估算赛程。球员近 {windowDays} 个比赛日的出勤率和历年加权出勤率各占一半。越近的赛季权重越高，每往前一年权重减半。</p>
         <p>进球和助攻按预计新增出勤天数乘以场均表现，再加上本赛季已有成绩。评分按出勤天数加权，预计出勤须超过全年比赛日的 {meta.ratingThreshold * 100}%。样本少时，用球队平均水平修正场均表现。</p>
         <p>模型在最近两个有比赛记录的赛季中选取有出勤的球员，按预计成绩计算相对胜算，再换算为夺冠概率。只展示各项前 10 人，概率之和可能不足 100%。按预计剩余赛程已无法追平出勤榜首的球员，赔率显示为「—」。十进制赔率为夺冠概率的倒数，概率 25% 对应赔率 4.00。预测仅供球迷交流。</p>

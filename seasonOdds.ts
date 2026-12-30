@@ -148,10 +148,13 @@ function rank(rows: Projection[], key: Metric, schedule: Schedule, threshold: nu
     .slice(0, SHORTLIST_SIZE)
 }
 
-export function forecastOdds(players: Player[], meta: StatsMeta, schedule: Schedule) {
+export function forecastOdds(players: Player[], meta: StatsMeta, schedule: Schedule, includeJiangKe = false) {
+  // Filter before computing team rates, the attendance leader and the odds denominator.
+  // Roster identity is the canonical name, since shirt numbers can be reassigned.
+  const field = includeJiangKe ? players : players.filter(player => player.name !== '姜珂')
   const windowDays = Math.min(RECENT_WINDOW, Object.values(meta.seasonMatchDays).reduce((a, b) => a + b, 0))
   const threshold = Math.floor(schedule.total * meta.ratingThreshold) + 1
-  const rows = windowDays ? projectPlayers(players, meta, schedule, windowDays) : []
+  const rows = windowDays ? projectPlayers(field, meta, schedule, windowDays) : []
   const board = (key: Metric) => rank(rows, key, schedule, threshold)
   return {
     threshold, windowDays,
