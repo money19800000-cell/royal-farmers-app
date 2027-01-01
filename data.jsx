@@ -8891,7 +8891,7 @@ const JOIN_ATTENDANCE = {
 };
 
 const STATS_META = {
-  "asOf":"20270101",
+  "asOf":"20270102",
   "lastMatchDay":"20261231",
   "currentSeason":"2026",
   "seasonMatchDays":{"2021":68,"2022":79,"2023":97,"2024":104,"2025":94,"2026":99},

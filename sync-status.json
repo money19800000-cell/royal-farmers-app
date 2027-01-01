@@ -1,6 +1,6 @@
 {
   "ruleVersion": "2026-11-13.verified-away-columns-v2",
-  "asOf": "20270101",
+  "asOf": "20270102",
   "dailyReport": {
     "赛季": "2026",
     "最近五场": [
@@ -654,14 +654,14 @@
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
     "components.jsx": "c9b3572342daaa6a83fde24b7d24d9ec9997535623cf23041a443e0750888751",
     "components.min.js": "a0535c7c2e599077fb26e01548a780f28dd4ce6cf4c81061df1a05b9bb181aa2",
-    "data.jsx": "14af8d8df430f8243e300c7c95560544627cd40b460fa1b9e94a35ef3914616c",
-    "data.min.js": "2f3995a19e2769d1970811f3bc0c662a34cee3a94e31e5002d6ca566600e3dd2",
+    "data.jsx": "77154bbb18b6c2a80c30a9dfa0cee26d79915ad28d22be04872d8f77900c92c4",
+    "data.min.js": "183ebc7824767a54693c345d538c2296fa2e34920bdfa8705c39e9c473d984c8",
     "docs/milestone-consistency.md": "7fd2e50dd5d1ee55492f02d0e156a8f4077c4c8470006ec537d9c9238dfe6797",
     "docs/milestone-source-rules.md": "79ec472eefb7bdf3e3629a4246e7f116a7fcfb48a7a6c86ab734432af7400df1",
     "docs/statistics-consistency.md": "91fda1917f2d314815fc2db6b9deef2ac8ab7f9603cd5e87ff1c4c06d30a3146",
     "docs/sync-workflow.md": "fcc97be160cfe13f173f68fe867d460304d7d5426a98037346601d2453a919f1",
     "fixture-archive.json": "2c581306481c0a0108e0f635d4a166ede21a603cad691097b53f617fdec91263",
-    "index.html": "e3f0ce6d46890e30be2ae3858491490484c12f33f3e047d234a14259fd70420a",
+    "index.html": "6696d1ff397f6ab7c74138e9a3b4ebb9f949a4a4d1e633dc9e02d4455df5ec3d",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "6c67a63ab9fbfe2e1c8962f2ceb853362e7b8d4b558047db1a1ffd6c122e3e99",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
