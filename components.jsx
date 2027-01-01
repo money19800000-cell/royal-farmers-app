@@ -1,6 +1,10 @@
 // Royal Farmers FC — Components
 const { useState, useEffect, useRef, useMemo } = React;
-const { STATS_META, DATA_QUALITY, JOIN_ATTENDANCE, PLAYERS, GOALS26, ASSISTS26, APPS26, MATCH_COUNT, SEASONS, FIXTURES, HERO_BG, FEATURE_IMG, PLAYER_LOOKUP, MILESTONES, GOALS_ALL, ASSISTS_ALL, APPS_ALL, MONTHLY_GOALS, MONTHLY_ASSISTS, MONTHLY_APPS, MONTHLY_PERIOD, MONTHLY_HISTORY, RECORDS, STREAK_RECORDS, ALLSEASON_PLAYERS, RATINGS_ALL, RATINGS_2026, RATINGS_2025, RATINGS_2024, RATINGS_2023, RATINGS_2022, RATINGS_2021, PLAYER_STREAKS, PLAYER_HONORS, GOLDEN_PAIRS, SEASON_MATCH_STATS, LINEUP_STATS, LINEUP_ALL, MATCH_DATA, PLAYER_CHEMISTRY, ROSTER_LOG_2026, ATTENDANCE_HEATMAP, EXTERNAL_MATCH_STATS } = window.RF_DATA;
+const { STATS_META, DATA_QUALITY, JOIN_ATTENDANCE, PLAYERS, GOALS26, ASSISTS26, APPS26, MATCH_COUNT, SEASONS, FIXTURES, HERO_BG, FEATURE_IMG, PLAYER_LOOKUP, MILESTONES, GOALS_ALL, ASSISTS_ALL, APPS_ALL, MONTHLY_GOALS, MONTHLY_ASSISTS, MONTHLY_APPS, MONTHLY_PERIOD, MONTHLY_HISTORY, RECORDS, STREAK_RECORDS, ALLSEASON_PLAYERS, RATINGS_ALL, PLAYER_STREAKS, PLAYER_HONORS, GOLDEN_PAIRS, SEASON_MATCH_STATS, LINEUP_STATS, LINEUP_ALL, MATCH_DATA, PLAYER_CHEMISTRY, ROSTER_LOG_2026, ATTENDANCE_HEATMAP, EXTERNAL_MATCH_STATS } = window.RF_DATA;
+const CURRENT_SEASON = STATS_META.currentSeason;
+const SEASON_YEARS = SEASONS.filter(year => year !== '总榜');
+const CHRONOLOGICAL_YEARS = [...SEASON_YEARS].reverse();
+const seasonRatings = year => window.RF_DATA[`RATINGS_${year}`] || [];
 
 // 全局照片映射：PLAYERS（有 photo 字段）+ PLAYER_LOOKUP（部分有 photo 字段）
 const GLOBAL_PHOTO_MAP = (() => {
@@ -176,7 +180,7 @@ function StatStrip() {
   }), { goals: 0, assists: 0 });
   const tiles = [
     { lbl: "现役球员 · Squad",   num: PLAYERS.length, sub: "ACTIVE ROSTER",    accent: false },
-    { lbl: "比赛场次 · Matches", num: MATCH_COUNT,     sub: "ACROSS 6 SEASONS", accent: false },
+    { lbl: "比赛场次 · Matches", num: MATCH_COUNT,     sub: `ACROSS ${SEASON_YEARS.length} SEASONS`, accent: false },
     { lbl: "总进球 · Goals",     num: totals.goals,   sub: "ALL COMPETITIONS", accent: true  },
     { lbl: "总助攻 · Assists",   num: totals.assists, sub: "ALL COMPETITIONS", accent: false },
   ];
@@ -196,6 +200,7 @@ function StatStrip() {
 // ---------- FEATURED MATCH ----------
 function FeaturedMatch() {
   const m = FIXTURES[0];
+  if (!m) return <p className="stats-note">{CURRENT_SEASON} 赛季战报待录入</p>;
   const resultLabel = m.result === "U" ? "比分待补" : m.result === "W" ? "主队胜 · WIN" : m.result === "L" ? "主队负 · LOSS" : "平 · DRAW";
   return (
     <div className="feature">
@@ -254,13 +259,13 @@ function Rankings({ onPlayerClick }) {
   );
 }
 
-// ---------- RANKINGS 2026 ----------
-function Rankings2026({ onPlayerClick }) {
+// ---------- CURRENT SEASON RANKINGS ----------
+function CurrentSeasonRankings({ onPlayerClick }) {
   const cols = [
     { title: "射手榜 · TOP SCORERS",  data: GOALS26,          key: "goals",   sub: p => `${p.apps}场` },
     { title: "助攻榜 · TOP ASSISTS",  data: ASSISTS26,        key: "assists", sub: p => `${p.apps}场` },
     { title: "出勤榜 · ATTENDANCE",   data: APPS26,           key: "apps",    sub: p => p.pct },
-    { title: "评分榜 · RATINGS",      data: (RATINGS_2026||[]).slice(0,10), key: "rating",
+    { title: "评分榜 · RATINGS",      data: seasonRatings(CURRENT_SEASON).slice(0,10), key: "rating",
       sub: p => `${p.apps}场`, fmt: p => p.rating.toFixed(2) },
   ];
   const findPlayer = (p) => PLAYERS.find(pl => pl.name === p.name) || { ...p, num: 0, pos: "—" };
@@ -285,7 +290,7 @@ function Rankings2026({ onPlayerClick }) {
   );
 }
 
-// ---------- RANKINGS BY SEASON (2025 and older) ----------
+// ---------- PAST SEASON RANKINGS ----------
 function RankingsBySeason({ year, onPlayerClick }) {
   const allPlayers = [...PLAYERS, ...Object.values(PLAYER_LOOKUP || {})];
   const getSeason = (p) => (p.seasons || []).find(s => s.year === year) || { apps: 0, goals: 0, assists: 0, rating: null };
@@ -295,11 +300,7 @@ function RankingsBySeason({ year, onPlayerClick }) {
     .sort((a, b) => b._s[key] - a._s[key])
     .slice(0, n);
   const findFull = (p) => PLAYERS.find(pl => pl.name === p.name) || (PLAYER_LOOKUP && PLAYER_LOOKUP[p.name]) || p;
-  const ratingsMap = {
-    '2025': RATINGS_2025, '2024': RATINGS_2024, '2023': RATINGS_2023,
-    '2022': RATINGS_2022, '2021': RATINGS_2021,
-  };
-  const ratingsData = (ratingsMap[year] || []).slice(0, 10);
+  const ratingsData = seasonRatings(year).slice(0, 10);
 
   const cols = [
     { title: "射手榜 · TOP SCORERS", key: "goals",   sub: p => `${p._s.apps}场` },
@@ -375,13 +376,86 @@ function Fixtures({ limit = 7, onMatchClick }) {
 }
 
 // ---------- ALL FIXTURES ----------
-function AllFixtures() {
+const ARCHIVE_PAGE_SIZE = 30;
+const archiveDate = match => match.date.replace(/\./g, '-');
+
+function AllFixtures({ period, onPeriodChange }) {
+  const [archive, setArchive] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('fixture-archive.json', { signal: controller.signal, cache: 'no-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error('战报加载失败');
+        return response.json();
+      })
+      .then(rows => {
+        if (!Array.isArray(rows)) throw new Error('战报格式错误');
+        if (!controller.signal.aborted) setArchive(rows);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+
+  const fixtures = archive ?? FIXTURES;
+  const month = period.slice(0, 7);
+  const day = period.length === 10 ? period : '';
+  const months = useMemo(() => {
+    const values = new Set(fixtures.map(match => archiveDate(match).slice(0, 7)));
+    // 手动选择的日期可能在没有战报的月份，仍需保留用户的选择。
+    if (month) values.add(month);
+    return [...values].sort().reverse();
+  }, [fixtures, month]);
+  const monthMatches = month ? fixtures.filter(match => archiveDate(match).startsWith(month)) : fixtures;
+  const days = month ? [...new Set(monthMatches.map(archiveDate))].sort() : [];
+  const matches = day ? monthMatches.filter(match => archiveDate(match) === day) : monthMatches;
+
+  return (
+    <>
+      {failed && <p className="archive-warning" role="alert">
+        历年战报暂时无法加载，仅显示当前赛季。
+        <button onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>重试</button>
+      </p>}
+      <div className="archive-filters" role="group" aria-label="战报日期筛选">
+        <label>按月筛选
+          <select value={month} onChange={event => onPeriodChange(event.target.value)}>
+            <option value="">全部月份</option>
+            {months.map(value => <option key={value} value={value}>{value.slice(0,4)}年{Number(value.slice(5))}月</option>)}
+          </select>
+        </label>
+        <label>指定日期
+          <input type="date" value={day} onChange={event => onPeriodChange(event.target.value || month)}/>
+        </label>
+        <button type="button" className="archive-clear" disabled={!period} onClick={() => onPeriodChange('')}>清空筛选</button>
+        <span className="archive-count" role="status">
+          {!archive && !failed ? '正在加载历年战报…' : <>共 <strong>{matches.length.toLocaleString('zh-CN')}</strong> 场战报</>}
+        </span>
+      </div>
+      {!!days.length && <div className="archive-days" role="group" aria-label="本月有战报的日期">
+        <button aria-pressed={!day} onClick={() => onPeriodChange(month)}>整月</button>
+        {days.map(date => <button key={date} aria-pressed={day === date}
+          onClick={() => onPeriodChange(date)}>{date.slice(-2)}日</button>)}
+      </div>}
+      {matches.length > 0
+        ? <ArchiveResults key={period} matches={matches} showAll={!!period}/>
+        : (archive || failed) && <p className="archive-empty">{period ? '所选日期暂无战报，请选择其他日期。' : '暂无战报。'}</p>}
+    </>
+  );
+}
+
+function ArchiveResults({ matches, showAll }) {
+  const [limit, setLimit] = useState(ARCHIVE_PAGE_SIZE);
+  const visible = showAll ? matches : matches.slice(0, limit);
   return (
     <div className="all-fixtures">
-      {FIXTURES.map((f, i) => {
+      {visible.map(f => {
         const hasDetail = f.homeScorers?.length || f.awayScorers?.length || f.homeAssists?.length || f.awayAssists?.length;
         return (
-          <div className="afix-match" key={i}>
+          <div className="afix-match" key={f.id}>
             <div className="afix-meta">
               <span className={"fix-result " + f.result}>{f.result === "W" ? "主队胜" : f.result === "D" ? "平" : f.result === "U" ? "待补" : "主队负"}</span>
               <span className="afix-comp">{f.comp}</span>
@@ -412,6 +486,11 @@ function AllFixtures() {
           </div>
         );
       })}
+      {visible.length < matches.length && (
+        <button className="archive-more" onClick={() => setLimit(n => n + ARCHIVE_PAGE_SIZE)}>
+          加载更多战报 · 已显示 {visible.length} 场
+        </button>
+      )}
     </div>
   );
 }
@@ -855,13 +934,13 @@ function sharePlayerCard(full) {
       ctx.fillText(String(v), x, 206);
     });
 
-    // 2026 season line
-    const s26 = (full.seasons || []).find(s => s.year === '2026');
-    if (s26 && (s26.apps > 0 || s26.goals > 0)) {
+    // Current season line
+    const seasonStats = (full.seasons || []).find(s => s.year === CURRENT_SEASON);
+    if (seasonStats && (seasonStats.apps > 0 || seasonStats.goals > 0)) {
       ctx.fillStyle = '#6a6260'; ctx.font = 'bold 10px Arial, sans-serif';
-      ctx.fillText('2026 SEASON', pad, 232);
+      ctx.fillText(`${CURRENT_SEASON} SEASON`, pad, 232);
       ctx.fillStyle = '#a09890'; ctx.font = '600 13px Arial, sans-serif';
-      ctx.fillText(`${s26.apps||0} 出场  ${s26.goals||0} 进球  ${s26.assists||0} 助攻`, pad, 250);
+      ctx.fillText(`${seasonStats.apps||0} 出场  ${seasonStats.goals||0} 进球  ${seasonStats.assists||0} 助攻`, pad, 250);
     }
 
     // Footer
@@ -1107,7 +1186,7 @@ function PlayerModal({ player, onClose, onPlayerClick, onOpenDNA, onShareLink, s
                 </thead>
                 <tbody>
                   {seasons.map(s => (
-                    <tr key={s.year} className={s.year === "2026" ? "season-row--current" : ""}>
+                    <tr key={s.year} className={s.year === CURRENT_SEASON ? "season-row--current" : ""}>
                       <td className="season-year">{s.year}</td>
                       <td>{fmt(s.apps)}</td>
                       <td className={s.goals > 0 ? "stat-highlight" : ""}>{fmt(s.goals)}</td>
@@ -1503,7 +1582,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer__crest">♛</div>
       <p>ROYAL FARMERS FC · <em>上海皇家农民工足球俱乐部</em></p>
-      <p>FOR THE FARMERS · 为农民工而战 · 2020 — 2026</p>
+      <p>FOR THE FARMERS · 为农民工而战 · 2020 — {CURRENT_SEASON}</p>
       <p style={{ marginTop: "16px" }}>
         <a href="#/data" style={{ color: "var(--rf-fg-3)", fontSize: "11px", letterSpacing: "0.12em", textDecoration: "none" }}>
           数据中心 → DATA CENTRE
@@ -1662,7 +1741,7 @@ function ClubRecords({ onRecordClick, initialTab = "career" }) {
           </div>
         ) : isAllSeason ? (
           <div className="as-section">
-            <div className="as-subtitle">创世至今（2021—2026），每个赛季至少出场 1 场 · 共 {(ALLSEASON_PLAYERS||[]).length} 人</div>
+            <div className="as-subtitle">创世至今（2021—{CURRENT_SEASON}），每个赛季至少出场 1 场 · 共 {(ALLSEASON_PLAYERS||[]).length} 人</div>
             <div className="as-grid">
               {(ALLSEASON_PLAYERS || []).map((p, i) => (
                 <div key={i} className="as-card">
@@ -1673,13 +1752,13 @@ function ClubRecords({ onRecordClick, initialTab = "career" }) {
                   <div className="as-card__name">{p.num ? `${p.num}号` : ''}{p.name}</div>
                   <div className="as-card__total">{p.total}场</div>
                   <div className="as-card__bars">
-                    {['21','22','23','24','25','26'].map((yr, j) => {
+                    {CHRONOLOGICAL_YEARS.map((yr, j) => {
                       const maxApps = Math.max(...(ALLSEASON_PLAYERS||[]).map(x => x.apps[j]));
                       const pct = maxApps > 0 ? Math.round(p.apps[j] / maxApps * 100) : 0;
                       return (
-                        <div key={yr} className="as-bar-wrap" title={`20${yr}: ${p.apps[j]}场`}>
+                        <div key={yr} className="as-bar-wrap" title={`${yr}: ${p.apps[j]}场`}>
                           <div className="as-bar" style={{height: pct + '%'}}></div>
-                          <div className="as-bar-label">{yr}</div>
+                          <div className="as-bar-label">{yr.slice(-2)}</div>
                         </div>
                       );
                     })}
@@ -1836,7 +1915,7 @@ function PlayerGrowthChart({ seasons }) {
 // GOLDEN PAIRS · 黄金搭档（全榜 + 各赛季）
 // ════════════════════════════════════════════════════
 function GoldenPairs({ onPlayerClick }) {
-  const GP_TABS = ['总榜', '2026', '2025', '2024', '2023', '2022', '2021'];
+  const GP_TABS = SEASONS;
   const [tab, setTab] = useState('总榜');
 
   const allP = useMemo(() => [...(PLAYERS || []), ...Object.values(PLAYER_LOOKUP || {})], []);
@@ -1936,7 +2015,7 @@ function GoldenPairs({ onPlayerClick }) {
 // ════════════════════════════════════════════════════
 // RANKING RACE · 排名竞速动画 (Bump Chart)
 // ════════════════════════════════════════════════════
-function RankingRace({ onPlayerClick }) {
+function RankingRace({ initialSeason = CURRENT_SEASON, onPlayerClick }) {
   const RR_TABS = [
     { key: 'goals',   label: '⚽ 射手榜', noun: '进球', unit: '球' },
     { key: 'assists', label: '👟 助攻榜', noun: '助攻', unit: '次' },
@@ -1944,15 +2023,10 @@ function RankingRace({ onPlayerClick }) {
   ];
   const SEASON_TABS = [
     { key: 'all',  label: '🏆 全部' },
-    { key: '2026', label: '2026' },
-    { key: '2025', label: '2025' },
-    { key: '2024', label: '2024' },
-    { key: '2023', label: '2023' },
-    { key: '2022', label: '2022' },
-    { key: '2021', label: '2021' },
+    ...SEASON_YEARS.map(key => ({ key, label: key })),
   ];
   const [metric, setMetric] = useState('goals');
-  const [season, setSeason] = useState('2026');
+  const [season, setSeason] = useState(initialSeason === '总榜' ? 'all' : initialSeason);
   const RR_COLORS = ['#f0c419','#e0566a','#5ec8c5','#7d9bd9','#8bd17e'];
 
   const allP = useMemo(() =>
@@ -1961,11 +2035,11 @@ function RankingRace({ onPlayerClick }) {
   , []);
   const findP = name => allP.find(p => p.name === name) || null;
 
-  // 2026 match-day time axis (deduplicated by date)
-  const matches2026 = useMemo(() => {
+  // Current match-day time axis (deduplicated by date)
+  const seasonMatches = useMemo(() => {
     const byDate = {};
     (FIXTURES||[]).forEach(f => {
-      if (!f.date.startsWith('2026')) return;
+      if (!f.date.startsWith(CURRENT_SEASON)) return;
       const d = byDate[f.date] || (byDate[f.date] = { date: f.date, scorers: [], assists: [], attendees: null });
       d.scorers.push(...(f.homeScorers||[]), ...(f.awayScorers||[]));
       d.assists.push(...(f.homeAssists||[]), ...(f.awayAssists||[]));
@@ -1977,13 +2051,13 @@ function RankingRace({ onPlayerClick }) {
     return Object.values(byDate).sort((a,b) => a.date.localeCompare(b.date));
   }, []);
 
-  // 2026 cumulative series
+  // Current cumulative series
   // ⚠️ 权威总数取自 GOALS26/ASSISTS26/APPS26（花名册赛季汇总列，与"赛季榜单"同源）。
   // FIXTURES/ROSTER_LOG_2026 是逐场战报独立解析结果，录入常滞后于花名册，两者会漂移
   // （例如某球员战报只录了140球但花名册汇总已是142）。为避免动画终值与赛季榜单数字
   // 对不上，这里只用逐场数据取"曲线形状"，排名和终值一律锚定权威数组。
-  const raceData2026 = useMemo(() => {
-    if (season !== '2026') return null;
+  const currentRaceData = useMemo(() => {
+    if (season !== CURRENT_SEASON) return null;
     let getNames, authSource, authField;
     if (metric === 'apps')       { getNames = m => m.attendees || [];                              authSource = APPS26;    authField = 'apps'; }
     else if (metric === 'goals') { getNames = m => (m.scorers || []).filter(n => n && n !== '?');   authSource = GOALS26;   authField = 'goals'; }
@@ -1994,7 +2068,7 @@ function RankingRace({ onPlayerClick }) {
     const authTotal = {};
     (authSource || []).forEach(d => { authTotal[d.name] = d[authField] || 0; });
 
-    const perMatchCount = matches2026.map(m => {
+    const perMatchCount = seasonMatches.map(m => {
       const counts = {};
       getNames(m).forEach(n => { counts[n] = (counts[n]||0) + 1; });
       return counts;
@@ -2026,20 +2100,20 @@ function RankingRace({ onPlayerClick }) {
         // 四舍五入误差修正：强制最后一点等于权威总数
         if (pts.length) pts[pts.length - 1][1] = total;
       } else {
-        pts = [[matches2026.length - 1, total]];
+        pts = [[seasonMatches.length - 1, total]];
       }
       return { name, total, player: findP(name), pts };
     });
     const maxVal = Math.max(1, ...top5.map(t => t.total));
     return { top5, maxVal };
-  }, [metric, season, matches2026]);
+  }, [metric, season, seasonMatches]);
 
-  // 全部: year-by-year cumulative series with 10 interpolated sub-points per year (2021→2026)
+  // 全部: year-by-year cumulative series with 10 interpolated sub-points per year
   // Searches both PLAYERS and PLAYER_LOOKUP so no one is missed (e.g. 潘磊)
   const raceDataAll = useMemo(() => {
     if (season !== 'all') return null;
     const INTERP = 10;
-    const allYears = ['2021','2022','2023','2024','2025','2026'];
+    const allYears = CHRONOLOGICAL_YEARS;
     const source = metric === 'goals' ? (GOALS_ALL||[]) : metric === 'assists' ? (ASSISTS_ALL||[]) : (APPS_ALL||[]);
     const top5Names = source
       .map(d => d.name)
@@ -2075,11 +2149,11 @@ function RankingRace({ onPlayerClick }) {
     return { top5, maxVal };
   }, [metric, season]);
 
-  // 2021-2025: simulated race — spread season total over SIM_DAYS with player-specific S-curve
+  // Past seasons: simulated race — spread season total over SIM_DAYS with player-specific S-curve
   // Each player gets a front-loaded or back-loaded trajectory based on their name hash
   // so lines have distinct shapes rather than all being identical straight lines
   const raceDataSeason = useMemo(() => {
-    if (season === '2026' || season === 'all') return null;
+    if (season === CURRENT_SEASON || season === 'all') return null;
     const SIM_DAYS = 70, STEPS = 40;
     const top5 = allP
       .map(p => {
@@ -2110,7 +2184,7 @@ function RankingRace({ onPlayerClick }) {
 
   const tabInfo = RR_TABS.find(t => t.key === metric);
 
-  // ── Line chart renderer (2026 and 全部) ──
+  // ── Line chart renderer (current season and 全部) ──
   const renderLineChart = (data, axisLabels, axisType) => {
     const W = 760, H = 360, padL = 44, padR = 162, padT = 26, padB = 44;
     const innerW = W - padL - padR, innerH = H - padT - padB;
@@ -2231,40 +2305,40 @@ function RankingRace({ onPlayerClick }) {
         </div>
 
         <p style={{color:'var(--rf-fg-3)', fontSize:'12.5px', margin:'0 0 16px'}}>
-          {season === '2026' && `2026 赛季${tabInfo.noun}榜 TOP 5 · 按 ${matches2026.length} 个战报与出勤采样日期绘制，终值按花名册校准`}
-          {season === 'all'  && `历史生涯${tabInfo.noun}榜 TOP 5 · 逐赛季累计趋势（2021→2026），曲线从加入赛季开始绘制`}
-          {(season !== '2026' && season !== 'all') && `${season} 赛季${tabInfo.noun}榜 TOP 5 · 以赛季终榜成绩等比模拟竞速轨迹（历史赛季无逐场战报）`}
+          {season === CURRENT_SEASON && `${CURRENT_SEASON} 赛季${tabInfo.noun}榜 TOP 5 · 按 ${seasonMatches.length} 个战报与出勤采样日期绘制，终值按花名册校准`}
+          {season === 'all'  && `历史生涯${tabInfo.noun}榜 TOP 5 · 逐赛季累计趋势（2021→${CURRENT_SEASON}），曲线从加入赛季开始绘制`}
+          {(season !== CURRENT_SEASON && season !== 'all') && `${season} 赛季${tabInfo.noun}榜 TOP 5 · 以赛季终榜成绩等比模拟竞速轨迹`}
         </p>
 
         <div key={metric + season} className="rr-chart-wrap">
-          {season === '2026' && raceData2026 &&
-            renderLineChart(raceData2026, matches2026.map(m => fmtDate(m.date)), 'match')}
+          {season === CURRENT_SEASON && currentRaceData &&
+            renderLineChart(currentRaceData, seasonMatches.map(m => fmtDate(m.date)), 'match')}
           {season === 'all' && raceDataAll &&
             renderLineChart(raceDataAll,
-              Array.from({length: 61}, (_, i) =>
-                i > 0 && i % 10 === 0 ? ['2021','2022','2023','2024','2025','2026'][i/10 - 1] : ''),
+              Array.from({length: CHRONOLOGICAL_YEARS.length * 10 + 1}, (_, i) =>
+                i > 0 && i % 10 === 0 ? CHRONOLOGICAL_YEARS[i/10 - 1] : ''),
               'year')}
-          {season !== '2026' && season !== 'all' && raceDataSeason && renderLineChart(
+          {season !== CURRENT_SEASON && season !== 'all' && raceDataSeason && renderLineChart(
             raceDataSeason,
             Array.from({length: (raceDataSeason.simDays || 70) + 1}, (_, i) => String(i)),
             'sim'
           )}
         </div>
 
-        {season === '2026' && (
+        {season === CURRENT_SEASON && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ 趋势图合并了 {matches2026.length} 个战报与出勤日期；球队实际场次以花名册的 {STATS_META.seasonMatchDays["2026"]} 个比赛日为准，三项榜单共用同一条时间轴
+            ※ 趋势图合并了 {seasonMatches.length} 个战报与出勤日期；球队实际场次以花名册的 {STATS_META.seasonMatchDays[CURRENT_SEASON]} 个比赛日为准，三项榜单共用同一条时间轴
             {metric === 'apps' && <> · 出勤判定 = 当日花名册评分非空（3/1/-1 均计入）</>}
           </p>
         )}
         {season === 'all' && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ 数据来源：各球员历年赛季统计累加（仅收录花名册中有逐年明细的球员）；2021-2025 赛季无逐场战报，以赛季总量为年度节点
+            ※ 数据来源：各球员历年赛季统计累加（仅收录花名册中有逐年明细的球员）；以各赛季总量为年度节点
           </p>
         )}
-        {(season !== '2026' && season !== 'all') && (
+        {(season !== CURRENT_SEASON && season !== 'all') && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ {season} 赛季无逐场战报，竞速曲线由赛季终榜推演（曲线形态因人而异，前锋型球员上半赛季积累更快，后发型反之）
+            ※ {season} 赛季竞速曲线由赛季终榜推演（曲线形态因人而异，前锋型球员上半赛季积累更快，后发型反之）
           </p>
         )}
       </div>
@@ -2292,15 +2366,10 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
   ];
   const SEASON_TABS = [
     { key: 'all',  label: '🏆 全部' },
-    { key: '2026', label: '2026' },
-    { key: '2025', label: '2025' },
-    { key: '2024', label: '2024' },
-    { key: '2023', label: '2023' },
-    { key: '2022', label: '2022' },
-    { key: '2021', label: '2021' },
+    ...SEASON_YEARS.map(key => ({ key, label: key })),
   ];
   const [metric, setMetric] = useState('goals');
-  const [season, setSeason] = useState('2026');
+  const [season, setSeason] = useState(CURRENT_SEASON);
   // 10 colors for TOP 10
   const RR10_COLORS = [
     '#f0c419','#e0566a','#5ec8c5','#7d9bd9','#8bd17e',
@@ -2313,10 +2382,10 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
   , []);
   const findP = name => allP.find(p => p.name === name) || null;
 
-  const matches2026 = useMemo(() => {
+  const seasonMatches = useMemo(() => {
     const byDate = {};
     (FIXTURES||[]).forEach(f => {
-      if (!f.date.startsWith('2026')) return;
+      if (!f.date.startsWith(CURRENT_SEASON)) return;
       const d = byDate[f.date] || (byDate[f.date] = { date: f.date, scorers: [], assists: [], attendees: null });
       d.scorers.push(...(f.homeScorers||[]), ...(f.awayScorers||[]));
       d.assists.push(...(f.homeAssists||[]), ...(f.awayAssists||[]));
@@ -2328,12 +2397,12 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
     return Object.values(byDate).sort((a,b) => a.date.localeCompare(b.date));
   }, []);
 
-  // 2026: match-day cumulative, TOP 10
+  // Current season: match-day cumulative, TOP 10
   // ⚠️ 权威总数取自 GOALS26/ASSISTS26/APPS26（花名册赛季汇总列，与"赛季榜单"同源）。
   // FIXTURES/ROSTER_LOG_2026 逐场战报录入常滞后于花名册，两者会漂移。排名与终值一律
   // 锚定权威数组，逐场数据只用来生成曲线形状（与 RankingRace 组件保持同一策略）。
-  const raceData2026 = useMemo(() => {
-    if (season !== '2026') return null;
+  const currentRaceData = useMemo(() => {
+    if (season !== CURRENT_SEASON) return null;
     let getNames, authSource, authField;
     if (metric === 'apps')       { getNames = m => m.attendees || [];                              authSource = APPS26;    authField = 'apps'; }
     else if (metric === 'goals') { getNames = m => (m.scorers||[]).filter(n => n && n !== '?');     authSource = GOALS26;   authField = 'goals'; }
@@ -2343,7 +2412,7 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
     const authTotal = {};
     (authSource || []).forEach(d => { authTotal[d.name] = d[authField] || 0; });
 
-    const perMatchCount = matches2026.map(m => {
+    const perMatchCount = seasonMatches.map(m => {
       const counts = {};
       getNames(m).forEach(n => { counts[n] = (counts[n]||0) + 1; });
       return counts;
@@ -2370,18 +2439,18 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
         pts = rawPts.map(([idx, v]) => [idx, Math.round(v * scale)]);
         if (pts.length) pts[pts.length - 1][1] = total;
       } else {
-        pts = [[matches2026.length - 1, total]];
+        pts = [[seasonMatches.length - 1, total]];
       }
       return { name, total, player: findP(name), pts };
     });
     return { top10, maxVal: Math.max(1, ...top10.map(t => t.total)) };
-  }, [metric, season, matches2026]);
+  }, [metric, season, seasonMatches]);
 
   // 全部: year-by-year cumulative, TOP 10
   const raceDataAll = useMemo(() => {
     if (season !== 'all') return null;
     const INTERP = 10;
-    const allYears = ['2021','2022','2023','2024','2025','2026'];
+    const allYears = CHRONOLOGICAL_YEARS;
     const source = metric === 'goals' ? (GOALS_ALL||[]) : metric === 'assists' ? (ASSISTS_ALL||[]) : (APPS_ALL||[]);
     const top10Names = source
       .map(d => d.name)
@@ -2411,9 +2480,9 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
     return { top10, maxVal: Math.max(1, ...top10.map(t => t.total)) };
   }, [metric, season]);
 
-  // 2021-2025: simulated S-curve, TOP 10
+  // Past seasons: simulated S-curve, TOP 10
   const raceDataSeason = useMemo(() => {
-    if (season === '2026' || season === 'all') return null;
+    if (season === CURRENT_SEASON || season === 'all') return null;
     const SIM_DAYS = 70, STEPS = 40;
     const top10 = allP
       .map(p => {
@@ -2561,39 +2630,39 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
         </div>
 
         <p style={{color:'var(--rf-fg-3)', fontSize:'12.5px', margin:'0 0 16px'}}>
-          {season === '2026' && `2026 赛季${tabInfo.noun}榜 TOP 10 · 按 ${matches2026.length} 个战报与出勤采样日期绘制，终值按花名册校准`}
-          {season === 'all'  && `历史生涯${tabInfo.noun}榜 TOP 10 · 逐赛季累计趋势（2021→2026），曲线从加入赛季开始绘制`}
-          {(season !== '2026' && season !== 'all') && `${season} 赛季${tabInfo.noun}榜 TOP 10 · 以赛季终榜成绩等比模拟竞速轨迹`}
+          {season === CURRENT_SEASON && `${CURRENT_SEASON} 赛季${tabInfo.noun}榜 TOP 10 · 按 ${seasonMatches.length} 个战报与出勤采样日期绘制，终值按花名册校准`}
+          {season === 'all'  && `历史生涯${tabInfo.noun}榜 TOP 10 · 逐赛季累计趋势（2021→${CURRENT_SEASON}），曲线从加入赛季开始绘制`}
+          {(season !== CURRENT_SEASON && season !== 'all') && `${season} 赛季${tabInfo.noun}榜 TOP 10 · 以赛季终榜成绩等比模拟竞速轨迹`}
         </p>
 
         <div key={metric + season} className="rr-chart-wrap">
-          {season === '2026' && raceData2026 &&
-            renderLineChart(raceData2026, matches2026.map(m => fmtDate(m.date)), 'match')}
+          {season === CURRENT_SEASON && currentRaceData &&
+            renderLineChart(currentRaceData, seasonMatches.map(m => fmtDate(m.date)), 'match')}
           {season === 'all' && raceDataAll &&
             renderLineChart(raceDataAll,
-              Array.from({length: 61}, (_, i) =>
-                i > 0 && i % 10 === 0 ? ['2021','2022','2023','2024','2025','2026'][i/10-1] : ''),
+              Array.from({length: CHRONOLOGICAL_YEARS.length * 10 + 1}, (_, i) =>
+                i > 0 && i % 10 === 0 ? CHRONOLOGICAL_YEARS[i/10-1] : ''),
               'year')}
-          {season !== '2026' && season !== 'all' && raceDataSeason &&
+          {season !== CURRENT_SEASON && season !== 'all' && raceDataSeason &&
             renderLineChart(raceDataSeason,
               Array.from({length: (raceDataSeason.simDays||70)+1}, (_, i) => String(i)),
               'sim')}
         </div>
 
-        {season === '2026' && (
+        {season === CURRENT_SEASON && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ 趋势图合并了 {matches2026.length} 个战报与出勤日期；球队实际场次以花名册的 {STATS_META.seasonMatchDays["2026"]} 个比赛日为准
+            ※ 趋势图合并了 {seasonMatches.length} 个战报与出勤日期；球队实际场次以花名册的 {STATS_META.seasonMatchDays[CURRENT_SEASON]} 个比赛日为准
             {metric === 'apps' && <> · 出勤判定 = 当日花名册评分非空（3/1/-1 均计入）</>}
           </p>
         )}
         {season === 'all' && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ 数据来源：各球员历年赛季统计累加；2021-2025 赛季无逐场战报，以赛季总量为年度节点
+            ※ 数据来源：各球员历年赛季统计累加；以各赛季总量为年度节点
           </p>
         )}
-        {(season !== '2026' && season !== 'all') && (
+        {(season !== CURRENT_SEASON && season !== 'all') && (
           <p style={{color:'var(--rf-fg-4)', fontSize:'11px', margin:'10px 2px 0', lineHeight:1.7}}>
-            ※ {season} 赛季无逐场战报，竞速曲线由赛季终榜推演（曲线形态因人而异）
+            ※ {season} 赛季竞速曲线由赛季终榜推演（曲线形态因人而异）
           </p>
         )}
       </div>
@@ -2996,14 +3065,10 @@ function SearchOverlay({ open, onClose, onPlayerClick }) {
 // ════════════════════════════════════════════════════
 // SEASON SUMMARY · 赛季总结（支持全部赛季）
 // ════════════════════════════════════════════════════
-const RATINGS_MAP = {
-  '2026': RATINGS_2026, '2025': RATINGS_2025, '2024': RATINGS_2024,
-  '2023': RATINGS_2023, '2022': RATINGS_2022, '2021': RATINGS_2021,
-};
-const SS_YEARS = ['2026','2025','2024','2023','2022','2021'];
+
 
 function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
-  const [year, setYear] = useState(initYear || '2026');
+  const [year, setYear] = useState(initYear || CURRENT_SEASON);
 
   const allP = useMemo(() =>
     [...(PLAYERS || []), ...Object.values(PLAYER_LOOKUP || {})]
@@ -3040,7 +3105,7 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
   }, [year, allP]);
 
   // ── 评分最佳11人 ──
-  const rat = useMemo(() => (RATINGS_MAP[year] || []).slice(0, 11), [year]);
+  const rat = useMemo(() => seasonRatings(year).slice(0, 11), [year]);
 
   // ── 里程碑 ──
   const milestones = useMemo(() =>
@@ -3048,9 +3113,9 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
       .sort((a, b) => a.date.localeCompare(b.date))
   , [year]);
 
-  // ── 最大胜场（仅 2026 有 FIXTURES 详情）──
+  // ── 最大胜场（仅当前赛季有 FIXTURES 详情）──
   const bigWins = useMemo(() => {
-    if (year !== '2026') return [];
+    if (year !== CURRENT_SEASON) return [];
     return (FIXTURES || [])
       .filter(m => {
         const hRF = (m.home || '').includes('Royal Farmers');
@@ -3098,7 +3163,7 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
 
         {/* 赛季切换 tabs */}
         <div className="atr-tabs" style={{marginBottom:'28px'}}>
-          {SS_YEARS.map(y => (
+          {SEASON_YEARS.map(y => (
             <button key={y}
               className={'atr-tab' + (y === year ? ' atr-tab--active' : '')}
               onClick={() => { setYear(y); onYearChange?.(y); }}>
@@ -3168,7 +3233,7 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
           </div>
         )}
 
-        {/* 最大胜场（仅2026）*/}
+        {/* 最大胜场（仅当前赛季）*/}
         {bigWins.length > 0 && (
           <div className="ss-section">
             <div className="ss-section-title">💪 最大胜场 · Biggest Wins</div>
@@ -3987,7 +4052,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
           return <rect key={i} x={xAt(i)-bw/2} y={padT+innerH-h} width={bw} height={h} rx="2" fill="var(--rf-red)" opacity="0.55"/>;
         })}
         <polyline fill="none" stroke="var(--rf-gold-light)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" points={linePts}/>
-        {seasons.map((s,i) => <circle key={i} cx={xAt(i)} cy={yRating(s.rating||0)} r={s.year==='2026'?5:4} fill="var(--rf-gold-light)"/>)}
+        {seasons.map((s,i) => <circle key={i} cx={xAt(i)} cy={yRating(s.rating||0)} r={s.year===CURRENT_SEASON?5:4} fill="var(--rf-gold-light)"/>)}
         {seasons.map((s,i) => (
           <text key={i} x={xAt(i)} y={H-8} textAnchor="middle" fontSize="11" fontFamily="var(--rf-font-mono)" fill="var(--rf-fg-3)">{s.year}</text>
         ))}
@@ -4319,7 +4384,7 @@ function ExternalMatchStats({ onNavigate }) {
 // ── Full Roster Table ──
 function FullRoster({ onNavigate, onPlayerClick }) {
   const { PLAYERS, PLAYER_LOOKUP } = window.RF_DATA;
-  const YEARS = ['2021','2022','2023','2024','2025','2026'];
+  const YEARS = CHRONOLOGICAL_YEARS;
 
   const allPlayers = React.useMemo(() => {
     const playerNames = new Set(PLAYERS.map(p => p.name));
@@ -4617,7 +4682,7 @@ function MilestoneRecords() {
 
 function AttendanceHeatmap({ onNavigate }) {
   const d = window.RF_DATA.ATTENDANCE_HEATMAP;
-  const [filter, setFilter] = useState('2026');
+  const [filter, setFilter] = useState(CURRENT_SEASON);
 
   const years = [...new Set(d.periods.map(p => p.slice(0, 4)))].sort();
 
@@ -5139,7 +5204,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
   function PlayerCard({ p }) {
     const r50 = p.r50 ?? 0;
     const isActive = r50 >= 1;
-    const s26 = (p.seasons || []).find(s => s.year === '2026');
+    const seasonStats = (p.seasons || []).find(s => s.year === CURRENT_SEASON);
     return (
       <div
         onClick={() => onPlayerClick && onPlayerClick(p)}
@@ -5194,7 +5259,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
           </div>
           {isActive && (
             <div style={{ marginTop: 8, fontSize: 11, color: 'var(--rf-fg-3)', borderTop: '1px solid var(--rf-line)', paddingTop: 6, textAlign: 'center' }}>
-              近50场 <strong style={{ color: 'var(--rf-fg)' }}>{r50}</strong> 场 · 2026赛季 <strong style={{ color: 'var(--rf-fg)' }}>{s26 ? s26.apps : 0}</strong> 场
+              近50场 <strong style={{ color: 'var(--rf-fg)' }}>{r50}</strong> 场 · {CURRENT_SEASON}赛季 <strong style={{ color: 'var(--rf-fg)' }}>{seasonStats ? seasonStats.apps : 0}</strong> 场
             </div>
           )}
         </div>
@@ -5329,7 +5394,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
 }
 
 Object.assign(window, {
-  PlayerAvatar, TopNav, Hero, StatStrip, FeaturedMatch, Rankings, Rankings2026, RankingsBySeason, Fixtures, AllFixtures, AllTimeRankings, BestXI, MonthlyRankings, PlayersCarousel, PlayerModal, Milestones, ClubRecords, ClubRecordRanking, Footer,
+  PlayerAvatar, TopNav, Hero, StatStrip, FeaturedMatch, Rankings, CurrentSeasonRankings, RankingsBySeason, Fixtures, AllFixtures, AllTimeRankings, BestXI, MonthlyRankings, PlayersCarousel, PlayerModal, Milestones, ClubRecords, ClubRecordRanking, Footer,
   PlayerGrowthChart, GoldenPairs, SearchOverlay, SeasonSummary,
   MatchDetailModal, PlayerCompare, LineupAnalytics, PlayerDNA,
   RankingRace, BarRaceChart, AssistNetwork, ExternalMatchStats, FullRoster, MilestoneRecords,

@@ -14,6 +14,7 @@ Royal Farmers FC — 连续纪录计算脚本
 """
 import csv, io, re, sys, os, json
 from collections import defaultdict
+from stats_model import roster_match_days, today_code
 from sync_player_photos import parse_photos
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,8 +30,6 @@ PHOTO_BY_NAME = parse_photos()
 BAD_NAMES = {'/', '', '进球没拍全', '进球没拍全1', '进球没拍全2', '进球没拍全3',
              '？', '?', '乌龙', 'None', 'null'}
 SKIP_ROSTER = {'合计', '总计', '名字', '姓名', ''}
-
-SEASONS = ['2021', '2022', '2023', '2024', '2025', '2026']
 
 
 def fmt_date(d8):
@@ -76,15 +75,8 @@ rows = list(csv.reader(io.StringIO(content)))
 hrow_idx = next(i for i, r in enumerate(rows) if r and r[0].strip() == '名字')
 headers  = rows[hrow_idx]
 
-# 按列名定位，避免花名册插入新列后误读团队分等字段。
-seasonAppCols = {year: headers.index(f"{year}出场") for year in SEASONS}
-
-# 找日期列（YYYYMMDD），按时间排序
-date_col_pairs = sorted(
-    [(h.strip(), i) for i, h in enumerate(headers)
-     if h.strip().isdigit() and len(h.strip()) == 8],
-    key=lambda x: x[0]
-)
+date_col_pairs = roster_match_days([h.strip() for h in headers], today_code())
+SEASONS = sorted({day[:4] for day, _ in date_col_pairs})
 all_dates  = [d for d, _ in date_col_pairs]   # 全队比赛日期时间线（升序）
 n_dates    = len(all_dates)
 date_set   = set(all_dates)
@@ -101,10 +93,7 @@ for r in rows[hrow_idx + 1:]:
         val = r[col_idx].strip() if len(r) > col_idx else ''
         if val:
             apps[date] = val
-    season_apps = {}
-    for yr, col in seasonAppCols.items():
-        v = r[col].strip() if len(r) > col else ''
-        season_apps[yr] = int(v) if v.lstrip('-').isdigit() else 0
+    season_apps = {yr: sum(day.startswith(yr) for day in apps) for yr in SEASONS}
 
     players[name] = {'num': num, 'apps': apps, 'season_apps': season_apps}
 
@@ -289,7 +278,7 @@ for name, pdata in players.items():
             'apps':  [sa[yr] for yr in SEASONS],
         })
 allseason.sort(key=lambda p: p['total'], reverse=True)
-print(f"   共 {len(allseason)} 人（6个赛季全勤）")
+print(f"   共 {len(allseason)} 人（{len(SEASONS)}个赛季全勤）")
 for p in allseason[:5]:
     print(f"    {p['num']:3s}号 {p['name']:6s}  总出场 {p['total']}  各赛季: {p['apps']}")
 

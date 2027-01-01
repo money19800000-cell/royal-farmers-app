@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize the 2026 per-match attendance log used by Ranking Race.
+"""Synchronize the current season per-match attendance log used by Ranking Race.
 
 The season leaderboard gives authoritative totals, but the race chart needs the
 date-level matrix in 花名册 to plot a truthful cumulative trajectory. Keeping
@@ -7,56 +7,23 @@ this generated prevents the chart from flatlining when only the leaderboard is
 updated.
 """
 
-import csv
-import datetime
-import io
+from stats_model import current_season, read_roster, display_date
 import json
 import os
 import re
 import sys
 
-
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = "/Users/macstudio/Documents/Codex/codex-claude-code-projects/royal-farmers-fc/data/shanghai-farmers-united"
-ROSTER_CSV = os.path.join(DATA_DIR, "花名册-球队花名册.csv")
 DATA_JSX = os.path.join(PROJECT_DIR, "data.jsx")
 DRY_RUN = "--dry-run" in sys.argv
-SKIP_NAMES = {"合计", "总计", "名字", "姓名", ""}
 
 
 def read_attendance_log():
-    with open(ROSTER_CSV, encoding="utf-8-sig") as file:
-        rows = list(csv.reader(io.StringIO(file.read())))
-
-    header_index = next(i for i, row in enumerate(rows) if row and row[0] == "名字")
-    headers = rows[header_index]
-    today = datetime.date.today().strftime("%Y%m%d")
-    match_columns = [
-        (index, value.strip())
-        for index, value in enumerate(headers)
-        if value.strip().isdigit()
-        and len(value.strip()) == 8
-        and value.strip().startswith("2026")
-        and value.strip() <= today
-    ]
-
-    duplicate_dates = {date for _, date in match_columns if sum(d == date for _, d in match_columns) > 1}
-    if duplicate_dates:
-        raise ValueError(f"花名册包含重复比赛日期，无法无损映射：{sorted(duplicate_dates)}")
-
-    log = []
-    for column_index, compact_date in sorted(match_columns, key=lambda item: item[1]):
-        attendees = []
-        for row in rows[header_index + 1:]:
-            if not row or not row[0].strip() or row[0].strip() in SKIP_NAMES:
-                continue
-            if len(row) > column_index and row[column_index].strip():
-                attendees.append(row[0].strip())
-        log.append({
-            "date": f"{compact_date[:4]}.{compact_date[4:6]}.{compact_date[6:]}",
-            "attendees": attendees,
-        })
-    return log
+    roster, dates, _ = read_roster()
+    year = current_season(dates)
+    return [{'date': display_date(day),
+             'attendees': [name for name, p in roster.items() if day in p['attendance']]}
+            for day, _ in dates if day.startswith(year)]
 
 
 def render_log(log):
@@ -70,7 +37,7 @@ def render_log(log):
 
 log = read_attendance_log()
 if not log:
-    raise ValueError("未找到截至今日的 2026 逐场出勤列")
+    raise ValueError("未找到当前赛季逐场出勤列")
 
 with open(DATA_JSX, encoding="utf-8") as file:
     source = file.read()

@@ -10,6 +10,7 @@ Royal Farmers FC — 赛季榜单更新脚本
     python3 scripts/update_season_stats.py --dry-run
 """
 import csv, re, sys, os, io
+from stats_model import current_season, read_roster
 from roster_columns import header_index, season_columns, value
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,66 +22,13 @@ APPS_CSV    = os.path.join(DATA_DIR, "每场战报+总数据-总出场数.csv")
 DATA_JSX    = os.path.join(PROJECT_DIR, "data.jsx")
 DRY_RUN     = "--dry-run" in sys.argv
 
-TOP_N       = 10   # 2026赛季榜单 Top N
+TOP_N       = 10   # 当前赛季榜单 Top N
 TOP_ALL     = 999  # 历史全员榜，不限制
 
 
 def si(v):
     try: return int(float(v))
     except: return 0
-
-
-def count_matches_from_roster():
-    """从花名册 CSV 的日期列（格式 YYYYMMDD）统计截至今日的总场次"""
-    import datetime
-    today = datetime.date.today().strftime('%Y%m%d')
-    with open(ROSTER_CSV, encoding='utf-8-sig') as f:
-        content = f.read()
-    rows = list(csv.reader(io.StringIO(content)))
-    hrow = next(i for i, r in enumerate(rows) if r and r[0] == '名字')
-    columns = header_index(rows[hrow])
-    headers = rows[hrow]
-    count = sum(
-        1 for h in headers
-        if h.strip().isdigit() and len(h.strip()) == 8 and h.strip() <= today
-    )
-    return count
-
-
-def read_roster():
-    """
-    读取花名册，返回：
-      name_to_num: dict  name→jersey_num(str)
-      players_2026: list  [{name, num, apps, goals, assists}]，仅 2026 有出场的球员
-    """
-    with open(ROSTER_CSV, encoding='utf-8-sig') as f:
-        content = f.read()
-    rows = list(csv.reader(io.StringIO(content)))
-    hrow = next(i for i, r in enumerate(rows) if r and r[0] == '名字')
-    columns = header_index(rows[hrow])
-
-    name_to_num  = {}
-    players_2026 = []
-    skip = {'合计', '总计', '名字', '姓名', ''}
-
-    for r in rows[hrow + 1:]:
-        if not r or not r[0].strip() or r[0].strip() in skip:
-            continue
-        name = r[0].strip()
-        num  = value(r, columns, '号码')
-        name_to_num[name] = num
-
-        apps26    = si(value(r, columns, '2026出场'))
-        goals26   = si(value(r, columns, '2026进球'))
-        assists26 = si(value(r, columns, '2026助攻'))
-
-        if apps26 > 0:
-            players_2026.append({
-                'name': name, 'num': num,
-                'apps': apps26, 'goals': goals26, 'assists': assists26,
-            })
-
-    return name_to_num, players_2026
 
 
 def read_ranking_csv(path, val_col, apps_col, total_col=None):
@@ -165,8 +113,10 @@ def js_arr_apps_all(lst, name_to_num, match_count):
 
 
 # ── 评分榜配置 ──────────────────────────────────────────────────────────────
-SEASONS            = ('2021', '2022', '2023', '2024', '2025', '2026')
-SEASON_MATCHES     = {'2021': 68, '2022': 79, '2023': 97, '2024': 104, '2025': 94, '2026': 39}
+ROSTER, MATCH_DAYS, _ = read_roster()
+CURRENT_SEASON = current_season(MATCH_DAYS)
+SEASONS = sorted({day[:4] for day, _ in MATCH_DAYS})
+SEASON_MATCHES = {year: sum(day.startswith(year) for day, _ in MATCH_DAYS) for year in SEASONS}
 RATING_THRESHOLD   = 0.25   # 出场 > 赛季总场次 × 25% 才上榜
 RATE_RECORD_THRESHOLD = 0.40   # 场均纪录门槛：出场 > 赛季总场次 × 40%
 
@@ -345,15 +295,21 @@ def compute_season_rate_records():
 
 # ── Main ──
 print("📋 读取花名册 CSV ...")
-name_to_num, players_2026 = read_roster()
+name_to_num = {name: p['num'] for name, p in ROSTER.items()}
+seasonPlayers = [{'name': name, 'num': p['num'], **season}
+                 for name, p in ROSTER.items() for season in p['seasons']
+                 if season['year'] == CURRENT_SEASON]
+print(f"   {CURRENT_SEASON}赛季有出场球员：{sum(p['apps'] > 0 for p in seasonPlayers)} 人")
 
-print(f"   2026赛季有出场球员：{len(players_2026)} 人")
 
-# 2026 榜单
-goals26   = sorted(players_2026, key=lambda p: p['goals'],   reverse=True)[:TOP_N]
-assists26 = sorted(players_2026, key=lambda p: p['assists'], reverse=True)[:TOP_N]
-apps26    = sorted(players_2026, key=lambda p: p['apps'],    reverse=True)[:TOP_N]
-max_apps26 = apps26[0]['apps'] if apps26 else 1
+def season_top(metric):
+    return sorted((p for p in seasonPlayers if p[metric] > 0),
+                  key=lambda p: (-p[metric], p['name']))[:TOP_N]
+
+
+goals26 = season_top('goals')
+assists26 = season_top('assists')
+apps26 = season_top('apps')
 
 print("\n📋 读取历史排名 CSV ...")
 goals_all_raw   = read_ranking_csv(GOALS_CSV,   val_col=2, apps_col=3)
@@ -361,13 +317,13 @@ assists_all_raw = read_ranking_csv(ASSISTS_CSV, val_col=2, apps_col=3)
 apps_all_raw    = read_ranking_csv(APPS_CSV,    val_col=2, apps_col=2, total_col=3)
 
 # MATCH_COUNT = 花名册 CSV 日期列数量（截至今日），比总出场数.csv 更新及时
-match_count = count_matches_from_roster()
+match_count = len(MATCH_DAYS)
 print(f"   总场次 MATCH_COUNT = {match_count}")
 print(f"   历史射手榜：{len(goals_all_raw)} 人")
 print(f"   历史助攻榜：{len(assists_all_raw)} 人")
 print(f"   历史出场榜：{len(apps_all_raw)} 人")
 
-# 打印 2026 榜单预览
+# 打印当前赛季榜单预览
 print(f"\n🥅 GOALS26 Top5：", [(p['name'], p['goals']) for p in goals26[:5]])
 print(f"👟 ASSISTS26 Top5：", [(p['name'], p['assists']) for p in assists26[:5]])
 print(f"📅 APPS26 Top5：",   [(p['name'], p['apps']) for p in apps26[:5]])
@@ -384,7 +340,7 @@ print(f"   场均助攻最高: {best_apg['name']}({best_apg['num']}号) {best_ap
 print("\n⭐ 计算评分榜 ...")
 ratings_all, ratings_by_season = read_ratings(name_to_num)
 print(f"   历史评分榜：{len(ratings_all)} 人（门槛>{int(sum(SEASON_MATCHES.values())*RATING_THRESHOLD)}场）")
-for yr in ['2026','2025','2024','2023','2022','2021']:
+for yr in reversed(SEASONS):
     lst = ratings_by_season[yr]
     print(f"   {yr}评分榜：{len(lst)} 人  Top3: {[(p['name'], round(p['rating'],2)) for p in lst[:3]]}")
 
@@ -398,7 +354,7 @@ with open(DATA_JSX, encoding='utf-8') as f:
 
 src = replace_block(src, 'GOALS26',   js_arr_goals26(goals26))
 src = replace_block(src, 'ASSISTS26', js_arr_assists26(assists26))
-src = replace_block(src, 'APPS26',    js_arr_apps26(apps26, max_apps26))
+src = replace_block(src, 'APPS26',    js_arr_apps26(apps26, SEASON_MATCHES[CURRENT_SEASON]))
 src = replace_match_count(src, match_count)
 src = replace_block(src, 'GOALS_ALL',   js_arr_goals_all(goals_all_raw, name_to_num))
 src = replace_block(src, 'ASSISTS_ALL', js_arr_assists_all(assists_all_raw, name_to_num))
@@ -414,11 +370,11 @@ def upsert_block(src, var_name, new_block):
     return src.replace('const STREAK_RECORDS', new_block + '\n\nconst STREAK_RECORDS')
 
 src = upsert_block(src, 'RATINGS_ALL',  js_arr_ratings('RATINGS_ALL',  ratings_all,                name_to_num))
-for yr in ['2026','2025','2024','2023','2022','2021']:
+for yr in reversed(SEASONS):
     src = upsert_block(src, f'RATINGS_{yr}', js_arr_ratings(f'RATINGS_{yr}', ratings_by_season[yr], name_to_num))
 
 # 确保 RATINGS_* 在 window.RF_DATA 导出里
-rating_vars = ['RATINGS_ALL'] + [f'RATINGS_{yr}' for yr in ['2026','2025','2024','2023','2022','2021']]
+rating_vars = ['RATINGS_ALL'] + [f'RATINGS_{yr}' for yr in reversed(SEASONS)]
 export_line = src[src.find('window.RF_DATA'):]
 for rv in rating_vars:
     if rv not in export_line:
@@ -494,7 +450,7 @@ def compute_monthly_and_rating_records(src):
 
     # 2. 从 RATINGS_* 找赛季场均评分最高（出场≥30）
     best_rat = None  # (rating, name, num, yr, apps)
-    for yr in ['2021','2022','2023','2024','2025','2026']:
+    for yr in SEASONS:
         rm = re.search(rf'const RATINGS_{yr} = \[(.*?)\];', src, re.DOTALL)
         if not rm: continue
         for m2 in re.finditer(

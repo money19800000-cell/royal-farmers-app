@@ -48,7 +48,8 @@ def display_date(code):
 
 
 def normalize_type(raw):
-    return raw.strip().replace('对外', '外部').replace('对内', '内部').replace('內部', '内部').replace('(', '（').replace(')', '）')
+    # 仅统一比赛性质中的队数，球队名称“二队”仍保持原样。
+    return raw.strip().replace('对外', '外部').replace('对内', '内部').replace('內部', '内部').replace('(', '（').replace(')', '）').replace('（二队）', '（两队）')
 
 
 def is_rf(raw):
@@ -76,6 +77,21 @@ def duplicate_player_error(headers, rows, lines):
                       + '、'.join(locations) + '。请核对球员身份和出勤日期，未自动合并')
 
 
+def roster_match_days(headers: list[str], as_of: str) -> list[tuple[str, int]]:
+    """花名册的比赛日按日期列计算，忽略无效日期及未来预排场次。"""
+    days = sorted((h, i) for i, h in enumerate(headers)
+                  if len(h) == 8 and h <= as_of and date_code(h) == h)
+    if len({day for day, _ in days}) != len(days):
+        raise ValueError('Duplicate roster match-day columns')
+    return days
+
+
+def current_season(days: list[tuple[str, int]]) -> str:
+    if not days:
+        raise ValueError('花名册中没有截至统计日的有效比赛日期，无法确定当前赛季')
+    return days[-1][0][:4]
+
+
 def read_roster(path=None, as_of=None, match_path=None):
     as_of = as_of or today_code()
     with (path or DATA_DIR / '花名册-球队花名册.csv').open(encoding='utf-8-sig') as f:
@@ -83,10 +99,10 @@ def read_roster(path=None, as_of=None, match_path=None):
     start = next(i for i, r in enumerate(rows) if r and r[0].strip() == '名字')
     headers = [h.strip() for h in rows[start]]
     columns = {h: i for i, h in enumerate(headers) if h}
-    dates = sorted((h, i) for i, h in enumerate(headers) if re.fullmatch(r'20\d{6}', h) and h <= as_of)
-    if len({d for d, _ in dates}) != len(dates):
-        raise ValueError('Duplicate roster match-day columns')
-    years = sorted({h[:4] for h in headers if re.fullmatch(r'20\d{2}出场', h)})
+    dates = roster_match_days(headers, as_of)
+    # 新赛季的日期列可能先于年度汇总列出现，仍应计入出勤和评分。
+    summaryYears = {h[:4] for h in headers if re.fullmatch(r'20\d{2}出场', h)}
+    years = sorted(summaryYears | {day[:4] for day, _ in dates})
     players = {}
     firstRows = {}
     for line, row in enumerate(rows[start + 1:], start + 2):

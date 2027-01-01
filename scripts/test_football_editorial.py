@@ -37,7 +37,7 @@ class EditorialTests(unittest.TestCase):
         def converse(prompt, session):
             return {'answer': json.dumps({'approved': False, 'issues': ['缺少事实依据'], 'article': self.article}, ensure_ascii=False)}
         with tempfile.TemporaryDirectory() as folder, patch.object(editorial, '__file__', str(Path(folder) / 'scripts' / 'football_editorial.py')), patch.dict(sys.modules, {'qwenpaw_bridge': SimpleNamespace(converse=converse)}):
-            with self.assertRaises(RuntimeError):
+            with patch('builtins.print'), self.assertRaises(RuntimeError):
                 editorial._call_local_model(editorial.MATCH_TEMPLATE, {'reportDate': '2026-10-25'})
 
     def test_match_and_month_stats_keep_separate_scopes(self):

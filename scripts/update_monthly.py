@@ -17,10 +17,11 @@ Royal Farmers FC — 月度榜单更新脚本
 import csv, re, sys, os, io
 from roster_columns import header_index, value
 from monthly_calendar import calendar_month_keys
-from stats_model import today_code
+from stats_model import date_code, roster_match_days, today_code
 from datetime import date
 from collections import defaultdict
 
+AS_OF = today_code()
 PROJECT_DIR  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR     = "/Users/macstudio/Documents/Codex/codex-claude-code-projects/royal-farmers-fc/data/shanghai-farmers-united"
 ROSTER_CSV   = os.path.join(DATA_DIR, "花名册-球队花名册.csv")
@@ -41,12 +42,8 @@ def si(v):
 
 
 def parse_date(raw):
-    d = raw.strip().split('-')[0].replace('.', '')
-    if len(d) == 6 and d.startswith('2'):
-        d = '20' + d
-    if len(d) == 8 and d[0] == '2':
-        return d
-    return None
+    day = date_code(raw)
+    return day if day and day <= AS_OF else None
 
 
 def detect_all_months(fixtures_csv):
@@ -110,16 +107,8 @@ def parse_goals_assists_by_month(target_month, rows):
 
 
 def col_to_yyyymm(h):
-    """将逐场评分列表头转为 YYYYMM，兼容两种格式：
-    - 6位 YYMMDD（如 260530 → 202605）
-    - 8位 YYYYMMDD（如 20260131 → 202601）
-    """
-    h = h.strip()
-    if re.match(r'^26\d{4}$', h):
-        return '2026' + h[2:4]
-    if re.match(r'^\d{8}$', h):
-        return h[:6]
-    return None
+    day = parse_date(h)
+    return day[:6] if day else None
 
 
 def parse_apps_by_month(target_month, header, data_rows):
@@ -229,6 +218,7 @@ roster_rows = list(csv.reader(io.StringIO(roster_content)))
 hrow = next(i for i, r in enumerate(roster_rows) if r and r[0] == '名字')
 roster_header = roster_rows[hrow]
 roster_data   = roster_rows[hrow + 1:]
+matchDays = roster_match_days([h.strip() for h in roster_header], AS_OF)
 
 num_map = read_num_map()
 
@@ -238,12 +228,11 @@ if FORCED_MONTH:
 else:
     # 即使月初尚未录入比赛，也必须发布日历当月的榜单，避免页面回退到上月。
     # 后续每日任务会用同一月份重新统计，自动纳入新增赛果与出勤数据。
-    calendar_month = today_code()[:6]
-    rosterMonths = {h.strip()[:6] for h in roster_header if re.fullmatch(r'20\d{6}', h.strip())}
-    all_months = calendar_month_keys(set(detect_all_months(FIXTURES_CSV)) | rosterMonths, today_code())
+    rosterMonths = {day[:6] for day, _ in matchDays}
+    all_months = calendar_month_keys(set(detect_all_months(FIXTURES_CSV)) | rosterMonths, AS_OF)
 
 if not all_months:
-    print("❌ 无法检测到2026赛季比赛月份")
+    print("❌ 无法检测到比赛月份")
     sys.exit(1)
 
 print(f"   检测到月份：{all_months}")
@@ -273,7 +262,7 @@ for m in all_months:
 if FORCED_MONTH:
     latest = all_months_data[0]
 else:
-    latest = next(m for m in all_months_data if m['period'] == month_label(calendar_month))
+    latest = next(m for m in all_months_data if m['period'] == month_label(AS_OF[:6]))
 print(f"\n✨ 最新月：{latest['period']}")
 print(f"   射手 Top5: {[(e['name'], e['goals']) for e in latest['goals']]}")
 print(f"   助攻 Top5: {[(e['name'], e['assists']) for e in latest['assists']]}")
@@ -327,7 +316,7 @@ _rows = list(csv.reader(_io.StringIO(_content)))
 _hrow = next(i for i, r in enumerate(_rows) if r and r[0] == '名字')
 _columns = header_index(_rows[_hrow])
 _SKIP = {'合计', '总计', '名字', '姓名', ''}
-_SEASONS = ('2021', '2022', '2023', '2024', '2025', '2026')
+_SEASONS = sorted({day[:4] for day, _ in matchDays})
 def _si(v):
     try: return int(float(v))
     except: return 0

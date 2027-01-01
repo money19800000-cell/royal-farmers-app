@@ -12,7 +12,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
-from stats_model import read_roster, parse_matches, external_stats, person, today_code, display_date, invalid_match_dates
+from stats_model import read_roster, current_season, parse_matches, external_stats, person, today_code, display_date, invalid_match_dates
 from sync_player_photos import parse_photos
 from relationship_stats import compute_relationships, compute_coattendance
 from monthly_calendar import calendar_month_keys
@@ -107,17 +107,32 @@ def rebuild_player_profiles(data, roster, photos):
     return profiles
 
 
+def match_statistics(matches, years):
+    data = {}
+    data['EXTERNAL_MATCH_STATS'] = external_stats(matches)
+    external_by_year = {s['season']: s for s in data['EXTERNAL_MATCH_STATS']['seasons']}
+    data['SEASON_MATCH_STATS'] = {}
+    for year in years:
+        r = external_by_year.get(year, {'record': {}})['record']
+        total = r.get('played', 0)
+        data['SEASON_MATCH_STATS'][year] = {'w': r.get('won', 0), 'd': r.get('drawn', 0), 'l': r.get('lost', 0), 'gf': r.get('gf', 0), 'ga': r.get('ga', 0), 'total': total, 'avgGF': round(r.get('gf', 0)/total, 1) if total else 0, 'pending': r.get('pending', 0)}
+    return data
+
+
 def reconcile(data, as_of=None):
     as_of = as_of or today_code()
-    roster, dates, years = read_roster(as_of=as_of)
+    roster, dates, _ = read_roster(as_of=as_of)
+    current_year = current_season(dates)
+    years = sorted({day[:4] for day, _ in dates})
     matches = parse_matches(as_of=as_of, roster=roster)
     photos = parse_photos()
     profiles = rebuild_player_profiles(data, roster, photos)
     all_players = list(profiles.values())
-    current_year = as_of[:4]
+    # 保留 GOALS26 等旧字段名，供已有网站和小程序读取当前赛季。
+    data['SEASONS'] = ['总榜', *reversed(years)]
     season_counts = {y: sum(d.startswith(y) for d, _ in dates) for y in years}
     data['MATCH_COUNT'] = len(dates)
-    data['STATS_META'] = {'asOf': as_of, 'lastMatchDay': dates[-1][0] if dates else None,
+    data['STATS_META'] = {'asOf': as_of, 'lastMatchDay': dates[-1][0], 'currentSeason': current_year,
                           'seasonMatchDays': season_counts, 'ratingThreshold': 0.25, 'rateThreshold': 0.4,
                           'archivedPlayers': sum(bool(p.get('archivedStats')) for p in all_players),
                           'sourceDifferences': [{'name': p['name'], **p['sourceDifference']} for p in roster.values() if any(p['sourceDifference'].values())]}
@@ -144,13 +159,7 @@ def reconcile(data, as_of=None):
         data['RATINGS_'+year] = ranked([{'name': p['name'], 'num': p['num'], 'photo': p.get('photo'), 'apps': s['apps'], 'rating': s['rating']}
                                      for p in all_players for s in p.get('seasons', []) if s['year'] == year and s.get('rating') is not None and s['apps'] > season_counts[year]*0.25], 'rating')
     data['FIXTURES'] = [m for m in matches if m['dateCode'].startswith(current_year)]
-    data['EXTERNAL_MATCH_STATS'] = external_stats(matches)
-    external_by_year = {s['season']: s for s in data['EXTERNAL_MATCH_STATS']['seasons']}
-    data['SEASON_MATCH_STATS'] = {}
-    for year in years:
-        r = external_by_year.get(year, {'record': {}})['record']
-        total = r.get('played', 0)
-        data['SEASON_MATCH_STATS'][year] = {'w': r.get('won', 0), 'd': r.get('drawn', 0), 'l': r.get('lost', 0), 'gf': r.get('gf', 0), 'ga': r.get('ga', 0), 'total': total, 'avgGF': round(r.get('gf', 0)/total, 1) if total else 0, 'pending': r.get('pending', 0)}
+    data.update(match_statistics(matches, years))
     periods = sorted({d[:6] for d, _ in dates})
     data['ATTENDANCE_HEATMAP'] = {'periods': [p[:4]+'-'+p[4:] for p in periods], 'totals': [sum(d.startswith(p) for d, _ in dates) for p in periods], 'players': []}
     attendance_rows = []
@@ -363,6 +372,12 @@ def write_updates(source, old, new):
         if key in old and old[key] == val:
             continue
         # Keep one entry per line for older metadata refresh scripts.
+        if key == 'SEASONS':
+            # 此常量原本是单行数组，避免多行数组的替换规则吞掉后续常量。
+            source, count = re.subn(r'const SEASONS = \[[^\]]*\];', f'const SEASONS = {js_value(val)};', source)
+            if count != 1:
+                raise ValueError('未找到唯一的 SEASONS 数据块')
+            continue
         if isinstance(val, list):
             literal = '[\n' + '\n'.join('  '+js_value(v)+',' for v in val) + '\n]'
         elif isinstance(val, dict):
@@ -375,6 +390,17 @@ def write_updates(source, old, new):
         if not count:
             source = source.replace('window.RF_DATA = {', block+'\n\nwindow.RF_DATA = { '+key+',', 1)
     return source
+
+
+# 历年详情只在「全部战报」按需加载。首页、赛季排行和日报仍使用当前赛季的 FIXTURES。
+ARCHIVE_FIELDS = (
+    'id', 'date', 'comp', 'venue', 'home', 'away', 'homeScore', 'awayScore', 'result',
+    'homeScorers', 'homeAssists', 'awayScorers', 'awayAssists', 'issues',
+)
+
+
+def fixture_archive(matches):
+    return [{key: match[key] for key in ARCHIVE_FIELDS} for match in matches]
 
 
 def main():
@@ -391,6 +417,10 @@ def main():
         temp = ROOT/'data.jsx.tmp'
         temp.write_text(updated)
         temp.replace(ROOT/'data.jsx')
+        archive = ROOT/'fixture-archive.json'
+        temp = archive.with_suffix('.json.tmp')
+        temp.write_text(json.dumps(fixture_archive(matches), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        temp.replace(archive)
     print(f"Statistics reconciled: {data['MATCH_COUNT']} match days, {len(data['GOALS_ALL'])} scorers, {len(matches)} recorded fixtures; raw differences: {len(data['STATS_META']['sourceDifferences'])}")
 
 
@@ -417,6 +447,12 @@ def validate(data):
                 assert any(p['name'] == name and p['count'] == partner['count'] for p in reverse), '助攻双方计数不一致'
     for field, var in [('goals','GOALS_ALL'),('assists','ASSISTS_ALL'),('apps','APPS_ALL')]:
         assert {p['name']:p[field] for p in players if p[field]>0} == {p['name']:p[field] for p in data[var]}
+    meta = data['STATS_META']
+    year = meta['currentSeason']
+    assert year == meta['lastMatchDay'][:4] == data['SEASONS'][1]
+    assert len(data['ROSTER_LOG_2026']) == meta['seasonMatchDays'][year]
+    assert all(row['date'].startswith(year) for row in data['ROSTER_LOG_2026'])
+    assert all(m['dateCode'].startswith(year) for m in data['FIXTURES'])
     assert sum(data['STATS_META']['seasonMatchDays'].values()) == data['MATCH_COUNT']
     assert sum(data['ATTENDANCE_HEATMAP']['totals']) == data['MATCH_COUNT']
     for season in data['EXTERNAL_MATCH_STATS']['seasons']:

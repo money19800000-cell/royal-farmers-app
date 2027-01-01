@@ -1,6 +1,109 @@
 {
   "ruleVersion": "2026-11-13.verified-away-columns-v2",
-  "asOf": "20261231",
+  "asOf": "20270101",
+  "dailyReport": {
+    "赛季": "2026",
+    "最近五场": [
+      {
+        "date": "2026.12.31",
+        "comp": "外部友谊赛（两队）",
+        "home": "Royal Farmers红队",
+        "away": "6：30-8点的钱队",
+        "homeScore": 18,
+        "awayScore": 2,
+        "scoreKnown": true,
+        "homeRf": true,
+        "awayRf": false,
+        "当日出勤人数": 11
+      },
+      {
+        "date": "2026.12.27",
+        "comp": "外部友谊赛（三队）",
+        "home": "Royal Farmers白队",
+        "away": "汽车人",
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreKnown": true,
+        "homeRf": true,
+        "awayRf": false,
+        "当日出勤人数": 9
+      },
+      {
+        "date": "2026.12.27",
+        "comp": "外部友谊赛（三队）",
+        "home": "Royal Farmers白队",
+        "away": "耀江的红队",
+        "homeScore": 0,
+        "awayScore": 0,
+        "scoreKnown": true,
+        "homeRf": true,
+        "awayRf": false,
+        "当日出勤人数": 9
+      },
+      {
+        "date": "2026.12.27",
+        "comp": "外部友谊赛（三队）",
+        "home": "Royal Farmers白队",
+        "away": "汽车人",
+        "homeScore": 1,
+        "awayScore": 1,
+        "scoreKnown": true,
+        "homeRf": true,
+        "awayRf": false,
+        "当日出勤人数": 9
+      },
+      {
+        "date": "2026.12.27",
+        "comp": "外部友谊赛（三队）",
+        "home": "Royal Farmers白队",
+        "away": "耀江的红队",
+        "homeScore": 1,
+        "awayScore": 0,
+        "scoreKnown": true,
+        "homeRf": true,
+        "awayRf": false,
+        "当日出勤人数": 9
+      }
+    ],
+    "赛季对外两队赛": {
+      "w": 19,
+      "d": 1,
+      "l": 9,
+      "gf": 314,
+      "ga": 189,
+      "total": 29,
+      "avgGF": 10.8,
+      "pending": 1
+    },
+    "赛季射手前三": [
+      {
+        "name": "姜珂",
+        "goals": 251
+      },
+      {
+        "name": "金辉",
+        "goals": 237
+      },
+      {
+        "name": "潘磊",
+        "goals": 151
+      }
+    ],
+    "赛季助攻前三": [
+      {
+        "name": "姜珂",
+        "assists": 320
+      },
+      {
+        "name": "潘磊",
+        "assists": 84
+      },
+      {
+        "name": "金辉",
+        "assists": 83
+      }
+    ]
+  },
   "milestoneCount": 134,
   "milestones": [
     {
@@ -542,62 +645,60 @@
   ],
   "files": {
     "SeasonOddsPanel.jsx": "c7e070ccd9f2bfb534a6d29c23b64c73ba5ceb895a7f5f6d73eca9b962e94d83",
-    "app.jsx": "2fa3d48ff4857e2e42c54c9f2f401d1873675908a622a883bc6e702234490879",
-    "app.min.js": "9d126fb1ced2604c0a6d00f1cab4756357139106b353fdad18ddd5f3461895e3",
+    "app.jsx": "fb41a408e94105964c59a6048d79a8c5ddef6211d1efa23bc6f537397e72c5f8",
+    "app.min.js": "e096216ddc43324e0198d93fb808a50782ea40fe7689ec3198290e00a7792eee",
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
-    "components.jsx": "f9b7e758e46aba58aa92d787631fc19e748ad6f3952ef867cf6cdf7dd203e271",
-    "components.min.js": "8d1e33f05ab4964dbd5201372ee7a8b129db2b758b27a465a3e8ed4ab40e0b02",
-    "data.jsx": "10c895a07a986f1fa47948f78047136f38bd39cfa26dbfb86ea4ca965b7c6db1",
-    "data.min.js": "062edd92097c2fc87163ae249840dc51ca51343bf2ded33be19d05c6281f08f1",
+    "components.jsx": "c9b3572342daaa6a83fde24b7d24d9ec9997535623cf23041a443e0750888751",
+    "components.min.js": "a0535c7c2e599077fb26e01548a780f28dd4ce6cf4c81061df1a05b9bb181aa2",
+    "data.jsx": "5f252ee32c5d6d83da753a2d3749b84fb62923ed1374200b0273a99049ffb2d8",
+    "data.min.js": "287926b8daa38f2a88f6b7c043aa476dad1870bc80d6e6d515b01b8a2a5775ae",
     "docs/milestone-consistency.md": "7fd2e50dd5d1ee55492f02d0e156a8f4077c4c8470006ec537d9c9238dfe6797",
     "docs/milestone-source-rules.md": "79ec472eefb7bdf3e3629a4246e7f116a7fcfb48a7a6c86ab734432af7400df1",
-    "docs/statistics-consistency.md": "41e2892e39b87d3d36565a7b67ec8f3f504cbd89ac5c86cd66f3dbc39c4f07cb",
-    "docs/sync-workflow.md": "82bfaf27cc1acd1a89c12de162e3f9115af8da90e8f6f495c968379a7c519107",
-    "ib-fund-data.js": "ff1013f8a3dcaac1a0178f04a058e019a7f03547ed73d6668ac986f6b5a73cec",
-    "index.html": "26b64ce87cfa2a2aba5f59b23b8215758b10785b73dff381d1b36d3c41bb515d",
+    "docs/statistics-consistency.md": "91fda1917f2d314815fc2db6b9deef2ac8ab7f9603cd5e87ff1c4c06d30a3146",
+    "docs/sync-workflow.md": "fcc97be160cfe13f173f68fe867d460304d7d5426a98037346601d2453a919f1",
+    "fixture-archive.json": "5588dd345be26f7d28080b486f32bd6030b2ce62c5a4c582d71ba3580dc699af",
+    "index.html": "3ad81a607673b62930b5929858cc3d96f7d0d896bd850ee0b41f5915c7383de6",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "6c67a63ab9fbfe2e1c8962f2ceb853362e7b8d4b558047db1a1ffd6c122e3e99",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
     "scripts/check_milestones.py": "b27c2a2e0ab6399654b8927d3a34514a1de2281f5d8d6f297110f95654bbe0bc",
     "scripts/compute_attendance_heatmap.py": "3235e7263146d12c42ffab287387ce76f3b0e53969e2331fe81cf38fb5a4ce0a",
-    "scripts/compute_external_stats.py": "e5eb5222f046820673f7df7bbb88d3d015f3b58b7fa22ec96dd7fe34a6bfd501",
+    "scripts/compute_external_stats.py": "000ebe6c75ac60d38c7f3ddc503d5960541ef62a04a59b965d273321fe7efbe4",
     "scripts/compute_golden_pairs.py": "f55305f98a002e3b83e37af0d35f27816988da029c3fb8196de1ebdffdd1921d",
     "scripts/compute_join_attendance.py": "940613fc5bf5db212070811f95452f99d196b9925879d0d764eeeb25170adb4a",
     "scripts/compute_lineup_stats.py": "9f7744c8e7eba746237b2a6b90c2f782b5c7d36211ef236491e9120e0a616226",
     "scripts/compute_player_chemistry.py": "f55305f98a002e3b83e37af0d35f27816988da029c3fb8196de1ebdffdd1921d",
-    "scripts/compute_season_match_stats.py": "e33719d27b327a1e5b905a8d3d8b09ae54297e3f776279f6fc2a00493b101f52",
-    "scripts/daily_update.sh": "199075092fa3f37df93ee2e5fe388726744d60a67d31f4659aab5f6d873e3224",
+    "scripts/compute_season_match_stats.py": "d4cfd607bd7cfcec3c9c2f37080b9f55b780e5117c1ec8adc1b5230a69ff1007",
+    "scripts/daily_update.sh": "5eb8532a5bd920dff1952e31015b11662ae14b3c72558ff3ce8c4b6bef161909",
     "scripts/export_numbers_csv.py": "4785c18a070fcb4213b40c2ce7cca7de4e237d62a44791f32c44dff6abc72d57",
     "scripts/football_editorial.py": "f8c4f0159d07998ff4fdfb6109d6341bd78b15d44fa7240ab7f88197405fd93e",
-    "scripts/gen_ib_fund_data.py": "baf59a1ec6e220a8b70f076f2bd8210cbddd54a5a11fe4753a986dbb6a2827de",
     "scripts/generate_daily_report.py": "753e356a3867307f7b9b64dcc4d9548962ce4e69b55e747c939786c5047d71d6",
     "scripts/monthly_calendar.py": "440389b21085acd477f364b2073818c754728538289f1b99b32389323b7f0c20",
-    "scripts/qwen_daily_summary.py": "9a2d45dca577a5567f63b897fe03ab7575b36fcf1a86d46c03dd303e1316b7e5",
-    "scripts/reconcile_stats.py": "33f77fdabbf381d45db29f1bee270a62d0d953bb272203e3eddfcd6b7cd4d72b",
+    "scripts/reconcile_stats.py": "0ae749048f31c9dac9a85dd1ef692c1344766d2f23394a858982ee016e2c38d2",
     "scripts/relationship_stats.py": "d10d6b2e885368961b4436c042a3841fdd0c31afb61d73b6eaa15ad708a39ac3",
-    "scripts/release_manifest.py": "d1c1716dfb8980d61f67ed2fa2c45e4f259b8b12341f826c16deaa0d7add3377",
+    "scripts/release_manifest.py": "b628ab2f34008b06beeb13f6e26b0063eba0d80402c794067b1d258d7d07a554",
     "scripts/roster_columns.py": "7cd1cdb7555b1523ae9c8bd74d1199bcd0902c5b64e5995f16e3b9fd67c9c7f2",
     "scripts/source_columns.py": "019a06f82c5ea3cd23f66de39ba1edf074d3e13315821e7da8bcfb18fc02d0b5",
-    "scripts/stats_model.py": "df608c1e2050d423991d4c84f966d918c70d79ebdefd29ccbafdfdca8df4b93a",
+    "scripts/stats_model.py": "1269fcd28673760096d32169c75f231951ee55da890ad2d07ef454a14924ca41",
     "scripts/sync_player_photos.py": "fcf0143e4583e74c218217c4ed32e29973b13134f1e7bf655d22ad19de8f9e28",
-    "scripts/test_football_editorial.py": "3cfd5f9681816a4217a4b7428ea645413c0be6a2f0157a957e0fef379c66cdb5",
+    "scripts/test_football_editorial.py": "76d1ccc2d61c6dacf05573c2fb3f208fd4f88014848775ab824ae0416411419d",
     "scripts/test_milestones.py": "e313195ca450493025c94dc8b3b0277fb71e9173fbc80aee3f607057b270b1f1",
     "scripts/test_monthly_calendar.py": "2a7cded2e8b69bc4ec26cdbcbb1631a640d78cbbbd150ca1b1673dd15b348736",
     "scripts/test_player_identity.py": "b7b2f5aa62290f893cb3654c077e487f5eb0c0566ac3598fa5cc796bc67bdc44",
     "scripts/test_relationship_stats.py": "2c569b46b6441fbdac556e6ca8913d13f003fb5c44fd02f88c728040bed4c278",
     "scripts/test_season_odds.mjs": "755e9c45eaab10c781319be539d5714d8a92ad2a115e8e508d733f065e235cb1",
     "scripts/test_source_columns.py": "5104b7df14cd9edad802ca63d83c5f029b11b4827e4d35de4f9a5b7322cf9679",
-    "scripts/test_stats_model.py": "a518ea48fdfca7beff641467c8edd1715fcd8d1e678fe880659228e1de2efdd7",
+    "scripts/test_stats_model.py": "9b9bca5e21feb79f5db0f9e0224e8a04b711d3e01711fbd4b595595652af5556",
     "scripts/test_streak_records.py": "e7cf756e3147f98557706ce31f02f8ee500c0738e6882aa16f26bbe7e3093d44",
-    "scripts/test_sync_pipeline.py": "c34bdaef920337d54e6bf59aae9a2e01a30602efb80cebc64a782d5e515dbc64",
-    "scripts/update_fixtures.py": "445206fc5f33ff50749a8d6525e707fd83e94bcfb603d9f66b0c7c077575675c",
-    "scripts/update_monthly.py": "a26841499bc11de078b1ea64fe1995ebe142049dcd1e9f56adf4c8eda843b319",
+    "scripts/test_sync_pipeline.py": "1b71a6d9a1c7eec2a6a75b853bfb723d5cd4039f427093934c6481ee58b98aea",
+    "scripts/update_fixtures.py": "8740fb0299d2fa1f234fe9e993fe9fc8f7419d3def0a10c90e8c9a83139d32d8",
+    "scripts/update_monthly.py": "9ab9d99d078438058ac3eb2a3c59bf48a15c2c06380aba7be8cbe74566fa6531",
     "scripts/update_players.py": "bc04b70617be0fa14bd7515ff2e58c917f499558170ae2f3759f8db768cb73a7",
     "scripts/update_relationships.py": "42754208befdad6321d93ad2c98bacae07c89951d9c3b970e7cbcdb151d63888",
-    "scripts/update_roster_log.py": "bfb63ff2c6c934789d41c624f2be5d5147b039dc4652ab7e6cf13a24262b8899",
-    "scripts/update_season_stats.py": "360c5e51cb0d952bdecb0f50b3ca8b75e5093841b2180cf11a33511ac554d914",
-    "scripts/update_streaks.py": "6073999730428dc61abb0a9795db98dccc52b02d21cfee3b80851524da23f5ea",
+    "scripts/update_roster_log.py": "bd3abe1adc661f4ad9fdab66bb39f7723bec63d0974789e4f9ee25e09a3be221",
+    "scripts/update_season_stats.py": "7813669b44a536b29eb9174aa9feed72355f41f8d0931b7cf2cdb2d0fb585b9f",
+    "scripts/update_streaks.py": "7ace3337820d79df75384c4b9ce9d9e046d3690a323a2d6d7ce0b4fe1c50ab7c",
     "seasonOdds.ts": "7d76e0efc71829cc2ba1206d74274ed39b1bbba6a752850e309443529cfd9c93",
-    "site.css": "86328a5c378f89317c65ddcde68e146636aa5cb4fa2216360e8816ee65e3a2e3"
+    "site.css": "2b352ade1411ee4184daab400c004193515cd0b9fd37f1c779f39bb25b720a34"
   }
 }

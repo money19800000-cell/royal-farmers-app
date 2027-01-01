@@ -56,14 +56,38 @@ class SyncPipelineTests(unittest.TestCase):
             calculator=root/'scripts/check_milestones.py';calculator.write_text('RULE = 1')
             (root/'scripts/daily_update.sh').write_text('bash scripts/build.sh')
             (root/'sync-status.json').write_text(json.dumps({'files':{p:digest(root/p) for p in release_files(root)}}))
+            stale = Path(dest)/'ib-fund-data.js'
+            stale.write_text('retired')
             copy_release(Path(dest),root)
+            self.assertFalse(stale.exists())
             self.assertTrue((Path(dest)/'scripts/check_milestones.py').exists())
             calculator.write_text('RULE = 2')
             with self.assertRaisesRegex(ValueError,'混合版本'):
                 copy_release(Path(dest),root)
 
+    def test_football_release_excludes_finance_and_local_llm(self):
+        files = release_files()
+        for name in ('ib-fund-data.js', 'scripts/gen_ib_fund_data.py', 'scripts/qwen_daily_summary.py'):
+            self.assertNotIn(name, files)
+        updater = Path(__file__).with_name('daily_update.sh').read_text()
+        for command in ('gen_ib_fund_data.py', 'qwen_daily_summary.py', 'localhost:8001', 'generate_daily_report.py'):
+            self.assertNotIn(command, updater)
+
+    def test_daily_facts_use_published_season_and_attendance(self):
+        from release_manifest import report_facts
+        from reconcile_stats import load_data
+        data = load_data()
+        facts = report_facts(data)
+        self.assertEqual(facts['赛季'], data['STATS_META']['currentSeason'])
+        self.assertEqual(facts['赛季射手前三'], [{'name': p['name'], 'goals': p['goals']} for p in data['GOALS26'][:3]])
+        self.assertEqual(len(facts['最近五场']), min(len(data['FIXTURES']), 5))
+        for row, match in zip(facts['最近五场'], data['FIXTURES']):
+            self.assertEqual(row['date'], match['date'])
+            self.assertEqual(row['homeScore'], match['homeScore'])
+
     def test_real_manifest_includes_updater_rules_and_all_tests(self):
         files=release_files()
+        self.assertIn('fixture-archive.json', files)
         for name in ['daily_update.sh','export_numbers_csv.py','stats_model.py','check_milestones.py',
                      'reconcile_stats.py','test_milestones.py','test_sync_pipeline.py','roster_columns.py']:
             self.assertIn('scripts/'+name,files)
