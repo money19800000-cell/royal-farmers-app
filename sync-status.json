@@ -82,7 +82,7 @@
       },
       {
         "name": "金辉",
-        "goals": 237
+        "goals": 241
       },
       {
         "name": "潘磊",
@@ -104,7 +104,7 @@
       }
     ]
   },
-  "milestoneCount": 134,
+  "milestoneCount": 135,
   "milestones": [
     {
       "id": "姜珂:career_assists:all:100",
@@ -641,6 +641,10 @@
     {
       "id": "张伟:career_assists:all:100",
       "date": "2026-12-03"
+    },
+    {
+      "id": "金辉:career_goals:all:700",
+      "date": "2026-12-31"
     }
   ],
   "files": {
@@ -650,14 +654,14 @@
     "colors_and_type.css": "f56f6fd6e078ad5131db6489ed7a3505912799bb8a2ed32456997a6aab6e2024",
     "components.jsx": "c9b3572342daaa6a83fde24b7d24d9ec9997535623cf23041a443e0750888751",
     "components.min.js": "a0535c7c2e599077fb26e01548a780f28dd4ce6cf4c81061df1a05b9bb181aa2",
-    "data.jsx": "5f252ee32c5d6d83da753a2d3749b84fb62923ed1374200b0273a99049ffb2d8",
-    "data.min.js": "287926b8daa38f2a88f6b7c043aa476dad1870bc80d6e6d515b01b8a2a5775ae",
+    "data.jsx": "f12fdda2e611f3fd64fd8824bd3aec467f4ff5377c701bb09ed79b7056b6f720",
+    "data.min.js": "909375c4b994e5298d6f539091e8ca0aef75322d335aa01de67f6d87a7be6b1d",
     "docs/milestone-consistency.md": "7fd2e50dd5d1ee55492f02d0e156a8f4077c4c8470006ec537d9c9238dfe6797",
     "docs/milestone-source-rules.md": "79ec472eefb7bdf3e3629a4246e7f116a7fcfb48a7a6c86ab734432af7400df1",
     "docs/statistics-consistency.md": "91fda1917f2d314815fc2db6b9deef2ac8ab7f9603cd5e87ff1c4c06d30a3146",
     "docs/sync-workflow.md": "fcc97be160cfe13f173f68fe867d460304d7d5426a98037346601d2453a919f1",
-    "fixture-archive.json": "5588dd345be26f7d28080b486f32bd6030b2ce62c5a4c582d71ba3580dc699af",
-    "index.html": "3ad81a607673b62930b5929858cc3d96f7d0d896bd850ee0b41f5915c7383de6",
+    "fixture-archive.json": "2c581306481c0a0108e0f635d4a166ede21a603cad691097b53f617fdec91263",
+    "index.html": "24c118820a4e573fa1d2b3191831fd487cf136bfd2c6c02854f2261b263effcf",
     "mobile.css": "b658f621367e1bf439b336a52a854f563a0eca97605a18e791336a5e1cfe323e",
     "players.css": "6c67a63ab9fbfe2e1c8962f2ceb853362e7b8d4b558047db1a1ffd6c122e3e99",
     "scripts/build.sh": "7a5c4dff2166f83cafab9afb734ca0f99d63e1b08b5852a27fa08e2f12be5b7d",
