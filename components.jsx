@@ -1250,6 +1250,8 @@ function PlayerModal({ player, onClose, onPlayerClick, onOpenDNA, onShareLink, s
             );
           })()}
 
+          <PlayerChemistry name={pname} onPlayerClick={onPlayerClick} />
+
           {/* ── 个人荣誉 ── */}
           {(() => {
             const ph = PLAYER_HONORS && PLAYER_HONORS[pname];
@@ -1268,8 +1270,6 @@ function PlayerModal({ player, onClose, onPlayerClick, onOpenDNA, onShareLink, s
               </div>
             );
           })()}
-
-          <PlayerChemistry name={pname} onPlayerClick={onPlayerClick} />
 
           {/* ── VIDEOS ── */}
           <div className="profile-videos">
@@ -3229,7 +3229,7 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
                 );
               })}
             </div>
-            <p className="ss-note">* 出场场次 > 花名册赛季比赛日 × 25% 方可入选</p>
+            <p className="ss-note">* 出场场次 &gt; 花名册赛季比赛日 × 25% 方可入选</p>
           </div>
         )}
 
@@ -3924,6 +3924,44 @@ function DnaBadge({ n, l, sub }) {
   );
 }
 
+// 文案只使用档案里的实数，数据同步后随页面重新计算。
+function dnaReadings(player, title, seasons, honors) {
+  const { name, apps, goals = 0, assists = 0, pos } = player;
+  const rating = careerRating(player);
+  const involvement = goals + assists;
+  if (!apps) return [name + ' 的档案还没有出场记录，暂时无法从比赛数据解读这张图谱。'];
+  const career = name + ' 生涯出场 ' + apps + ' 次，打进 ' + goals + ' 球，送出 ' + assists + ' 次助攻。';
+  const focus = {
+    '比赛掌控者': rating == null ? '' : '「统治基因」看的是每场评分。' + apps + ' 场下来，' + name + '的生涯场均评分为 ' + rating.toFixed(2) + '。',
+    '禁区终结者': '平均每场打进 ' + (goals/apps).toFixed(2) + ' 球，终结能力是这张图谱最突出的部分。',
+    '组织核心': '平均每场送出 ' + (assists/apps).toFixed(2) + ' 次助攻，传出最后一脚是他的强项。',
+    '铁人战士': '出场次数是他在五维图谱中最突出的指标。',
+    '大场面先生': '个人荣誉栏里已有 ' + honors.length + ' 项记录。',
+  }[title] || (rating == null ? '' : '生涯场均评分为 ' + rating.toFixed(2) + '。');
+  const attack = involvement > 0
+    ? '他直接参与的 ' + involvement + ' 个进球里，' + (assists > goals ? assists + ' 次由他送出最后一传。' : goals + ' 个由他亲自打进。')
+    : '进球和助攻两栏还没有记录。';
+  const history = [...seasons].sort((a,b) => Number(a.year) - Number(b.year));
+  const latest = history[history.length - 1];
+  const seasonLine = latest ? latest.year + ' 赛季，他出场 ' + latest.apps + ' 次，贡献 ' + latest.goals + ' 球和 ' + latest.assists + ' 次助攻。' : '';
+  const lines = [title === '比赛掌控者' ? focus + '生涯打进 ' + goals + ' 球，送出 ' + assists + ' 次助攻。' + seasonLine : career + focus + seasonLine];
+  if (latest && Number.isFinite(latest.rating) && rating != null && seasons.length > 1) {
+    const delta = Number((latest.rating - rating).toFixed(2));
+    lines.push(name + '在 ' + latest.year + ' 赛季的 ' + latest.apps + ' 场比赛中，场均评分达到 ' + latest.rating.toFixed(2) +
+      (delta ? '，比生涯均值 ' + rating.toFixed(2) + (delta > 0 ? ' 高 ' : ' 低 ') + Math.abs(delta).toFixed(2) + '。' : '，与生涯均值持平。') +
+      '这一季，他还交出了 ' + latest.goals + ' 球、' + latest.assists + ' 次助攻的成绩单。');
+  }
+  if (involvement > 0) {
+    const first = history[0];
+    const intro = (pos && pos !== '—' ? pos : '') + name + '出场 ' + apps + ' 次，打进 ' + goals + ' 球。' + attack;
+    lines.unshift(intro + (first && first !== latest && first.assists && latest.assists && assists > goals
+      ? first.year + ' 赛季，他在 ' + first.apps + ' 场里送出 ' + first.assists + ' 次助攻。到了 ' + latest.year + ' 赛季，' + latest.apps + ' 场又有 ' + latest.assists + ' 次助攻。'
+      : '算下来，他平均每场参与 ' + (involvement/apps).toFixed(2) + ' 个进球。') +
+      (title === '比赛掌控者' && rating != null ? '生涯场均评分 ' + rating.toFixed(2) + '，对应的「统治基因」是他五项指标中得分最高的一项。' : focus));
+  }
+  return lines;
+}
+
 function PlayerDNA({ player, onNavigate, onPlayerClick }) {
   const posterRef = useRef(null);
   const [exporting, setExporting] = useState(false);
@@ -3975,21 +4013,19 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
     const max = Math.max(...scores);
     const top = GENES[scores.indexOf(max)];
     if (scores.every(s => s >= 75)) {
-      return { icon:'🧬', title:'传奇全能型', sub:'Legendary All-Rounder',
-        desc:'五维基因均接近顶尖水准——是俱乐部历史上罕见的"五边形战士"，攻防两端没有明显短板。' };
+      return { icon:'🧬', title:'传奇全能型', sub:'Legendary All-Rounder' };
     }
     if (max - overall < 12 && overall >= 50) {
-      return { icon:'⚖️', title:'均衡战将型', sub:'Balanced Performer',
-        desc:'五维基因发展均衡，没有明显短板，是教练眼中"哪里需要补哪里"的可靠基石。' };
+      return { icon:'⚖️', title:'均衡战将型', sub:'Balanced Performer' };
     }
     const TXT = {
-      finish:   { icon:'🎯', title:'禁区终结者', sub:'Natural Finisher',   desc:'「终结基因」最为突出——把握机会的嗅觉与生俱来，是球队最锋利的进攻箭头。' },
-      create:   { icon:'🪄', title:'组织核心',   sub:'Creative Playmaker', desc:'「组织基因」最为突出——总能在恰当时刻送出致命一传，是球队进攻的发动机。' },
-      dominate: { icon:'👁️', title:'比赛掌控者', sub:'Dominant Force',     desc:'「统治基因」最为突出——评分常年名列前茅，是球队不可或缺的稳定器。' },
-      endure:   { icon:'🦾', title:'铁人战士',   sub:'Iron Man',           desc:'「耐力基因」最为突出——超高的出场次数证明了无与伦比的可靠与投入。' },
-      honor:    { icon:'👑', title:'大场面先生', sub:'Big-Game Player',    desc:'「王者基因」最为突出——荣誉等身，是球队历史最闪耀的获奖收割机。' },
+      finish:   { icon:'🎯', title:'禁区终结者', sub:'Natural Finisher' },
+      create:   { icon:'🪄', title:'组织核心',   sub:'Creative Playmaker' },
+      dominate: { icon:'👁️', title:'比赛掌控者', sub:'Dominant Force' },
+      endure:   { icon:'🦾', title:'铁人战士',   sub:'Iron Man' },
+      honor:    { icon:'👑', title:'大场面先生', sub:'Big-Game Player' },
     };
-    return TXT[top.key] || { icon:'🌱', title:'潜力新秀', sub:'Rising Talent', desc:'基因图谱仍在成形中——未来的故事，由更多出场来续写。' };
+    return TXT[top.key] || { icon:'🌱', title:'潜力新秀', sub:'Rising Talent' };
   }, [scores, overall, GENES]);
 
   // ── 雷达图（五边形）──
@@ -4067,6 +4103,8 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
     return all.filter(r => r.holder === pname);
   }, [pname]);
   const honors = (PLAYER_HONORS && PLAYER_HONORS[pname]) || [];
+  const readings = dnaReadings(full, archetype.title, seasons, honors);
+  const [readingIndex, setReadingIndex] = useState(0);
   const seasonAwards = honors.filter(h => h.award.includes('赛季')).length;
 
   const goBack = () => onNavigate('home');
@@ -4199,7 +4237,15 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
                 <b style={{display:'block', fontFamily:'var(--rf-font-display)', fontSize:'16px', color:'var(--rf-gold-text)', letterSpacing:'0.5px'}}>
                   判定结果：{archetype.title}（{archetype.sub}）
                 </b>
-                <span style={{fontSize:'12px', color:'var(--rf-fg-2)', lineHeight:1.6}}>{pname} {archetype.desc}</span>
+                <p aria-live="polite" style={{margin:'7px 0 0', fontSize:'14px', color:'var(--rf-fg-2)', lineHeight:1.85}}>
+                  {readings[readingIndex % readings.length]}
+                </p>
+                {readings.length > 1 && (
+                  <button type="button" data-html2canvas-ignore="true" className="section__cta"
+                    style={{marginTop:'8px'}} onClick={() => setReadingIndex(i => (i+1) % readings.length)}>
+                    换个角度 · {readingIndex % readings.length + 1}/{readings.length}
+                  </button>
+                )}
               </div>
             </div>
           </div>
