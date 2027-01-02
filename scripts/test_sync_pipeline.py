@@ -91,3 +91,22 @@ class SyncPipelineTests(unittest.TestCase):
         for name in ['daily_update.sh','export_numbers_csv.py','stats_model.py','check_milestones.py',
                      'reconcile_stats.py','test_milestones.py','test_sync_pipeline.py','roster_columns.py']:
             self.assertIn('scripts/'+name,files)
+
+    def test_release_detects_stale_public_components_even_when_manifest_matches(self):
+        import hashlib
+        from release_manifest import verify_remote
+        scripts = ['data.min.js', 'components.min.js', 'app.min.js']
+        html = ''.join(f'<script src="{name}?v=123"></script>' for name in scripts).encode()
+        files = {'index.html': html, 'fixture-archive.json': b'[]', **dict.fromkeys(scripts, b'updated')}
+        manifest = {'files': {name:hashlib.sha256(content).hexdigest() for name,content in files.items()}}
+        def fetch(args):
+            url = args[-1]
+            path = url.split('/')[-1].split('?')[0]
+            if path == 'sync-status.json':
+                return json.dumps(manifest).encode()
+            if url.endswith('/components.min.js?v=123'):
+                return b'old'
+            return files[path or 'index.html']
+        with patch('release_manifest.verify_local',return_value=manifest), patch('subprocess.check_output',side_effect=fetch):
+            with self.assertRaisesRegex(ValueError,'components.min.js'):
+                verify_remote('https://example.test')

@@ -3938,9 +3938,6 @@ function dnaReadings(player, title, seasons, honors) {
     '铁人战士': '出场次数是他在五维图谱中最突出的指标。',
     '大场面先生': '个人荣誉栏里已有 ' + honors.length + ' 项记录。',
   }[title] || (rating == null ? '' : '生涯场均评分为 ' + rating.toFixed(2) + '。');
-  const attack = involvement > 0
-    ? '他直接参与的 ' + involvement + ' 个进球里，' + (assists > goals ? assists + ' 次由他送出最后一传。' : goals + ' 个由他亲自打进。')
-    : '进球和助攻两栏还没有记录。';
   const history = [...seasons].sort((a,b) => Number(a.year) - Number(b.year));
   const latest = history[history.length - 1];
   const seasonLine = latest ? latest.year + ' 赛季，他出场 ' + latest.apps + ' 次，贡献 ' + latest.goals + ' 球和 ' + latest.assists + ' 次助攻。' : '';
@@ -3952,12 +3949,19 @@ function dnaReadings(player, title, seasons, honors) {
       '这一季，他还交出了 ' + latest.goals + ' 球、' + latest.assists + ' 次助攻的成绩单。');
   }
   if (involvement > 0) {
-    const first = history[0];
-    const intro = (pos && pos !== '—' ? pos : '') + name + '出场 ' + apps + ' 次，打进 ' + goals + ' 球。' + attack;
-    lines.unshift(intro + (first && first !== latest && first.assists && latest.assists && assists > goals
-      ? first.year + ' 赛季，他在 ' + first.apps + ' 场里送出 ' + first.assists + ' 次助攻。到了 ' + latest.year + ' 赛季，' + latest.apps + ' 场又有 ' + latest.assists + ' 次助攻。'
-      : '算下来，他平均每场参与 ' + (involvement/apps).toFixed(2) + ' 个进球。') +
-      (title === '比赛掌控者' && rating != null ? '生涯场均评分 ' + rating.toFixed(2) + '，对应的「统治基因」是他五项指标中得分最高的一项。' : focus));
+    const role = pos && pos !== '—' ? pos : '';
+    const intro = assists > goals
+      ? `${role}${name}出场 ${apps} 次，直接参与 ${involvement} 个进球。其中 ${goals} 球由他自己打进，另外 ${assists} 球，他把最后一传送给了队友。`
+      : `${role}${name}在 ${apps} 场比赛中打进 ${goals} 球，另有 ${assists} 次助攻，平均每场直接参与 ${(involvement/apps).toFixed(2)} 个进球。`;
+    const creators = history.filter(s => s.assists >= 10);
+    const first = creators[0], last = creators[creators.length - 1];
+    const detail = assists > goals && creators.length >= 2
+      ? `${first.year} 赛季，他用 ${first.apps} 场送出 ${first.assists} 次助攻。到了 ${last.year} 赛季，${last.apps} 场 ${last.assists} 次助攻，他的助攻数再次上双。`
+      : seasonLine && history.length > 1 ? seasonLine : '';
+    const verdict = title === '比赛掌控者' && rating != null
+      ? `让他拿到「比赛掌控者」称号的，是 ${rating.toFixed(2)} 的生涯场均评分。换算成五维得分，「统治基因」排在他个人的首位。`
+      : focus;
+    lines.unshift(intro + detail + verdict);
   }
   return lines;
 }

@@ -27,6 +27,48 @@ function routeUrl(page,params={}){
   return '#/'+page+(q.size?'?'+q.toString():'');
 }
 function Section({title,kicker,children,action}){return <section className="section ui-section"><div className="container"><div className="section__head"><div><span className="section__eyebrow">{kicker}</span><h2 className="section__title">{title}</h2></div>{action}</div>{children}</div></section>;}
+// 切换 hash 路由不会重新加载脚本。回到球员档案时核对实际入口，保留分享链接。
+function useDnaReleaseCheck(active) {
+  useEffect(() => {
+    if (!active || !/^https?:$/.test(location.protocol)) return;
+    const script = document.querySelector('script[src^="components.min.js?"]');
+    if (!script) return;
+    const current = Number(new URL(script.src).searchParams.get('v'));
+    if (!current) return;
+    const controller = new AbortController();
+    let pending = false;
+    async function check() {
+      if (document.hidden || pending) return;
+      pending = true;
+      try {
+        const response = await fetch('./index.html', {cache:'no-store', signal:controller.signal});
+        if (!response.ok) return;
+        const html = await response.text();
+        const next = Number(html.match(/src="components\.min\.js\?v=(\d+)"/)?.[1]);
+        const url = new URL(location.href);
+        // 即使边缘节点暂时返回旧页面，同一版本也只刷新一次。
+        if (!controller.signal.aborted && next > current && url.searchParams.get('dnaVersion') !== String(next)) {
+          url.searchParams.set('dnaVersion', String(next));
+          location.replace(url.href);
+        }
+      } catch {
+        // 离线或已离开档案时继续保留当前页面。
+      } finally {
+        pending = false;
+      }
+    }
+    check();
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', check);
+    const timer = window.setInterval(check, 120000);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('pageshow', check);
+    };
+  }, [active]);
+}
 function App(){
   const [route,setRoute]=useState(routeFromLocation);
   const [searchOpen,setSearch]=useState(false);
@@ -34,6 +76,7 @@ function App(){
   const [copied,setCopied]=useState(false);
   const headingRef=useRef(null);
   const active=route.page, season=route.season;
+  useDnaReleaseCheck(active === 'player-dna');
   const player=ALL_PLAYERS.find(p=>p.name===route.player)||null;
   const selectedRecord=D.RECORDS.season.find(r=>r.label===route.record);
   function navigate(page,params={}){
@@ -106,7 +149,7 @@ function App(){
   else if(active==='lineup-builder')content=<LineupBuilder onNavigate={navigate}/>;
   else if(active==='analysis')content=<><GoldenPairs onPlayerClick={showPlayer}/><AssistNetwork onPlayerClick={showPlayer}/><LineupAnalytics onPlayerClick={showPlayer}/></>;
   else if(active==='milestones')content=<><Milestones/><MilestoneRecords/><Section title="历史最佳阵容" kicker="ALL-TIME XI"><BestXI/></Section></>;
-  else if(active==='player-dna')content=<PlayerDNA player={player} onNavigate={navigate} onPlayerClick={p=>navigate('player-dna',{player:p.name})}/>;
+  else if(active==='player-dna')content=<PlayerDNA key={route.player} player={player} onNavigate={navigate} onPlayerClick={p=>navigate('player-dna',{player:p.name})}/>;
   return <div className="ui-app"><a className="ui-skip" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>跳到主要内容</a>
     <nav className="ui-nav" aria-label="主导航"><div className="container"><a href={routeUrl('home')} className="ui-brand"><img src="assets/icon-192.png" alt="皇家农夫队徽"/><span>ROYAL FARMERS<small>上海皇家农民工足球俱乐部</small></span></a><div className="ui-desktop-nav">{navGroup.map((id,i)=><a key={id} href={routeUrl(id)} aria-current={currentGroup===id?'page':undefined}>{i===4?'数据中心':navLabels[i]}</a>)}</div><button className="ui-search" onClick={()=>setSearch(true)} aria-label="搜索球员">⌕ <span>搜索球员</span></button></div></nav>
     {active!=='home'&&<div className="container ui-pagebar"><div><a href={routeUrl('home')}>首页</a><span> / </span><h1 ref={headingRef} tabIndex={-1}>{route.record&&active==='record-ranking'?route.record:PAGE_TITLES[active]}</h1></div><button onClick={share} className="ui-share" aria-live="polite">{copied?'已复制链接 ✓':'复制页面链接 ↗'}</button></div>}

@@ -107,14 +107,25 @@ def verify_remote(base_url, root=ROOT):
     # 每次核验使用独立查询串，避免边缘缓存一直返回首次请求的旧清单。
     import time
     token = f'{digest(root/MANIFEST)[:16]}-{time.time_ns()}'
-    def fetch(name):
+    def fetch(name, *, fresh=True):
         return subprocess.check_output(['curl','-fsSL','--connect-timeout','10','--max-time','20',
-                                        base_url.rstrip('/')+'/'+name+'?release='+token])
+                                        base_url.rstrip('/')+'/'+name+('?release='+token if fresh else '')])
     remote = json.loads(fetch(MANIFEST))
     if remote != manifest:
         raise ValueError('线上版本清单尚未更新')
+    # 直接验证访客打开的首页及其脚本 URL，避免随机参数绕过旧缓存后误报成功。
+    home = fetch('', fresh=False)
+    if hashlib.sha256(home).hexdigest() != manifest['files']['index.html']:
+        raise ValueError('官网首页仍为旧版本')
     for name in ['index.html','fixture-archive.json','data.min.js','components.min.js','app.min.js']:
-        if hashlib.sha256(fetch(name)).hexdigest() != manifest['files'][name]:
+        if name.endswith('.js'):
+            match = re.search(rb'src="(' + re.escape(name.encode()) + rb'\?v=\d+)"', home)
+            if not match:
+                raise ValueError('首页缺少带版本号的脚本：'+name)
+            content = fetch(match[1].decode(), fresh=False)
+        else:
+            content = fetch(name)
+        if hashlib.sha256(content).hexdigest() != manifest['files'][name]:
             raise ValueError('线上文件版本不一致：'+name)
     print(f'线上验证通过：{manifest["milestoneCount"]} 条里程碑，规则 {manifest["ruleVersion"]}')
 
