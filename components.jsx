@@ -564,8 +564,8 @@ function BestXI() {
 // 每月取榜单最大值；缺失月份保留断点，避免被误读为零。
 function MonthlyLeadersTrend({ months, year }) {
   const series = [
-    { key: 'goals', label: '最佳射手进球数', color: 'var(--rf-gold)', unit: '球' },
-    { key: 'assists', label: '助攻王助攻数', color: '#60a5fa', unit: '次' },
+    { key: 'goals', label: '最佳射手进球数', color: 'var(--rf-gold-text)', unit: '球' },
+    { key: 'assists', label: '助攻王助攻数', color: '#226397', unit: '次' },
   ];
   const points = Array.from({ length: 12 }, (_, i) => {
     const month = months.find(m => m._mo === i + 1);
@@ -673,7 +673,7 @@ function MonthlyRankings({ season, month, onMonthChange, onPlayerClick }) {
     const p = findPlayer(item.name);
     const photo = GLOBAL_PHOTO_MAP[item.name];
     const val = item[valKey];
-    const medalColor = rank === 1 ? "var(--rf-gold)" : rank === 2 ? "#c0c0c0" : rank === 3 ? "#cd7f32" : "var(--rf-fg-3)";
+    const medalColor = rank === 1 ? "var(--rf-gold-text)" : rank === 2 ? "#626976" : rank === 3 ? "#9a5724" : "var(--rf-fg-3)";
     const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
     return (
       <div className={`mr-row ${p ? "mr-row--clickable" : ""}`} onClick={() => { if (p && onPlayerClick) onPlayerClick(p); }}>
@@ -858,12 +858,12 @@ function sharePlayerCard(full) {
 
   function render(img) {
     // Background
-    ctx.fillStyle = '#0a0a0a';
+    ctx.fillStyle = '#faf8f4';
     ctx.fillRect(0, 0, W, H);
 
     // Red gradient (left edge)
     const rg = ctx.createLinearGradient(0, 0, 320, H);
-    rg.addColorStop(0, 'rgba(218,2,14,0.30)');
+    rg.addColorStop(0, 'rgba(218,2,14,0.10)');
     rg.addColorStop(0.6, 'rgba(218,2,14,0.06)');
     rg.addColorStop(1, 'rgba(218,2,14,0)');
     ctx.fillStyle = rg;
@@ -875,7 +875,7 @@ function sharePlayerCard(full) {
 
     // Faint jersey number watermark
     ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillStyle = 'rgba(128,88,24,0.06)';
     ctx.font = 'bold 190px Arial, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('#' + (full.num || '?'), -8, 240);
@@ -889,9 +889,9 @@ function sharePlayerCard(full) {
       const pw = H * ratio;
       ctx.drawImage(img, W - pw, 0, pw, H);
       const fg = ctx.createLinearGradient(370, 0, W, 0);
-      fg.addColorStop(0, 'rgba(10,10,10,1)');
-      fg.addColorStop(0.3, 'rgba(10,10,10,0.45)');
-      fg.addColorStop(1, 'rgba(10,10,10,0)');
+      fg.addColorStop(0, 'rgba(250,248,244,1)');
+      fg.addColorStop(0.3, 'rgba(250,248,244,0.45)');
+      fg.addColorStop(1, 'rgba(250,248,244,0)');
       ctx.fillStyle = fg; ctx.fillRect(370, 0, 270, H);
       ctx.restore();
     }
@@ -901,24 +901,24 @@ function sharePlayerCard(full) {
     ctx.textAlign = 'left';
 
     // Club label
-    ctx.fillStyle = '#c9932a';
+    ctx.fillStyle = '#805818';
     ctx.font = 'bold 11px Arial, sans-serif';
     ctx.fillText('ROYAL FARMERS FC  ·  上海皇家农民工', pad, 46);
 
     // Player name
     const nm = full.name || '';
-    ctx.fillStyle = '#f0ede8';
+    ctx.fillStyle = '#282420';
     ctx.font = 'bold 54px Arial, sans-serif';
     if (ctx.measureText(nm).width > 340) ctx.font = 'bold 40px Arial, sans-serif';
     ctx.fillText(nm, pad, 108);
 
     // Position · number
-    ctx.fillStyle = '#a09890';
+    ctx.fillStyle = '#5e5951';
     ctx.font = '600 15px Arial, sans-serif';
     ctx.fillText((full.pos || '—') + '  ·  #' + (full.num || '?'), pad, 132);
 
     // Divider
-    ctx.fillStyle = '#c9932a';
+    ctx.fillStyle = '#805818';
     ctx.fillRect(pad, 148, 210, 2);
 
     // Career stats row
@@ -928,18 +928,18 @@ function sharePlayerCard(full) {
       { l: '助攻', v: full.assists || 0 },
     ].forEach(({ l, v }, i) => {
       const x = pad + i * 90;
-      ctx.fillStyle = '#6a6260'; ctx.font = 'bold 10px Arial, sans-serif';
+      ctx.fillStyle = '#6c645a'; ctx.font = 'bold 10px Arial, sans-serif';
       ctx.fillText(l, x, 170);
-      ctx.fillStyle = '#f0ede8'; ctx.font = 'bold 36px Arial, sans-serif';
+      ctx.fillStyle = '#282420'; ctx.font = 'bold 36px Arial, sans-serif';
       ctx.fillText(String(v), x, 206);
     });
 
     // Current season line
     const seasonStats = (full.seasons || []).find(s => s.year === CURRENT_SEASON);
     if (seasonStats && (seasonStats.apps > 0 || seasonStats.goals > 0)) {
-      ctx.fillStyle = '#6a6260'; ctx.font = 'bold 10px Arial, sans-serif';
+      ctx.fillStyle = '#6c645a'; ctx.font = 'bold 10px Arial, sans-serif';
       ctx.fillText(`${CURRENT_SEASON} SEASON`, pad, 232);
-      ctx.fillStyle = '#a09890'; ctx.font = '600 13px Arial, sans-serif';
+      ctx.fillStyle = '#5e5951'; ctx.font = '600 13px Arial, sans-serif';
       ctx.fillText(`${seasonStats.apps||0} 出场  ${seasonStats.goals||0} 进球  ${seasonStats.assists||0} 助攻`, pad, 250);
     }
 
@@ -1146,7 +1146,7 @@ function PlayerModal({ player, onClose, onPlayerClick, onOpenDNA, onShareLink, s
                   display:'inline-flex', alignItems:'center', gap:'6px',
                   padding:'6px 14px', borderRadius:'20px', cursor:'pointer',
                   background:'var(--rf-gold-dim)', border:'1px solid rgba(201,147,42,0.4)',
-                  color:'var(--rf-gold-light)', fontSize:'12.5px', fontWeight:700,
+                  color:'var(--rf-gold-text)', fontSize:'12.5px', fontWeight:700,
                 }}>
                   🧬 查看球员DNA基因图谱 →
                 </button>
@@ -1154,7 +1154,7 @@ function PlayerModal({ player, onClose, onPlayerClick, onOpenDNA, onShareLink, s
               <button onClick={() => sharePlayerCard(full)} style={{
                 display:'inline-flex', alignItems:'center', gap:'6px',
                 padding:'6px 14px', borderRadius:'20px', cursor:'pointer',
-                background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.15)',
+                background:'rgba(128,88,24,0.06)', border:'1px solid var(--rf-line-strong)',
                 color:'var(--rf-fg-2)', fontSize:'12.5px', fontWeight:700,
               }}>
                 📤 分享卡片
@@ -1381,7 +1381,7 @@ function AllTimeRankings({ onNavigate }) {
             <tbody>
               {current.map((item, i) => {
                 const rankLabel = i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1;
-                const rankColor = i===0?"var(--rf-gold)":i<3?"var(--rf-fg-2)":"var(--rf-fg-4)";
+                const rankColor = i===0?"var(--rf-gold-text)":i<3?"var(--rf-fg-2)":"var(--rf-fg-4)";
                 const rankW = i<3?700:400;
                 const rate = tab==="apps"
                   ? (item.pct || "—")
@@ -1434,9 +1434,9 @@ function Milestones() {
 
   // Type → icon + colour
   function typeStyle(type) {
-    if (type.includes("goals"))   return { icon: "⚽", color: "var(--rf-gold)" };
-    if (type.includes("assists")) return { icon: "👟", color: "#60c8ff" };
-    return                               { icon: "🏃", color: "#7ddf8e" };
+    if (type.includes("goals"))   return { icon: "⚽", color: "var(--rf-gold-text)" };
+    if (type.includes("assists")) return { icon: "👟", color: "var(--rf-blue)" };
+    return                               { icon: "🏃", color: "var(--rf-win)" };
   }
   function formatDate(dateStr) {
     if (!dateStr) return '已达成 · 日期待核实';
@@ -1872,7 +1872,7 @@ function PlayerGrowthChart({ seasons }) {
           <line key={gi}
             x1={PAD.l} x2={W - PAD.r}
             y1={PAD.t + cH * (1 - t)} y2={PAD.t + cH * (1 - t)}
-            stroke="#374151" strokeWidth="0.5" />
+            stroke="var(--rf-line-strong)" strokeWidth="0.5" />
         ))}
         {/* Left Y (G/A) */}
         {gaTicks.map((v, i) => (
@@ -1883,29 +1883,29 @@ function PlayerGrowthChart({ seasons }) {
           <text key={i} x={W - PAD.r + 5} y={yR(parseFloat(v)) + 4} textAnchor="start" fontSize="8.5" fill="#d97706">{v}</text>
         ))}
         {/* Assist line */}
-        <path d={aPath} fill="none" stroke="#60a5fa" strokeWidth="2" strokeLinejoin="round" />
+        <path d={aPath} fill="none" stroke="#226397" strokeWidth="2" strokeLinejoin="round" />
         {/* Goals line */}
-        <path d={gPath} fill="none" stroke="#f87171" strokeWidth="2" strokeLinejoin="round" />
+        <path d={gPath} fill="none" stroke="#b52232" strokeWidth="2" strokeLinejoin="round" />
         {/* Rating dashed */}
         {rPts.length >= 2 && (
-          <path d={rPath} fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="4,2.5" strokeLinejoin="round" />
+          <path d={rPath} fill="none" stroke="#89570c" strokeWidth="1.5" strokeDasharray="4,2.5" strokeLinejoin="round" />
         )}
         {/* Dots + year labels */}
         {data.map((s, i) => (
           <g key={s.year}>
-            <circle cx={xPos(i)} cy={yGA(s.goals || 0)}    r="3.5" fill="#f87171" stroke="#1f2937" strokeWidth="1.2" />
-            <circle cx={xPos(i)} cy={yGA(s.assists || 0)}  r="3.5" fill="#60a5fa" stroke="#1f2937" strokeWidth="1.2" />
+            <circle cx={xPos(i)} cy={yGA(s.goals || 0)}    r="3.5" fill="#b52232" stroke="var(--rf-surface)" strokeWidth="1.2" />
+            <circle cx={xPos(i)} cy={yGA(s.assists || 0)}  r="3.5" fill="#226397" stroke="var(--rf-surface)" strokeWidth="1.2" />
             {s.rating != null && (
-              <circle cx={xPos(i)} cy={yR(s.rating)} r="3" fill="#f59e0b" stroke="#1f2937" strokeWidth="1.2" />
+              <circle cx={xPos(i)} cy={yR(s.rating)} r="3" fill="#89570c" stroke="var(--rf-surface)" strokeWidth="1.2" />
             )}
-            <text x={xPos(i)} y={H - 7} textAnchor="middle" fontSize="9" fill="#9ca3af">{s.year}</text>
+            <text x={xPos(i)} y={H - 7} textAnchor="middle" fontSize="9" fill="#636874">{s.year}</text>
           </g>
         ))}
       </svg>
       <div className="pgc-legend">
-        <span><span style={{color:'#f87171',fontWeight:700}}>●</span> 进球</span>
-        <span><span style={{color:'#60a5fa',fontWeight:700}}>●</span> 助攻</span>
-        <span><span style={{color:'#f59e0b',fontWeight:700}}>- -</span> 场均评分</span>
+        <span><span style={{color:'#b52232',fontWeight:700}}>●</span> 进球</span>
+        <span><span style={{color:'#226397',fontWeight:700}}>●</span> 助攻</span>
+        <span><span style={{color:'#89570c',fontWeight:700}}>- -</span> 场均评分</span>
       </div>
     </div>
   );
@@ -2027,7 +2027,7 @@ function RankingRace({ initialSeason = CURRENT_SEASON, onPlayerClick }) {
   ];
   const [metric, setMetric] = useState('goals');
   const [season, setSeason] = useState(initialSeason === '总榜' ? 'all' : initialSeason);
-  const RR_COLORS = ['#f0c419','#e0566a','#5ec8c5','#7d9bd9','#8bd17e'];
+  const RR_COLORS = ['#966b0f','#be324a','#137675','#3e64a5','#437735'];
 
   const allP = useMemo(() =>
     [...(PLAYERS||[]), ...Object.values(PLAYER_LOOKUP||{})]
@@ -2349,7 +2349,7 @@ function RankingRace({ initialSeason = CURRENT_SEASON, onPlayerClick }) {
         @keyframes rrDotIn { from { opacity: 0; } to { opacity: 1; } }
         .rr-tag { opacity: 0; animation: rrTagIn .5s ease-out forwards; }
         @keyframes rrTagIn { from { opacity: 0; } to { opacity: 1; } }
-        .rr-tag:hover text { fill: var(--rf-gold-light) !important; }
+        .rr-tag:hover text { fill: var(--rf-gold-text) !important; }
       `}</style>
     </section>
   );
@@ -2372,8 +2372,8 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
   const [season, setSeason] = useState(CURRENT_SEASON);
   // 10 colors for TOP 10
   const RR10_COLORS = [
-    '#f0c419','#e0566a','#5ec8c5','#7d9bd9','#8bd17e',
-    '#f97316','#a78bfa','#f472b6','#34d399','#60a5fa',
+    '#966b0f','#be324a','#137675','#3e64a5','#437735',
+    '#f97316','#a78bfa','#f472b6','#34d399','#226397',
   ];
 
   const allP = useMemo(() =>
@@ -2673,7 +2673,7 @@ function BarRaceChart({ onNavigate, onPlayerClick }) {
         @keyframes rrDotIn { from { opacity: 0; } to { opacity: 1; } }
         .rr-tag { opacity: 0; animation: rrTagIn .5s ease-out forwards; }
         @keyframes rrTagIn { from { opacity: 0; } to { opacity: 1; } }
-        .rr-tag:hover text { fill: var(--rf-gold-light) !important; }
+        .rr-tag:hover text { fill: var(--rf-gold-text) !important; }
       `}</style>
     </section>
   );
@@ -3026,7 +3026,7 @@ function SearchOverlay({ open, onClose, onPlayerClick }) {
 
         {q.trim().length === 0 && (
           <div className="search-hint">
-            支持 {allP.length} 名注册球员 · 输入名字搜索 · <kbd style={{background:'#374151',border:'1px solid #4b5563',borderRadius:'3px',padding:'1px 5px',fontSize:'11px'}}>Enter</kbd> 直接打开
+            支持 {allP.length} 名注册球员 · 输入名字搜索 · <kbd style={{background:'var(--rf-bg-3)',border:'1px solid #4b5563',borderRadius:'3px',padding:'1px 5px',fontSize:'11px'}}>Enter</kbd> 直接打开
           </div>
         )}
 
@@ -3218,7 +3218,7 @@ function SeasonSummary({ onNavigate, onPlayerClick, initYear, onYearChange }) {
                     <span className="ss-xi-rank">{i + 1}</span>
                     {r.photo
                       ? <img className="ss-xi-photo" src={r.photo} alt={r.name} />
-                      : <div className="ss-xi-photo" style={{background:'#374151',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'12px',color:'#9ca3af'}}>#{r.num}</div>
+                      : <div className="ss-xi-photo" style={{background:'var(--rf-bg-3)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'12px',color:'#636874'}}>#{r.num}</div>
                     }
                     <div className="ss-xi-info">
                       <span className="ss-xi-name">#{r.num} {r.name}</span>
@@ -3426,7 +3426,7 @@ function PlayerCompare({ onNavigate, initP1, initP2 }) {
 
     const playerPoly = p => DIMS.map((_, i) => pt(i, normalize(p, i) * R).join(',')).join(' ');
 
-    const COLORS = ['#f87171','#60a5fa'];
+    const COLORS = ['#b52232','#226397'];
 
     return (
       <div className="pc-radar-wrap">
@@ -3435,7 +3435,7 @@ function PlayerCompare({ onNavigate, initP1, initP2 }) {
           {[0.25,0.5,0.75,1].map((r, gi) => (
             <polygon key={gi}
               points={DIMS.map((_,i) => pt(i, R*r).join(',')).join(' ')}
-              fill="none" stroke="#374151" strokeWidth={gi===3?1:0.5} />
+              fill="none" stroke="var(--rf-line-strong)" strokeWidth={gi===3?1:0.5} />
           ))}
           {/* Axes */}
           {DIMS.map((d, i) => {
@@ -3443,7 +3443,7 @@ function PlayerCompare({ onNavigate, initP1, initP2 }) {
             const [lx,ly] = pt(i, R+22);
             return (
               <g key={i}>
-                <line x1={cx} y1={cy} x2={x} y2={y} stroke="#374151" strokeWidth="0.5"/>
+                <line x1={cx} y1={cy} x2={x} y2={y} stroke="var(--rf-line-strong)" strokeWidth="0.5"/>
                 <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central"
                   fontSize="10" fill="#6b7280" fontWeight="600">{d.label}</text>
               </g>
@@ -3458,15 +3458,15 @@ function PlayerCompare({ onNavigate, initP1, initP2 }) {
           {/* Player dots */}
           {[player1, player2].map((p, pi) => p
             ? DIMS.map((_, i) => { const [x,y] = pt(i, normalize(p, i)*R); return (
-              <circle key={i} cx={x} cy={y} r="4" fill={COLORS[pi]} stroke="#1f2937" strokeWidth="1.5"/>
+              <circle key={i} cx={x} cy={y} r="4" fill={COLORS[pi]} stroke="var(--rf-surface)" strokeWidth="1.5"/>
             ); }) : null
           )}
         </svg>
         {/* Legend */}
         {(player1 || player2) && (
           <div style={{display:'flex',gap:'16px',justifyContent:'center',fontSize:'12px',marginTop:'-4px'}}>
-            {player1 && <span><span style={{color:'#f87171',fontWeight:700}}>●</span> {player1.name}</span>}
-            {player2 && <span><span style={{color:'#60a5fa',fontWeight:700}}>●</span> {player2.name}</span>}
+            {player1 && <span><span style={{color:'#b52232',fontWeight:700}}>●</span> {player1.name}</span>}
+            {player2 && <span><span style={{color:'#226397',fontWeight:700}}>●</span> {player2.name}</span>}
           </div>
         )}
       </div>
@@ -3625,14 +3625,14 @@ function PlayerCompare({ onNavigate, initP1, initP2 }) {
                           </tr>
                           <tr>
                             <th></th>
-                            <th style={{color:'#f87171'}}>{p1?.name||'—'}</th>
-                            <th style={{color:'#60a5fa'}}>{p2?.name||'—'}</th>
-                            <th style={{color:'#f87171'}}>{p1?.name||'—'}</th>
-                            <th style={{color:'#60a5fa'}}>{p2?.name||'—'}</th>
-                            <th style={{color:'#f87171'}}>{p1?.name||'—'}</th>
-                            <th style={{color:'#60a5fa'}}>{p2?.name||'—'}</th>
-                            <th style={{color:'#f87171'}}>{p1?.name||'—'}</th>
-                            <th style={{color:'#60a5fa'}}>{p2?.name||'—'}</th>
+                            <th style={{color:'#b52232'}}>{p1?.name||'—'}</th>
+                            <th style={{color:'#226397'}}>{p2?.name||'—'}</th>
+                            <th style={{color:'#b52232'}}>{p1?.name||'—'}</th>
+                            <th style={{color:'#226397'}}>{p2?.name||'—'}</th>
+                            <th style={{color:'#b52232'}}>{p1?.name||'—'}</th>
+                            <th style={{color:'#226397'}}>{p2?.name||'—'}</th>
+                            <th style={{color:'#b52232'}}>{p1?.name||'—'}</th>
+                            <th style={{color:'#226397'}}>{p2?.name||'—'}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -3723,8 +3723,8 @@ function LineupAnalytics({ onPlayerClick }) {
         {ph ? <img src={ph} alt={name}/> : <span style={{fontSize:'16px'}}>{name.slice(0,1)}</span>}
         {removable && (
           <span style={{position:'absolute',top:'-6px',right:'-6px',width:'18px',height:'18px',
-                    borderRadius:'50%',background:'#374151',border:'1px solid #4b5563',
-                    color:'#9ca3af',fontSize:'12px',pointerEvents:'none',display:'flex',
+                    borderRadius:'50%',background:'var(--rf-bg-3)',border:'1px solid #4b5563',
+                    color:'#636874',fontSize:'12px',pointerEvents:'none',display:'flex',
                     alignItems:'center',justifyContent:'center',lineHeight:1}}>×</span>
         )}
       </div>
@@ -3852,9 +3852,9 @@ function LineupAnalytics({ onPlayerClick }) {
                 {comboStats ? (
                   <>
                     <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'16px',marginBottom:'12px'}}>
-                      <div><b style={{fontSize:'36px',fontWeight:900,color:'var(--rf-gold)',letterSpacing:'-0.04em',display:'block'}}>{comboStats.apps}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同出勤日</span></div>
-                      <div><b style={{fontSize:'36px',fontWeight:900,color:'#4ade80',letterSpacing:'-0.04em',display:'block'}}>{comboStats.wins}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同获胜</span></div>
-                      <div><b style={{fontSize:'36px',fontWeight:900,color:'var(--rf-gold)',letterSpacing:'-0.04em',display:'block'}}>{fmtRate(comboStats.rate)}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同获胜比例</span></div>
+                      <div><b style={{fontSize:'36px',fontWeight:900,color:'var(--rf-gold-text)',letterSpacing:'-0.04em',display:'block'}}>{comboStats.apps}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同出勤日</span></div>
+                      <div><b style={{fontSize:'36px',fontWeight:900,color:'#126a44',letterSpacing:'-0.04em',display:'block'}}>{comboStats.wins}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同获胜</span></div>
+                      <div><b style={{fontSize:'36px',fontWeight:900,color:'var(--rf-gold-text)',letterSpacing:'-0.04em',display:'block'}}>{fmtRate(comboStats.rate)}</b><span style={{fontSize:'11px',color:'var(--rf-fg-3)',fontWeight:700,textTransform:'uppercase'}}>共同获胜比例</span></div>
                     </div>
                     <p style={{fontSize:'11px',color:'var(--rf-fg-3)',margin:0}}>
                       分母为所有选中球员都出勤的比赛日；共同获胜仅计所有人均获 3 分的天数，不代表当日同队。
@@ -3897,7 +3897,7 @@ function dnaChipStyle(gold) {
   return {
     display:'inline-flex', alignItems:'center', gap:'4px', padding:'3px 10px', borderRadius:'20px',
     background:'var(--rf-graphite-3)', border:'1px solid var(--rf-line-strong)', fontSize:'11.5px',
-    color: gold ? 'var(--rf-gold-light)' : 'var(--rf-fg-2)',
+    color: gold ? 'var(--rf-gold-text)' : 'var(--rf-fg-2)',
   };
 }
 
@@ -3918,7 +3918,7 @@ function DnaBadge({ n, l, sub }) {
   return (
     <div style={{display:'flex', alignItems:'center', gap:'8px', padding:'9px 14px', borderRadius:'10px',
       background:'var(--rf-graphite-3)', border:'1px solid var(--rf-line-strong)', fontSize:'12px', color:'var(--rf-fg-2)'}}>
-      <span style={{fontFamily:'var(--rf-font-mono)', fontSize:'16px', fontWeight:800, color:'var(--rf-gold-light)'}}>{n}</span>
+      <span style={{fontFamily:'var(--rf-font-mono)', fontSize:'16px', fontWeight:800, color:'var(--rf-gold-text)'}}>{n}</span>
       <span style={{lineHeight:1.3}}><b style={{display:'block', color:'var(--rf-fg)', fontSize:'12.5px'}}>{l}</b>{sub}</span>
     </div>
   );
@@ -3966,7 +3966,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
     { min: 85, label:'传奇', ring1:'#f0c419', ring2:'#da020e', glow:'rgba(240,196,25,0.5)' },
     { min: 65, label:'明星', ring1:'#e8b84b', ring2:'#c9932a', glow:'rgba(232,184,75,0.4)' },
     { min: 40, label:'主力', ring1:'#9bc4fb', ring2:'#60a5fa', glow:'rgba(96,165,250,0.35)' },
-    { min: 0,  label:'新秀', ring1:'#a09890', ring2:'#6a6260', glow:'rgba(160,152,144,0.28)' },
+    { min: 0,  label:'新秀', ring1:'#5e5951', ring2:'#6c645a', glow:'rgba(160,152,144,0.28)' },
   ];
   const tier = TIERS.find(t => overall >= t.min);
 
@@ -4002,7 +4002,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
       <svg viewBox="0 0 290 280" style={{width:'100%', maxWidth:'340px', display:'block', margin:'0 auto'}}>
         <defs>
           <linearGradient id="dnaRadarFill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--rf-gold-light)" stopOpacity="0.5"/>
+            <stop offset="0%" stopColor="var(--rf-gold-text)" stopOpacity="0.5"/>
             <stop offset="100%" stopColor="var(--rf-red)" stopOpacity="0.25"/>
           </linearGradient>
         </defs>
@@ -4018,12 +4018,12 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
               <line x1={cx} y1={cy} x2={x} y2={y} stroke="var(--rf-line-strong)" strokeWidth="0.5"/>
               <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central"
                 fontSize="11" fill="var(--rf-fg-2)" fontWeight="700">{g.icon} {g.label}</text>
-              <text x={lx} y={ly+13} textAnchor="middle" fontSize="10" fontFamily="var(--rf-font-mono)" fill="var(--rf-gold-light)" fontWeight="700">{scores[i]}</text>
+              <text x={lx} y={ly+13} textAnchor="middle" fontSize="10" fontFamily="var(--rf-font-mono)" fill="var(--rf-gold-text)" fontWeight="700">{scores[i]}</text>
             </g>
           );
         })}
         <polygon points={polyPts} fill="url(#dnaRadarFill)" stroke="var(--rf-gold)" strokeWidth="2" strokeLinejoin="round"/>
-        {scores.map((s,i) => { const [x,y] = pt(i,(s/100)*R); return <circle key={i} cx={x} cy={y} r="4" fill="var(--rf-gold-light)" stroke="var(--rf-ink)" strokeWidth="1.5"/>; })}
+        {scores.map((s,i) => { const [x,y] = pt(i,(s/100)*R); return <circle key={i} cx={x} cy={y} r="4" fill="var(--rf-gold-text)" stroke="var(--rf-ink)" strokeWidth="1.5"/>; })}
       </svg>
     );
   };
@@ -4051,8 +4051,8 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
           const h = hGoal(s.goals||0);
           return <rect key={i} x={xAt(i)-bw/2} y={padT+innerH-h} width={bw} height={h} rx="2" fill="var(--rf-red)" opacity="0.55"/>;
         })}
-        <polyline fill="none" stroke="var(--rf-gold-light)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" points={linePts}/>
-        {seasons.map((s,i) => <circle key={i} cx={xAt(i)} cy={yRating(s.rating||0)} r={s.year===CURRENT_SEASON?5:4} fill="var(--rf-gold-light)"/>)}
+        <polyline fill="none" stroke="var(--rf-gold-text)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" points={linePts}/>
+        {seasons.map((s,i) => <circle key={i} cx={xAt(i)} cy={yRating(s.rating||0)} r={s.year===CURRENT_SEASON?5:4} fill="var(--rf-gold-text)"/>)}
         {seasons.map((s,i) => (
           <text key={i} x={xAt(i)} y={H-8} textAnchor="middle" fontSize="11" fontFamily="var(--rf-font-mono)" fill="var(--rf-fg-3)">{s.year}</text>
         ))}
@@ -4076,7 +4076,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
     if (!posterRef.current || exporting) return;
     setExporting(true);
     const finish = () => {
-      window.html2canvas(posterRef.current, { backgroundColor: '#0a0a0a', scale: 2, useCORS: true })
+      window.html2canvas(posterRef.current, { backgroundColor: '#faf8f4', scale: 2, useCORS: true })
         .then(canvas => {
           const link = document.createElement('a');
           link.download = `${pname}-DNA基因图谱.png`;
@@ -4113,7 +4113,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
           position: absolute; inset: 5px; border-radius: 50%; overflow: hidden; z-index: 2;
           animation: dnaGlowPulse 2.6s ease-in-out infinite;
         }
-        .dna-avatar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .dna-avatar-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
         .dna-gene-fill { animation: dnaBarGrow 1s var(--rf-ease-out) both; }
       `}</style>
 
@@ -4136,7 +4136,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
         <div ref={posterRef} style={{
           background: 'linear-gradient(165deg, var(--rf-graphite-2) 0%, var(--rf-ink) 65%)',
           border: '1px solid var(--rf-line-strong)', borderRadius: 'var(--rf-r-lg)',
-          overflow: 'hidden', boxShadow: '0 30px 80px -20px rgba(0,0,0,0.6)',
+          overflow: 'hidden', boxShadow: 'var(--rf-shadow-pop)',
         }}>
 
           {/* HERO */}
@@ -4164,7 +4164,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
                 {full.birth && full.birth !== '—' && <span style={dnaChipStyle()}>{full.birth}年生</span>}
                 <span style={dnaChipStyle()}>{full.nation || '中国'}</span>
                 <span style={dnaChipStyle(true)}>⭐ {full.apps||0}场 · {full.goals||0}球 · {full.assists||0}助攻</span>
-                <span style={{...dnaChipStyle(), borderColor: tier.ring1, color: tier.ring1, fontWeight:700}}>{tier.label}级 · 综合 {overall}</span>
+                <span style={{...dnaChipStyle(), borderColor: tier.ring1, color: "var(--rf-fg)", fontWeight:700}}>{tier.label}级 · 综合 {overall}</span>
               </div>
             </div>
           </div>
@@ -4196,7 +4196,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
             }}>
               <div style={{fontSize:'30px'}}>{archetype.icon}</div>
               <div>
-                <b style={{display:'block', fontFamily:'var(--rf-font-display)', fontSize:'16px', color:'var(--rf-gold-light)', letterSpacing:'0.5px'}}>
+                <b style={{display:'block', fontFamily:'var(--rf-font-display)', fontSize:'16px', color:'var(--rf-gold-text)', letterSpacing:'0.5px'}}>
                   判定结果：{archetype.title}（{archetype.sub}）
                 </b>
                 <span style={{fontSize:'12px', color:'var(--rf-fg-2)', lineHeight:1.6}}>{pname} {archetype.desc}</span>
@@ -4210,7 +4210,7 @@ function PlayerDNA({ player, onNavigate, onPlayerClick }) {
               <SectionTitle text="生涯弧线 · Career Arc" />
               <ArcChart />
               <div style={{display:'flex', gap:'18px', marginTop:'8px', fontSize:'11px', color:'var(--rf-fg-3)', flexWrap:'wrap'}}>
-                <span><span style={{color:'var(--rf-gold-light)'}}>●</span> 场均评分（折线）</span>
+                <span><span style={{color:'var(--rf-gold-text)'}}>●</span> 场均评分（折线）</span>
                 <span><span style={{color:'var(--rf-red)', opacity:0.7}}>■</span> 赛季进球数（柱状）</span>
               </div>
             </div>
@@ -4305,9 +4305,9 @@ function ExternalMatchStats({ onNavigate }) {
         <p className="stats-note">仅统计对外友谊赛（两队），含历史“对外／外部”写法。比分待补的 {r.pending || 0} 场保留在列表，暂不计入战绩及本页个人榜。</p>
         {/* Record Bar */}
         <div className="ui-external-kpis" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', gap: 8, marginBottom: 28 }}>
-          {[['场', r.played, '#60a5fa'], ['胜', r.won, '#22c55e'], ['平', r.drawn, '#facc15'],
-            ['负', r.lost, '#ef4444'], ['进', r.gf, 'var(--rf-gold)'], ['失', r.ga, '#f87171'],
-            ['净', (r.gd >= 0 ? '+' : '') + r.gd, r.gd >= 0 ? '#4ade80' : '#f87171']
+          {[['场', r.played, '#226397'], ['胜', r.won, '#126a44'], ['平', r.drawn, '#805818'],
+            ['负', r.lost, '#b52232'], ['进', r.gf, 'var(--rf-gold-text)'], ['失', r.ga, '#b52232'],
+            ['净', (r.gd >= 0 ? '+' : '') + r.gd, r.gd >= 0 ? '#126a44' : '#b52232']
           ].map(([lbl, val, col]) => (
             <div key={lbl} style={{ background: 'var(--rf-card)', borderRadius: 10, padding: '14px 8px', textAlign: 'center', border: '1px solid var(--rf-border)' }}>
               <div style={{ fontSize: 22, fontWeight: 800, color: col }}>{val}</div>
@@ -4333,7 +4333,7 @@ function ExternalMatchStats({ onNavigate }) {
                         {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}
                       </span>
                       <span style={{ flex: 1, fontSize: 14, fontWeight: idx === 0 ? 700 : 400 }}>{p.name}</span>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--rf-gold)' }}>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--rf-gold-text)' }}>
                         {p[key]} <span style={{ fontSize: 11, color: 'var(--rf-text-muted)' }}>{unit}</span>
                       </span>
                     </div>
@@ -4361,7 +4361,7 @@ function ExternalMatchStats({ onNavigate }) {
               </span>
               {/* Score */}
               <span style={{ fontSize: 15, fontWeight: 800, minWidth: 52, textAlign: 'center',
-                color: m.result === 'W' ? '#22c55e' : m.result === 'L' ? '#ef4444' : '#facc15' }}>
+                color: m.result === 'W' ? '#126a44' : m.result === 'L' ? '#b52232' : '#805818' }}>
                 {scoreText(m.rfScore)}:{scoreText(m.oppScore)}
               </span>
               {/* Teams */}
@@ -4469,7 +4469,7 @@ function FullRoster({ onNavigate, onPlayerClick }) {
         </div>
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+          <table className="roster-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, whiteSpace: 'nowrap' }}>
             <thead>
               <tr>
                 <th style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--rf-fg-3)', background: 'var(--rf-bg-2)', width: 44 }}>号</th>
@@ -4492,7 +4492,7 @@ function FullRoster({ onNavigate, onPlayerClick }) {
                   <td style={{ padding: '9px 12px', fontWeight: 600 }}>{row.name}</td>
                   <td style={{ padding: '9px 12px', color: 'var(--rf-fg-3)', fontSize: 12 }}>{row.pos || '—'}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'right' }}>{row.apps}</td>
-                  <td style={{ padding: '9px 12px', textAlign: 'right', color: row.goals > 0 ? 'var(--rf-gold)' : 'inherit', fontWeight: row.goals > 0 ? 700 : 400 }}>{row.goals}</td>
+                  <td style={{ padding: '9px 12px', textAlign: 'right', color: row.goals > 0 ? 'var(--rf-gold-text)' : 'inherit', fontWeight: row.goals > 0 ? 700 : 400 }}>{row.goals}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'right' }}>{row.assists}</td>
                   <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--rf-fg-2)' }}>{row.rating != null ? row.rating.toFixed(2) : '—'}</td>
                 </tr>
@@ -4586,8 +4586,8 @@ function MilestoneRecords() {
   }), [ALL_PLAYERS]);
 
   const MEDALS = [
-    { bg:'#b8912a', text:'#fff8e6', label:'冠' },
-    { bg:'rgba(255,255,255,0.12)', text:'#c8c0b8', label:'亚' },
+    { bg:'#956715', text:'#fff8e6', label:'冠' },
+    { bg:'#e9ecf0', text:'#525b65', label:'亚' },
     { bg:'#7a4828', text:'#ffd8b8', label:'季' },
   ];
 
@@ -4635,9 +4635,9 @@ function MilestoneRecords() {
           {tabs.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding:'8px 20px',borderRadius:6,border:'1px solid',
-              borderColor: tab===t.id ? 'var(--rf-gold)' : 'var(--rf-line-strong)',
+              borderColor: tab===t.id ? 'var(--rf-gold-text)' : 'var(--rf-line-strong)',
               background: tab===t.id ? 'var(--rf-gold-dim)' : 'transparent',
-              color: tab===t.id ? 'var(--rf-gold-light)' : 'var(--rf-fg-2)',
+              color: tab===t.id ? 'var(--rf-gold-text)' : 'var(--rf-fg-2)',
               fontSize:13,fontWeight:700,letterSpacing:'0.06em',
               cursor:'pointer',transition:'all 0.15s',
             }}>
@@ -4652,7 +4652,7 @@ function MilestoneRecords() {
             <thead>
               <tr style={{borderBottom:'1px solid var(--rf-line-strong)'}}>
                 <th style={{padding:'8px 12px',textAlign:'left',fontSize:11,fontWeight:700,letterSpacing:'0.1em',color:'var(--rf-fg-3)',textTransform:'uppercase',width:90}}>里程碑</th>
-                <th style={{padding:'8px 8px',textAlign:'center',fontSize:11,fontWeight:700,letterSpacing:'0.1em',color:'#b8912a',textTransform:'uppercase'}}>第1快</th>
+                <th style={{padding:'8px 8px',textAlign:'center',fontSize:11,fontWeight:700,letterSpacing:'0.1em',color:'var(--rf-gold-text)',textTransform:'uppercase'}}>第1快</th>
                 <th style={{padding:'8px 8px',textAlign:'center',fontSize:11,fontWeight:700,letterSpacing:'0.1em',color:'var(--rf-fg-3)',textTransform:'uppercase'}}>第2快</th>
                 <th style={{padding:'8px 8px',textAlign:'center',fontSize:11,fontWeight:700,letterSpacing:'0.1em',color:'var(--rf-fg-3)',textTransform:'uppercase'}}>第3快</th>
               </tr>
@@ -4752,7 +4752,7 @@ function AttendanceHeatmap({ onNavigate }) {
             {d.players.map(p => (
               <div key={p.name} style={{ height: 26, display: 'flex', alignItems: 'center', gap: 4 }}>
                 <span style={{ fontSize: 13, fontWeight: 600 }}>{p.name}</span>
-                <span style={{ fontSize: 11, color: '#aaa' }}>{p.total}</span>
+                <span style={{ fontSize: 11, color: 'var(--rf-fg-3)' }}>{p.total}</span>
               </div>
             ))}
           </div>
@@ -4763,10 +4763,10 @@ function AttendanceHeatmap({ onNavigate }) {
             <div style={{ display: 'flex', marginBottom: 4 }}>
               {colHeaders.map((h, pos) => (
                 <div key={pos} style={{ flex: 1, minWidth: 0, textAlign: 'center' }}>
-                  <div style={{ fontSize: 9, color: '#888', height: 14, lineHeight: '14px' }}>
+                  <div style={{ fontSize: 9, color: 'var(--rf-fg-3)', height: 14, lineHeight: '14px' }}>
                     {h.showYear ? h.year.slice(2) : ''}
                   </div>
-                  <div style={{ fontSize: 9, color: '#aaa', height: 18, lineHeight: '18px' }}>
+                  <div style={{ fontSize: 9, color: 'var(--rf-fg-3)', height: 18, lineHeight: '18px' }}>
                     {h.showMonth ? h.month + '月' : ''}
                   </div>
                 </div>
@@ -4939,7 +4939,7 @@ function LineupBuilder({ onNavigate }) {
   const tabStyle = active => ({
     padding:'6px 16px', borderRadius:20, border:'none', cursor:'pointer',
     fontSize:13, fontWeight: active?700:400,
-    background: active?'#16a34a':'#f0f0f0', color: active?'#fff':'#333', marginRight:6,
+    background: active?'var(--rf-win)':'#f0f0f0', color: active?'#fff':'#333', marginRight:6,
   });
 
   const slots = LINEUP_FORMATIONS[formation].slots;
@@ -4975,7 +4975,7 @@ function LineupBuilder({ onNavigate }) {
         </div>
 
         {/* 阵型 Tab */}
-        <div style={{ marginBottom:20 }}>
+        <div style={{ marginBottom:20, display:'flex', flexWrap:'wrap', rowGap:8 }}>
           {Object.keys(LINEUP_FORMATIONS).map(k => (
             <button key={k} style={tabStyle(formation===k)} onClick={() => switchFormation(k)}>
               {LINEUP_FORMATIONS[k].label}
@@ -5052,7 +5052,7 @@ function LineupBuilder({ onNavigate }) {
             ↺ 重置阵容
           </button>
           <button onClick={() => alert('使用浏览器截图（Mac: Cmd+Shift+4，Win: Win+Shift+S）保存分享')}
-            style={{ padding:'8px 18px', borderRadius:8, border:'none', background:'#16a34a', color:'#fff', cursor:'pointer', fontWeight:600 }}>
+            style={{ padding:'8px 18px', borderRadius:8, border:'none', background:'var(--rf-win)', color:'#fff', cursor:'pointer', fontWeight:600 }}>
             📸 截图分享
           </button>
         </div>
@@ -5060,11 +5060,11 @@ function LineupBuilder({ onNavigate }) {
 
       {/* 换人弹窗 */}
       {picker && (
-        <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.5)', zIndex:1000,
+        <div style={{ position:'fixed', inset:0, background:'var(--rf-overlay)', zIndex:1000,
                       display:'flex', alignItems:'center', justifyContent:'center' }}
           onClick={() => setPicker(null)}>
           <div style={{ background:'#fff', borderRadius:14, width:340, maxHeight:'72vh',
-                        display:'flex', flexDirection:'column', overflow:'hidden', boxShadow:'0 20px 60px rgba(0,0,0,0.3)' }}
+                        display:'flex', flexDirection:'column', overflow:'hidden', boxShadow:'var(--rf-shadow-pop)' }}
             onClick={e => e.stopPropagation()}>
 
             {/* 弹窗头部 */}
@@ -5079,7 +5079,7 @@ function LineupBuilder({ onNavigate }) {
                 <button key={cat}
                   onClick={() => setPicker(prev => ({...prev, cat}))}
                   style={{ padding:'4px 10px', borderRadius:12, border:'none', fontSize:12, cursor:'pointer',
-                           background: picker.cat===cat?'#16a34a':'#f3f4f6',
+                           background: picker.cat===cat?'var(--rf-win)':'#f3f4f6',
                            color: picker.cat===cat?'#fff':'#555', fontWeight: picker.cat===cat?700:400 }}>
                   {cat}
                 </button>
@@ -5104,10 +5104,10 @@ function LineupBuilder({ onNavigate }) {
                     </div>
                     <div style={{ flex:1 }}>
                       <div style={{ fontSize:14, fontWeight:600 }}>{p.name}</div>
-                      <div style={{ fontSize:11, color:'#aaa' }}>{p.pos} · {p.apps}场 · {p.goals}球</div>
+                      <div style={{ fontSize:11, color:'var(--rf-fg-3)' }}>{p.pos} · {p.apps}场 · {p.goals}球</div>
                     </div>
-                    {lineup[picker.slotKey]===p.name && <span style={{ fontSize:11, color:'#16a34a', fontWeight:700 }}>✓ 已选</span>}
-                    {isUsed && <span style={{ fontSize:10, color:'#aaa' }}>已在阵</span>}
+                    {lineup[picker.slotKey]===p.name && <span style={{ fontSize:11, color:'var(--rf-win)', fontWeight:700 }}>✓ 已选</span>}
+                    {isUsed && <span style={{ fontSize:10, color:'var(--rf-fg-3)' }}>已在阵</span>}
                   </div>
                 );
               })}
@@ -5227,13 +5227,13 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
           )}
           {/* 球衣号 */}
           {p.num != null && p.num !== '' && (
-            <span style={{ position: 'absolute', top: 6, left: 8, fontWeight: 800, fontSize: 15, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>#{p.num}</span>
+            <span style={{ position: 'absolute', top: 6, left: 8, fontWeight: 800, fontSize: 14, color: 'var(--rf-fg)', background: 'rgba(255,255,255,.94)', padding: '1px 5px', borderRadius: 5 }}>#{p.num}</span>
           )}
           {/* 状态徽章 */}
           <span style={{
             position: 'absolute', top: 6, right: 8, fontSize: 10, fontWeight: 700,
             padding: '2px 7px', borderRadius: 10,
-            background: isActive ? 'rgba(34,197,94,0.92)' : 'rgba(120,120,120,0.85)',
+            background: isActive ? 'rgba(18,106,68,.95)' : 'rgba(85,82,78,.94)',
             color: '#fff', letterSpacing: 0.5,
           }}>
             {isActive ? '现役' : '离队'}
@@ -5249,7 +5249,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
               <div style={{ fontSize: 10, color: 'var(--rf-fg-3)' }}>出场</div>
             </div>
             <div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: p.goals > 0 ? 'var(--rf-gold)' : 'inherit' }}>{p.goals || 0}</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: p.goals > 0 ? 'var(--rf-gold-text)' : 'inherit' }}>{p.goals || 0}</div>
               <div style={{ fontSize: 10, color: 'var(--rf-fg-3)' }}>进球</div>
             </div>
             <div>
@@ -5285,7 +5285,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
             <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>历史花名册中有过出场记录的球员，不含试训</div>
           </div>
           <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(34,197,94,0.4)', flex: '1 1 220px' }}>
-            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(34,197,94)' }}>{activeCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>现役（近50场有出场）</span></div>
+            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'var(--rf-win)' }}>{activeCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>现役（近50场有出场）</span></div>
             <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>最近 50 场比赛中至少有 1 次出场记录</div>
           </div>
           <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid var(--rf-line)', flex: '1 1 220px' }}>
@@ -5293,7 +5293,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
             <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>最近 50 场比赛没有出场记录</div>
           </div>
           <div style={{ background: 'var(--rf-bg-2)', borderRadius: 10, padding: '10px 20px', border: '1px solid rgba(251,191,36,0.4)', flex: '1 1 220px' }}>
-            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'rgb(251,191,36)' }}>{trialCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>试训</span></div>
+            <div><span style={{ fontSize: 22, fontWeight: 800, color: 'var(--rf-gold-text)' }}>{trialCount}</span><span style={{ fontSize: 12, color: 'var(--rf-fg-3)', marginLeft: 6 }}>试训</span></div>
             <div style={{ fontSize: 11, color: 'var(--rf-fg-3)', marginTop: 4, lineHeight: 1.5 }}>总出场次数为 1，不计入主列表</div>
           </div>
         </div>
@@ -5308,7 +5308,7 @@ function SquadRoster({ onNavigate, onPlayerClick }) {
         {/* 状态 Tabs */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 }}>
           {STATUS_TABS.map(t => (
-            <button key={t.key} style={statusTab === t.key ? { ...btnActive, background: t.key === 'active' ? 'rgb(34,197,94)' : t.key === 'left' ? '#888' : 'var(--rf-red)', borderColor: t.key === 'active' ? 'rgb(34,197,94)' : t.key === 'left' ? '#888' : 'var(--rf-red)' } : btnBase}
+            <button key={t.key} style={statusTab === t.key ? { ...btnActive, background: t.key === 'active' ? 'var(--rf-win)' : t.key === 'left' ? 'var(--rf-fg-3)' : 'var(--rf-red)', borderColor: t.key === 'active' ? 'var(--rf-win)' : t.key === 'left' ? 'var(--rf-fg-3)' : 'var(--rf-red)' } : btnBase}
               onClick={() => setStatusTab(t.key)}>{t.label}</button>
           ))}
         </div>

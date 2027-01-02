@@ -34,9 +34,9 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(10, 10, 10, 0.72);
+  background: rgba(255,255,255,.93);
   border: 1px solid var(--rf-gold);
-  color: var(--rf-gold);
+  color: var(--rf-gold-text);
   font-family: var(--rf-font-display);
   font-size: 13px;
   font-weight: 700;
@@ -98,7 +98,7 @@
 
 .profile-modal {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(0,0,0,0.82);
+  background: var(--rf-overlay);
   display: flex; align-items: center; justify-content: center;
   padding: 20px;
   backdrop-filter: blur(6px);
@@ -139,13 +139,13 @@
   border: 2px solid var(--rf-line-strong);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--rf-font-display); font-size: 36px; font-weight: 700;
-  color: var(--rf-gold);
+  color: var(--rf-gold-text);
 }
 
 .profile-identity { flex: 1; }
 .profile-jersey {
   font-family: var(--rf-font-display); font-size: 13px; font-weight: 700;
-  color: var(--rf-gold); letter-spacing: 0.12em; margin-bottom: 4px;
+  color: var(--rf-gold-text); letter-spacing: 0.12em; margin-bottom: 4px;
 }
 .profile-name {
   font-family: var(--rf-font-display); font-size: 28px; font-weight: 900;
@@ -201,7 +201,7 @@
   font-weight: 700; color: var(--rf-fg-3) !important;
 }
 .season-row--current td { background: rgba(201,147,42,0.07); }
-.season-row--current .season-year { color: var(--rf-gold) !important; }
+.season-row--current .season-year { color: var(--rf-gold-text) !important; }
 
 .stat-highlight { color: var(--rf-fg) !important; font-weight: 700; }
 .stat-dim { color: var(--rf-fg-3) !important; font-size: 12px; }
@@ -248,7 +248,7 @@
 }
 .pstreak-icon  { font-size: 14px; }
 .pstreak-label { color: var(--rf-fg); font-weight: 600; }
-.pstreak-count { color: var(--rf-gold); font-weight: 700; font-size: 14px; }
+.pstreak-count { color: var(--rf-gold-text); font-weight: 700; font-size: 14px; }
 .pstreak-date  { color: var(--rf-fg-3); font-size: 11px; }
 /* 连续不胜等负面纪录降调显示 */
 .pstreak-row--dim { opacity: 0.55; }
@@ -296,7 +296,7 @@
 .pvid-thumb {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #1a0812 0%, #0a0d1a 100%);
+  background: linear-gradient(135deg, #fceaf0 0%, #fff7f2 100%);
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -357,7 +357,7 @@
   display: block;
   margin-top: 14px;
   font-size: 11px; font-weight: 600;
-  color: #fb7299;
+  color: #ac3059;
   text-decoration: none;
   letter-spacing: 0.08em;
   text-align: center;
@@ -385,7 +385,7 @@
    MILESTONES MODULE
    ======================================== */
 
-.ms-section { position: relative; }
+.ms-section { position: relative; background: var(--rf-surface); border-block: 1px solid var(--rf-line); }
 
 .ms-more-btn {
   background: none; border: 1px solid var(--rf-line-strong);
@@ -394,7 +394,7 @@
   padding: 5px 12px; border-radius: var(--rf-r-sm);
   cursor: pointer; transition: border-color 150ms, color 150ms;
 }
-.ms-more-btn:hover { border-color: var(--rf-gold); color: var(--rf-gold); }
+.ms-more-btn:hover { border-color: var(--rf-gold); color: var(--rf-gold-text); }
 
 /* ── Horizontal timeline ── */
 .ms-timeline-wrap {
@@ -407,7 +407,7 @@
   top: 0; left: 0;
   width: 80px;
   height: calc(100% - 26px);
-  background: linear-gradient(to left, transparent, #0e0e0e 85%);
+  background: linear-gradient(to left, transparent, #fff 85%);
   pointer-events: none;
   z-index: 2;
 }
@@ -437,6 +437,7 @@
 .ms-track::-webkit-scrollbar { display: none; }
 
 .ms-hint {
+  line-height: 1.7;
   text-align: right;
   font-size: 10px;
   color: var(--rf-fg-4);
@@ -493,7 +494,7 @@
   border-radius: 50%;
   margin: 6px 0 4px;
   flex-shrink: 0;
-  box-shadow: 0 0 6px currentColor;
+  box-shadow: 0 0 0 3px var(--rf-surface);
 }
 
 .ms-date {
@@ -507,7 +508,7 @@
 /* ── Full timeline modal ── */
 .ms-modal {
   position: fixed; inset: 0; z-index: 300;
-  background: rgba(0,0,0,0.85);
+  background: var(--rf-overlay);
   display: flex; align-items: center; justify-content: center;
   padding: 20px;
   backdrop-filter: blur(6px);
@@ -667,7 +668,7 @@
 }
 .mr-row:last-child { border-bottom: none; }
 .mr-row--clickable { cursor: pointer; }
-.mr-row--clickable:hover { background: rgba(255,255,255,0.04); }
+.mr-row--clickable:hover { background: var(--rf-gold-dim); }
 
 .mr-rank {
   width: 28px;
@@ -791,9 +792,9 @@
 }
 .mr-year-tab:not(.mr-year-tab--active):hover { border-color: var(--rf-gold); color: var(--rf-fg); }
 .mr-year-tab--active {
-  background: var(--rf-gold);
+  background: var(--rf-gold-light);
   border-color: var(--rf-gold);
-  color: #000;
+  color: #251a09;
 }
 
 /* 月份切换栏（第二级） */
@@ -821,7 +822,7 @@
 .mr-month-tab--active {
   background: rgba(212,175,55,0.15);
   border-color: var(--rf-gold);
-  color: var(--rf-gold);
+  color: var(--rf-gold-text);
   font-weight: 700;
 }
 
@@ -857,8 +858,8 @@
 }
 .cr-tab:hover { border-color: var(--rf-gold); color: var(--rf-fg); }
 .cr-tab--active {
-  background: var(--rf-gold); border-color: var(--rf-gold);
-  color: #000; font-weight: 700;
+  background: var(--rf-gold-light); border-color: var(--rf-gold);
+  color: #251a09; font-weight: 700;
 }
 
 .cr-grid {
@@ -887,7 +888,7 @@
 }
 
 .cr-card__value {
-  font-size: 36px; font-weight: 800; color: var(--rf-gold);
+  font-size: 36px; font-weight: 800; color: var(--rf-gold-text);
   line-height: 1.1; letter-spacing: -.02em;
 }
 .cr-card__unit {
@@ -905,7 +906,7 @@
 }
 .cr-card__avatar {
   width: 28px; height: 28px; border-radius: 50%;
-  background: var(--rf-gold); color: #000;
+  background: var(--rf-gold-light); color: #251a09;
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 700;
 }
@@ -914,7 +915,7 @@
 }
 
 .cr-card__daterange {
-  font-size: 11px; color: var(--rf-gold); font-weight: 600;
+  font-size: 11px; color: var(--rf-gold-text); font-weight: 600;
   margin-top: 4px; letter-spacing: 0.02em;
 }
 .cr-card__ctx {
@@ -929,18 +930,18 @@
 .cr-grid--streak .cr-card { min-width: 0; }
 .cr-streak-ranking { margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--rf-border); }
 .cr-streak-ranking h3 { margin: 0; font-size: 14px; color: var(--rf-fg); }
-.cr-streak-ranking h3 span { margin-left: 4px; color: var(--rf-gold); }
+.cr-streak-ranking h3 span { margin-left: 4px; color: var(--rf-gold-text); }
 .cr-streak-ranking__note { margin: 6px 0 12px; font-size: 11px; line-height: 1.6; color: var(--rf-fg-3); }
 .cr-streak-ranking__table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
 .cr-streak-ranking__table th { padding: 8px 0; color: var(--rf-fg-3); font-size: 10px; font-weight: 500; text-align: left; }
 .cr-streak-ranking__table td { padding: 10px 0; border-top: 1px solid var(--rf-border); vertical-align: middle; }
 .cr-streak-ranking__table th:first-child, .cr-streak-ranking__table td:first-child { width: 34px; padding-right: 8px; }
 .cr-streak-ranking__table th:last-child, .cr-streak-ranking__table td:last-child { width: 42px; padding-left: 6px; text-align: right; }
-.cr-streak-ranking__podium { color: var(--rf-gold); font-weight: 700; }
+.cr-streak-ranking__podium { color: var(--rf-gold-text); font-weight: 700; }
 .cr-streak-ranking__name { display: block; color: var(--rf-fg); font-weight: 600; overflow-wrap: anywhere; }
 .cr-streak-ranking__dates { display: block; margin-top: 4px; color: var(--rf-fg-3); font-size: 10px; line-height: 1.5; }
 .cr-streak-ranking__dates span { display: inline-block; }
-.cr-streak-ranking__count { color: var(--rf-gold); font-size: 18px; font-weight: 700; }
+.cr-streak-ranking__count { color: var(--rf-gold-text); font-size: 18px; font-weight: 700; }
 
 /* ── 全勤元老 ── */
 .as-section { width: 100%; }
@@ -968,7 +969,7 @@
 }
 .as-card__avatar {
   width: 44px; height: 44px; border-radius: 50%;
-  background: var(--rf-gold); color: #000;
+  background: var(--rf-gold-light); color: #251a09;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 700;
 }
@@ -977,7 +978,7 @@
   text-align: center; line-height: 1.3;
 }
 .as-card__total {
-  font-size: 11px; color: var(--rf-gold); font-weight: 700;
+  font-size: 11px; color: var(--rf-gold-text); font-weight: 700;
 }
 .as-card__bars {
   display: flex; gap: 3px; align-items: flex-end;
@@ -989,7 +990,7 @@
 }
 .as-bar {
   width: 100%; min-height: 3px;
-  background: var(--rf-gold); border-radius: 2px 2px 0 0;
+  background: var(--rf-gold-light); border-radius: 2px 2px 0 0;
   opacity: 0.75;
 }
 .as-bar-label {
@@ -1006,10 +1007,10 @@
 /* First appearance and attendance summary */
 .profile-debut { margin: 25px 22px 0 0; flex-shrink: 0; display: grid; gap: 8px; }
 .profile-debut span { font-size: 12px; color: var(--rf-fg-2); }
-.profile-debut strong { font-size: 15px; color: var(--rf-gold-light); }
+.profile-debut strong { font-size: 15px; color: var(--rf-gold-text); }
 .profile-attendance { margin-bottom: 24px; padding: 16px; border: 1px solid var(--rf-line); border-radius: 10px; }
 .profile-attendance > div { display: flex; align-items: center; gap: 16px; }
-.profile-attendance strong { font-size: 24px; color: var(--rf-gold-light); }
+.profile-attendance strong { font-size: 24px; color: var(--rf-gold-text); }
 .profile-attendance p { margin: 8px 0 0; font-size: 12px; color: var(--rf-fg-2); }
 .attendance-table-wrap { overflow-x: auto; max-height: 560px; }
 .attendance-table { min-width: 650px; }
@@ -1023,7 +1024,7 @@
 /* Club record Top 20 detail page */
 .cr-card[role="button"] { cursor:pointer; }
 .cr-card[role="button"]:focus-visible { outline:2px solid var(--rf-gold); outline-offset:4px; }
-.cr-card__link { margin-top:auto; padding-top:10px; color:var(--rf-gold); font-size:12px; }
+.cr-card__link { margin-top:auto; padding-top:10px; color:var(--rf-gold-text); font-size:12px; }
 .cr-ranking > .container > .section__cta { margin-bottom:24px; }
 .cr-ranking__note { color:var(--rf-fg-3); font-size:13px; line-height:1.7; margin-top:12px; }
 .cr-ranking__table-wrap { overflow-x:auto; border:1px solid var(--rf-border); border-radius:14px; }
@@ -1044,7 +1045,7 @@
   background:var(--rf-bg); border:1px solid var(--rf-border);
 }
 .cr-ranking__table small { display:block; margin-top:4px; color:var(--rf-fg-3); font-weight:400; }
-.cr-ranking__value, .cr-ranking__medal { color:var(--rf-gold); font-weight:700; }
+.cr-ranking__value, .cr-ranking__medal { color:var(--rf-gold-text); font-weight:700; }
 @media(max-width:600px) {
   .cr-ranking__table { font-size:12px; }
   .cr-ranking__table th, .cr-ranking__table td { padding:12px 8px; }
@@ -1060,11 +1061,11 @@
 }
 
 /* Verifiable personal chemistry, shared by profile and DNA views. */
-.chemistry-partner { background: none; border: 0; padding: 0; color: var(--rf-gold); font: inherit; cursor: pointer; text-decoration: underline dotted; }
+.chemistry-partner { background: none; border: 0; padding: 0; color: var(--rf-gold-text); font: inherit; cursor: pointer; text-decoration: underline dotted; }
 .chemistry-partners { white-space: normal; overflow-wrap: anywhere; }
 .chemistry-direction { border-bottom: 1px solid var(--rf-line); padding-bottom: 12px; }
 .chemistry-details { margin: 6px 0; font-size: 12px; color: var(--rf-fg-2); }
-.chemistry-details summary { cursor: pointer; padding: 8px 0; color: var(--rf-gold); }
+.chemistry-details summary { cursor: pointer; padding: 8px 0; color: var(--rf-gold-text); }
 .chemistry-partner-list { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 0; }
 .chemistry-evidence { max-height: 260px; overflow: auto; }
 .chemistry-evidence table { width: 100%; border-collapse: collapse; font-size: 12px; }
